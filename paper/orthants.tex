@@ -1,0 +1,137 @@
+\section{Keeping the axes instead of the signs}\label{sec:orthants}
+
+We now drop all restrictions on the sign component. A different
+obstruction comes from keeping the cross polytope. It holds on
+an interval above the original cosine.
+
+\begin{theorem}\label{thm:axesfixed}
+In dimension seven the signed coordinate axes satisfy
+\[
+ \begin{array}{rll}
+ M_{A_7}(s)&=78 & (3/7\le s\le0.43060),\\
+ M_{A_7}(s)&\le79 & (3/7\le s\le0.43183),\\
+ M_{A_7}(s)&\le86 & (3/7\le s\le0.43478).
+ \end{array}
+\]
+Consequently any 80-point code at cosine at most $3/7$ misses at
+least one signed axis by a Euclidean distance greater than
+$0.43183-3/7$, in every orthonormal basis.
+\end{theorem}
+
+A direction compatible with all the axes lies in a cube. We give
+it a binary label and, when one coordinate is small, a second
+label. The neighbours of points with no small coordinate then
+force many unused labels. Several different cutoffs for defining
+a small coordinate give a stronger bound than one cutoff alone.
+
+\subsection{Labels and gaps}
+Suppose $N$ unit vectors have all coordinates of magnitude at most
+$s$ and pairwise products at most $s$. Put $t=1/s$ and rescale the
+vectors by $t$. We work with the resulting vectors $x$ in $[-1,1]^d$
+of squared length $t^2$ and mutual products at most $t$. Assume
+\[
+ d-2<t^2<d-1,\qquad t<d-4,\qquad R=\sqrt{t^2-d+2}.
+\]
+Let $r(x)=\min_j|x_j|$. Use the signs of $x$ as its primary label
+in $\{\pm1\}^d$, breaking ties at zero by a fixed rule. At a cutoff
+$0\le a\le R/\sqrt2$, if $r(x)\le a$, also give $x$ the label
+obtained by reversing a coordinate of minimum magnitude. Use the
+same tie breaking at all cutoffs.
+
+\begin{lemma}\label{lem:gap}
+Labels given to distinct points at one cutoff never coincide.
+If $0\le a<b\le R/\sqrt2$ and
+\begin{equation}\label{eq:gap}
+ d-6+b-a+\sqrt{R^2-b^2}+\sqrt{R^2-a^2}>t ,
+\end{equation}
+then no neighbour of the primary label of a point with $r(x)>b$
+is used at cutoff $a$. Neighbours differ in one coordinate.
+\end{lemma}
+\begin{proof}
+Whenever $r(x)\ge c$ with $0\le c\le R/\sqrt2$,
+\[
+ \|x\|_1\ge d-2+c+\sqrt{R^2-c^2}.
+\]
+Indeed the sum of the square roots of the squared coordinates is
+concave on their box $[c^2,1]^d$ cut by the fixed sum. At a vertex
+all but at most one entry are endpoints. Filling from the lower
+endpoint gives $d-2$ ones, $R^2-c^2$ and $c^2$, since
+$2c^2\le R^2<1$.
+
+For a label $p$ of $x$, put $L_p(x)=p\cdot x$. For a primary
+label this is $\|x\|_1$. For a secondary label it is
+$\|x\|_1-2r(x)$. Thus $L_p(x)\ge d-2$ in both cases. More
+precisely, for any label used at cutoff $a$,
+\[
+ L_p(x)\ge d-2-a+\sqrt{R^2-a^2}.
+\]
+Use $c=0$ for a primary label and $c=r(x)$ for a secondary one.
+For a common label $p$, summing
+$(1-p_jx_j)(1-p_jy_j)\ge0$ gives
+$x\cdot y\ge L_p(x)+L_p(y)-d\ge d-4>t$, a contradiction.
+
+Now take a primary label $p$ of $x$ with $r(x)>b$ and a
+neighbouring label of $y$ used at cutoff $a$. We have $x\ne y$,
+and computing $L_p(y)$ costs at most two compared with the
+neighbouring label. The same product inequality gives
+\[
+ x\cdot y\ge(d-2+b+\sqrt{R^2-b^2})
+ +(d-2-a+\sqrt{R^2-a^2})-2-d>t .
+\]
+\end{proof}
+
+\subsection{Counting the unused labels}
+For $0\le q\le2^j$ let $g_j(q)$ be the following lower bound
+on the size of the closed one-step neighbourhood of $q$ binary
+strings of length $j$. Start with $g_0(0)=0$, $g_0(1)=1$ and put
+\[
+ g_j(q)=\min_{u+v=q}\bigl(\max(g_{j-1}(u),v)
+                     +\max(g_{j-1}(v),u)\bigr),
+ \qquad 0\le u,v\le 2^{j-1}.
+\]
+Splitting by the last bit proves the bound by induction. In each
+half we see both the neighbourhood in that half and the copy of
+the other half's selected strings. For a set of at least $q$
+strings we can simply use a $q$-element subset.
+
+Let $a_0<\cdots<a_l$ satisfy the cutoff conditions above and
+\eqref{eq:gap} for each successive pair. Put $e=N-2^{d-1}>0$.
+Consider either parity separately and let $u_i$ count points
+of that primary parity with $r(x)>a_i$. Each point with two
+labels uses one of each parity. It follows that exactly $u_i-e$
+labels of the \emph{opposite} parity are unused. Thus $u_l\ge e$.
+By deleting the last coordinate, the neighbours across parities
+of a set of primary labels become the closed one-step neighbourhood
+in $d-1$ bits. Lemma~\ref{lem:gap} therefore gives the recursion
+\[
+ u_{i-1}\ge e+g_{d-1}(q)\quad\text{whenever } u_i\ge q.
+\]
+In particular, a lower bound for $u_0$ greater than $N/2$ is
+impossible, since the same bound applies to both parities.
+
+\begin{proof}[Proof of Theorem~\ref{thm:axesfixed}]
+It suffices to exclude the following numbers $N$ of additional
+points at the indicated upper endpoints. The final column gives
+successive lower bounds starting at $u_l$.
+\begin{center}
+\begin{tabular}{@{}rrll@{}}
+\toprule
+$s$&$N$& Cutoffs in increasing order & Lower bounds\\
+\midrule
+$0.43060$ & 65 & $0,\ 0.0725,\ 0.168,\ 0.44$ & $1,8,27,51$\\
+$0.43183$ & 66 & $0,\ 0.1246,\ 0.425$ & $2,14,39$\\
+$0.43478$ & 73 & $0,\ 0.38$ & $9,38$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each difference between the two sides of \eqref{eq:gap} exceeds
+$10^{-4}$, as is verified by rounding each square root down to a
+multiple of $10^{-6}$. The recursion uses
+$g_6(1),g_6(2),g_6(8),g_6(9),g_6(14),g_6(27)$ equal respectively
+to $7,12,26,29,37,50$. The code $C_7$ gives the lower bound.
+Finally, if every signed axis had a point within distance
+$0.43183-3/7$, those 14 points would be distinct. By
+Cauchy--Schwarz the other 66 would have coordinate magnitudes at
+most $0.43183$ and pairwise products at most $3/7$, contradicting
+the second row.
+\end{proof}

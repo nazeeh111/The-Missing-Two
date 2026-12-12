@@ -71,12 +71,22 @@ def long_points(v):
             yield row,y
 
 
-def cap(v,f,m):
+def cap_cut(v,f,m,j):
     # Cut on f.y <= a rational upper rounding of |f| sqrt(3+4/(m+1)).
     scale = 10**6
     a = isqrt(dot(f,f)*(3*m+7)*scale**2//(m+1))+1
-    w = cut(v,tuple(t*scale for t in column(f))+(-a,), 1<<72)
-    return not any(long_points(w))
+    return cut(v,tuple(t*scale for t in column(f))+(-a,),1<<(72+j))
+
+
+def cap(v,f,m):
+    return not any(long_points(cap_cut(v,f,m,0)))
+
+
+def linear(v,i):
+    f = [0]*7
+    f[i-1:i+2]=[2,5,8]
+    z = cut(v,column(f)+(-15,),1<<72)
+    return all(dot(y,y)==7*r[-1]**2 and dot(y,f)==15*r[-1] for r,y in long_points(z))
 
 
 def ideals(limit):
@@ -88,27 +98,34 @@ def ideals(limit):
 
 
 def verify():
-    # The cap table in the paper. T is the centroid direction of a tetrahedron.
-    # S is the odd sign at the centre of a star, B and C are the two tilted
-    # stars, M is the sum of the actual violated signs. X forbids the pattern.
+    # One test per word. A vertical bar is a disjunction of strict cap tests.
     table = {
         '0':'X', '*':'X', '67':'X', '57':'X', '47':'X',
-        '56':'T1', '56.47':'T1', '46':'T1',
-        '37':'M1 S7 B6', '56.37':'M1 B6', '27':'S7 C6',
-        '45':'M3', '46.37':'M1', '56.27':'C6', '17':'S7'
+        '56':'T1 L2', '56.47':'T1 L1', '37':'F1 B6 U7',
+        '46':'T1 L1', '56.37':'T1|F1 B6 U7', '27':'C6 U7',
+        '45':'T1|W2 L1', '46.37':'T1|F1 B6', '56.27':'C6 T1|U7', '17':'U7',
+        '4567':'L1', '45.37':'T1|W2', '36':'P2', '46.27':'C6', '56.17':'U7'
     }
     seen=set()
     total=0
-    for name,m in ideals(7):
+    for name,m in ideals(8):
         if name in seen:
             raise ArithmeticError("unexpected repeated ideal label")
         seen.add(name)
         v=vertices(m)
-        centers = {'T':(1,1,1,1,0,0,0), 'S':(1,1,1,1,1,1,-1),
+        centers = {'T':(1,1,1,1,0,0,0), 'U':(1,1,1,1,1,1,-1),
                    'B':(2,3,2,2,2,2,-2), 'C':(3,2,2,2,2,2,-2),
-                   'M':tuple(map(sum,zip(*(SIGNS[i] for i in m))))}
+                   'F':(3,3,2,2,2,2,-2), 'W':(5,5,5,1,1,1,1),
+                   'P':tuple(map(sum,zip(*(SIGNS[i] for i in m))))}
         for claim in table[name].split():
-            ok = not any(long_points(v)) if claim=='X' else cap(v,centers[claim[0]],int(claim[1:]))
+            if claim.startswith('L'):
+                ok=linear(v,int(claim[1]))
+            else:
+                w=v
+                if claim!='X':
+                    for j,test in enumerate(claim.split('|')):
+                        w=cap_cut(w,centers[test[0]],int(test[1:]),j)
+                ok=not any(long_points(w))
             if not ok:
                 raise ArithmeticError((name,claim))
             total+=1

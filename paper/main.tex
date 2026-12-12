@@ -1,0 +1,218 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[letterpaper,margin=1.1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Completion thresholds for spherical codes containing even sign vectors},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Completion of spherical codes]{Completion thresholds for spherical codes\\
+containing even sign vectors}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 52C17, Secondary 94B75, 05B40}
+\keywords{spherical code, demihypercube, completion, covering radius}
+\begin{document}
+\begin{abstract}
+We determine how many unit vectors can be added to several fixed
+spherical codes. In dimension seven the 64 even sign vectors admit
+exactly 14 further vectors at maximum inner product $3/7$.
+This capacity persists until $\sqrt{13}/7$, where it doubles.
+A rational certificate shows that any enlargement at $3/7$ must
+displace a connected set of at least nine original signs. Conversely,
+even if every sign can move, retaining the 14 signed axes prevents
+an enlargement through cosine $0.43060$. In dimension eight we determine the completion size for every subset
+of the signed axes retained alongside the 128 signs at angle
+$60^\circ$. For a cyclic system of 1024 signs in dimension sixteen,
+the number of additions jumps from 32 to 256 at $2/\sqrt{21}$.
+We also construct an algebraic code of 80 points in dimension
+seven with maximum inner product $0.4525438091213157\ldots$.
+It improves a public coordinate set. We certify a local optimum
+and determine the completion threshold of its 68-point rigid component.
+\end{abstract}
+\maketitle
+
+\section{The completion question}
+
+When a spherical code has too few points, there are several distinct
+questions. Can one fill the empty space with new points? Can one
+replace a small group of old points by a larger group? How many
+points can one retain if the required minimum angle is fixed? We
+answer these questions for codes with an even sign component. We
+use maximum inner product as the parameter, so that smaller values
+mean larger minimum angles.
+
+Consider the classical 78-point configuration in $\mathbb R^7$
+formed by the 14 signed coordinate vectors and the 64 sign vectors
+of even parity divided by $\sqrt7$. Its maximal inner product is
+$3/7$. The following table records four different requirements for
+80 points. In the first two rows a matching lower bound holds
+under the specified constraint.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Directions required to remain & Maximum inner product\\
+\midrule
+All 78 & $(13-4\sqrt7)^{-1/2}\simeq0.643224$\\
+All 64 signs & $\sqrt{13}/7\simeq0.515079$\\
+All 14 axes & $>0.43183$ (a lower bound)\\
+None & $<0.45255$ (an example)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The gap between the first two rows measures the benefit of allowing
+replacements. The third row shows that keeping even the axes alone
+prevents a repair at the original angle. We leave open whether
+80 points can attain $3/7$ without restrictions.
+
+\subsection{Sources and scope}
+Cohn's table \cite{Cohn} reports two omitted entries in the book
+of Ericson and Zinoviev \cite{EZbook}. For size 80 in dimension seven
+the description is reported to give 78 points. For size 1024 in
+dimension sixteen the construction is reported as unreproduced.
+The live table separately credits the public 78-point code and a
+1024-point subcode of a 1056-point code to the earlier paper
+\cite{EZ95}. Ballinger et al.\ \cite[p.~35 of the preprint]{Ballinger}
+also describe the 78-point configuration. We verified the two public
+sets by expanding explicit formulas and comparing the rows up to
+permutation. The published book entries themselves were unavailable
+for direct verification. We make no identification of the public
+sets with those recipes, and no assertion about the intended angles
+in the book. We found no independently verified correction.
+
+Canli's computational census \cite{Canli} analyzes an archived
+version of the table. Its dimension-seven, size-80 row concerns a
+different configuration, reporting 578 contacts on 68 points near
+cosine $0.45388799206338$. The configuration here has 586 contacts
+on 68 points. We use the same general principle that search and
+proof can be separated. Our proof uses a symmetry-reduced polynomial
+system, an integer matrix estimate and an explicit neighbourhood.
+
+\subsection{Method}
+A sign orbit imposes a bound on a sum of the largest absolute
+coordinates of each new point. Concentration then forces a label,
+usually the nearest signed coordinate axis. We count compatible
+points with the same label and construct all the requested points
+simultaneously. At a critical parameter more than one point may share
+a label, or additional directions supported on small sets of coordinates
+may become available. In the latter case the question becomes a finite
+incidence problem. Section~\ref{sec:erasures} uses a separate finite
+argument when some signs themselves have been deleted.
+The second half of the paper combines a numerical search with two
+integer certificates. Sections~\ref{sec:rigidity} and
+\ref{sec:transition} identify a rigid 68-point subsystem of an
+80-point code and determine precisely when it can be completed to
+81 points.
+
+The companion files include the small integer checker
+\texttt{exact80.py}. The coordinate lists have no headers.
+The remaining finite checks use only standard Python arithmetic
+once the candidate cones and rational centre have been supplied.
+
+\input{parity}
+\input{orthants}
+\input{erasures}
+\input{curve}
+\input{blocks}
+\input{numerical}
+\input{rigidity}
+\input{transition}
+
+\section{The remaining gap}\label{sec:remaining}
+
+A simple global bound illustrates the distinction between completion
+and unrestricted packing. Let $A(7,s)$ denote the maximum number of
+unit vectors in $\mathbb R^7$ with pairwise inner products at most $s$.
+The standard linear programming bound \cite{DGS} gives
+\[
+  78\le A(7,3/7)\le 87 .
+\]
+Indeed take the degree-nine polynomial
+\[
+ f(t)=(7t-3)(98t^2-210t+137)(1372t^3+1764t^2+637t+60)^2.
+\]
+The quadratic has negative discriminant, so $f$ is nonpositive
+on $[-1,3/7]$. In the basis of dimension-seven Gegenbauer
+polynomials $P_j$ with $P_j(1)=1$, the coefficients are zero for
+$j=6,7,8$ and positive otherwise through degree nine. In order
+$j=0,1,2,3,4,5,9$ the coefficients are
+\[
+\begin{gathered}
+ 16739727,\quad \frac{3216722173}{33},\quad
+ \frac{2799639990}{11},\quad \frac{273537831770}{663},\\
+ \frac{4259105088}{11},\quad \frac{618358303584}{2717},\quad
+ \frac{23612624896}{323}.
+\end{gathered}
+\]
+They follow from $(2j+5)tP_j=(j+5)P_{j+1}+jP_{j-1}$, starting
+with $P_0=1$. By the spherical harmonic addition formula,
+$\sum_{x,y}P_j(\langle x,y\rangle)\ge0$. Hence a code of size
+$N$ satisfies $16739727 N^2\le N f(1)$, giving
+$N\le1469188900/16739727<88$. We use this bound to delimit the
+question and do not claim it is the strongest available bound.
+
+An enlargement at the original angle must break a connected part
+of the contact graph described in Theorem~\ref{thm:erasures}.
+At least nine signs and at least one axis must move, by
+Theorems~\ref{thm:erasures} and~\ref{thm:axesfixed}. We have no
+proof of sufficiency at those counts. Larger connected replacements can change all
+coordinates, as can codes with no embedded copy of the sign set.
+The hypotheses of the sixteen-dimensional theorem likewise fix the
+block supports and a full parity class on each. Different supports,
+partial blocks and collective deformations remain outside that theorem.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Ballinger}
+B. Ballinger, G. Blekherman, H. Cohn, N. Giansiracusa, E. Kelly,
+and A. Sch\"urmann,
+\emph{Experimental study of energy-minimizing point configurations
+on spheres}, \href{https://arxiv.org/abs/math/0611451v3}{arXiv:math/0611451v3}
+(2008), \href{https://doi.org/10.1080/10586458.2009.10129052}
+{doi:10.1080/10586458.2009.10129052}.
+
+\bibitem{Canli}
+A. Canli, \emph{Certified local optimality of spherical codes:
+a census of Cohn's table}, preprint and computational supplement,
+November 2026,
+\href{https://github.com/arhancanli/quantavane-spherical-codes/releases/tag/census-preprint-2026-11}{release census-preprint-2026-11}.
+
+\bibitem{Cohn}
+H. Cohn, \emph{Table of spherical codes}, DSpace@MIT, 2024,
+\url{https://dspace.mit.edu/handle/1721.1/153543}.
+Live coordinates from \url{https://spherical-codes.org/},
+accessed December 11--12, 2026.
+
+\bibitem{CJKT}
+H. Cohn, Y. Jiao, A. Kumar, and S. Torquato,
+\emph{Rigidity of spherical codes}, Geom. Topol. \textbf{15}
+(2011), 2235--2273,
+\href{https://doi.org/10.2140/gt.2011.15.2235}{doi:10.2140/gt.2011.15.2235}.
+
+\bibitem{DGS}
+P. Delsarte, J.-M. Goethals, and J. J. Seidel,
+\emph{Spherical codes and designs}, Geom. Dedicata \textbf{6}
+(1977), 363--388.
+
+\bibitem{EZ95}
+T. Ericson and V. Zinoviev,
+\emph{Spherical codes generated by binary partitions of symmetric
+pointsets}, IEEE Trans. Inform. Theory \textbf{41} (1995), 107--129,
+\href{https://doi.org/10.1109/18.370114}{doi:10.1109/18.370114}.
+
+\bibitem{EZbook}
+T. Ericson and V. Zinoviev, \emph{Codes on Euclidean Spheres},
+North-Holland Mathematical Library, vol.~63, North-Holland, Amsterdam,
+2001, Appendix D, ISBN 978-0-444-50329-9.
+
+\bibitem{Vah}
+I. Vahteristo, \emph{New spherical codes by tuning an annealing solver},
+\href{https://arxiv.org/abs/2610.19988v1}{arXiv:2610.19988v1} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,25 @@
+
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+$(d,N)$ & Start & Best cosine & Median cosine & CPU seconds\\
+\midrule
+$(7,80)$ & Sobol   & 0.453888383 & 0.470969959 & 52.16\\
+         & Split   & 0.453888429 & 0.457207731 & 47.99\\
+         & Public  & 0.452544488 & 0.452651153 & 51.86\\
+\addlinespace
+$(8,146)$& Sobol   & 0.506693632 & 0.507313160 & 99.67\\
+         & Split   & 0.500000000 & 0.500000000 & 99.08\\
+         & Public  & 0.481521357 & 0.481521357 & 102.66\\
+\bottomrule
+\end{tabular}
+\end{center}
+The columns summarize eight trials per row, rounded for comparison.
+CPU seconds are totals for the search. In dimension seven the split
+gave a better median than the Sobol start but a marginally worse best
+value. Two of eight public starts improved the 80-point input by more
+than $10^{-10}$. In dimension eight the split preserved $60^\circ$,
+but the public code has a larger minimum angle. The eight additional
+three-layer trials in dimension seven reached $0.4526814581$ before
+polishing. Eight further public starts in dimension seven gave no
+additional improvement.

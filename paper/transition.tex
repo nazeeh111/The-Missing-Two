@@ -1,0 +1,161 @@
+\section{The thirteenth addition to the 68-point component}
+\label{sec:transition}
+
+We now keep the exact $X$ of Section~\ref{sec:rigidity} fixed, but
+allow all twelve remaining points to be chosen afresh. This yields
+another exact completion threshold. It uses the algebraic core rather
+than the nearby decimal file.
+
+In the last coordinate plane put $P=(a,b)$ and $Q=(d,e)$ from
+orbits $A$ and $B$. Since $\|P\|=\|Q\|$, we may write
+\[
+  P=\lambda v-\nu w,\qquad Q=\lambda v+\nu w
+\]
+with $v,w$ orthonormal along $P+Q,Q-P$, respectively, and $\lambda,\nu$
+positive. We embed planar vectors by padding with five initial zeros.
+Set $c(s)=\sqrt{(1+s)/2}$ and $d(s)=\sqrt{(1-s)/2}$.
+Let $\sigma$ be the root of
+\begin{equation}\label{eq:pole}
+ \lambda c(s)+\nu d(s)=s,\qquad
+ 0.45460795668770<s<0.45460795668771 .
+\end{equation}
+Existence follows by opposite signs at the endpoints, using
+Lemma~\ref{lem:root} and interval square roots. The left side
+decreases on this interval since
+$0.215<\lambda<0.216$ and $0.518<\nu<0.519$.
+
+\begin{theorem}\label{thm:thirteen}
+For the algebraic component $X$ one has
+\[
+ M_X(s)=80\quad(t_*\le s<\sigma),\qquad M_X(\sigma)=81.
+\]
+In particular the 78-point subcode obtained by retaining
+$X$ and the first ten extra directions of Section~\ref{sec:rigidity}
+can be completed to 80 without angular loss. Its threshold $t_*$
+differs from the insertion threshold of $C_7$ in Proposition~\ref{prop:fixed}.
+\end{theorem}
+
+\begin{proof}[Constructions]
+Theorem~\ref{thm:algebraic} supplies 80 points. For 81 take the
+following 13 additions:
+\begin{itemize}
+\item the eight images of $(850037,-152102,0,0,0,-354972,-358187)$
+under the order-32 group, normalized,
+\item the two normalized rows $(0^4,\pm868680,-315625,-381807)$,
+\item $-v$ and the two poles $c(\sigma)v\pm d(\sigma)w$.
+\end{itemize}
+The poles have mutual product $\sigma$. The minus pole has product
+$\sigma$ with every point of $A$ and the plus pole with every point
+of $B$ by \eqref{eq:pole}. All other products involving an addition
+are strictly below the lower endpoint of \eqref{eq:pole}. The check
+in \texttt{transition.py} substitutes the interval of \eqref{eq:pole}
+and the box of Lemma~\ref{lem:root}, enclosing each square root by
+adjacent multiples of $10^{-30}$. For products with the rounded core
+it allows $3\cdot10^{-12}$ for the coordinate error. The construction
+at the jump rearranges the old extra directions.
+\end{proof}
+
+\subsection{Covering the candidates}
+We describe a two-stage test. A single small cap has capacity one.
+For the larger remaining region we certify that any separated pair
+has to be polar. Write $T=0.45461$, $\ell=0.852825$ and let $\mathcal L$
+be these eleven vectors, each displayed in units of $10^{-6}$:
+\begin{itemize}
+\item eight images of $(695931,-125217,0,0,0,-446957,-547931)$,
+\item $(0^4,\pm707106,-446957,-547931)$ and $(0^5,632131,774861)$.
+\end{itemize}
+All lengths are at most one. Two unit vectors with projection greater
+than $\ell$ on the same vector have product greater than
+$2\ell^2-1>T$. We can therefore charge at most eleven points to these
+directions. Call an uncharged candidate \emph{central}, so
+$u\cdot x\le\ell$ for all $u\in\mathcal L$ and $X_i\cdot x\le\sigma$
+for every core row.
+
+\begin{lemma}\label{lem:central}
+Every central candidate has $v\cdot x>0.85235$. If two central
+candidates have product at most $\sigma$, each satisfies
+$|w\cdot x|>2/5$.
+\end{lemma}
+\begin{proof}
+For $\alpha=0.85235$ and $0.85335$ form respectively a list of
+80 vectors
+\begin{equation}\label{eq:augmented}
+    X_i/T,\qquad u/0.85283\ (u\in\mathcal L),\qquad v/\alpha .
+\end{equation}
+Keep their different lengths. The certificate uses rational vectors
+$B_i$ within Euclidean distance $10^{-6}$ of these vectors.
+It substitutes $\widehat X$ for $X$ and $(-0.6321310,-0.7748615)$
+for the planar coordinates of $v$, each of the last two entries
+having error below $10^{-7}$. The scaled vectors are rounded to
+multiples of $10^{-12}$ and perturbed by at most $10^{-8}$ per
+coordinate to separate degeneracies. Indeed,
+$3(3\cdot10^{-7}+10001\cdot10^{-12})<10^{-6}$ bounds the total
+error. The integer perturbations are specified in the certificate.
+
+For each list the supplied cone indices pass the orientation test
+of Lemma~\ref{lem:fan}. Let $z_I$ be the solution of
+$B_i\cdot z_I=1$ on a cone's seven generating rows. If a unit vector
+$x$ in the cone has $B_i\cdot x\le H$ for each row, then
+\begin{equation}\label{eq:polar}
+  1\le H\,z_I\cdot x .
+\end{equation}
+This follows by expressing $x$ as a nonnegative combination of the
+generators as in Lemma~\ref{lem:fan}. Here we do not normalize $B_i$.
+
+For the first list all $1/\|z_I\|$ exceed $1.000002$.
+For a central vector all products with the first 79 rows are below
+one since $\sigma/T+10^{-6}<1$ and $\ell/0.85283+10^{-6}<1$.
+Thus \eqref{eq:polar} forces $v\cdot x>0.85235$.
+
+For two central points with product at most $\sigma$, the norm of
+their sum is at most $\sqrt{2+2T}<0.85235+0.85334$.
+Each projection on $v$ is therefore below $0.85334$, so all products
+with the second list are below one, including its last row.
+By \eqref{eq:polar} each point is in one of the balls
+\[
+ \|x-z_I\|\le r_I=\sqrt{\|z_I\|^2-1},\qquad \|z_I\|\ge1.
+\]
+We call a ball polar when a certified lower bound on $|w\cdot z_I|$
+minus an upper bound on $r_I$ exceeds $2/5$.
+
+Here are the integer enumeration details. There are 10970 cones
+and 38395 paired facets in each list. The second list leaves 120 balls,
+104 of them polar. For all pairs of balls including repetitions, except
+pairs in which both are polar, the certificate gives
+\[
+ \|z_I-z_J\|+r_I+r_J < 1.0201 < \sqrt{2-2T}.
+\]
+For reproducibility, solve the seven equations with integer
+elimination, retain every centre with squared length at least one,
+and round each of the three lengths in this last test upward to a
+multiple of $10^{-12}$. The lower bound on the absolute projection
+uses the enclosure of $w$ from the root box. No nonpolar ball can
+participate in a separated pair, proving the assertion.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorem~\ref{thm:thirteen}]
+Suppose a central pair exists. Write one of its points as
+$x=yv+zw+\xi$ with $\xi$ in the first five coordinates, and put
+$L=\|\xi\|$. The two layers $A,B$ of $X$ and Lemma~\ref{lem:sum}
+with $m=5,k=3$ give
+\[
+ \sigma\ge\max_i X_i\cdot x\ge
+ \lambda y+\nu |z|+h L .
+\]
+Indeed the sign support on each layer controls the three largest
+absolute coordinates, and $L$ is unchanged by the rotation of the
+first four. By Lemma~\ref{lem:central}, $y>0.85235$ and $|z|>0.4$.
+Then $L<0.34$ and
+\[
+ \nu\big(\sqrt{1-y^2}-|z|\big)
+ =\frac{\nu L^2}{\sqrt{1-y^2}+|z|}\le h L
+\]
+with strict inequality if $L>0$, since $h>0.369$.
+The function $\lambda y+\nu\sqrt{1-y^2}$ decreases strictly
+for $0.85235<y<1$ and equals $\sigma$ at $c(\sigma)$.
+Consequently $y\ge c(\sigma)$ for each point of the pair. Their
+product is at least $2c(\sigma)^2-1=\sigma$. Equality requires
+$y=c(\sigma)$ and $L=0$ for both, so they are exactly the two poles.
+There is at most one central addition below the threshold and at most
+two at the threshold. The eleven other labels finish the proof.
+\end{proof}

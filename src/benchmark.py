@@ -80,7 +80,7 @@ class Budget(Exception):
 
 def episode(x, seed, cap):
     rng = np.random.default_rng(52000 + seed)
-    # Alternate two rollback scales per seed. Each arm sees the same schedule.
+    # Cycle over four rollback scales per seed. Each arm sees the same schedule.
     hardness = np.geomspace(24, 2.4e6, 16)
     phase = 0
     best = math.inf

@@ -1,0 +1,42 @@
+Verification files for Completion thresholds for spherical codes
+containing even sign vectors
+
+Use Python 3.10 or later. Run these commands in the directory containing
+this file, keeping the TeX files in the parent directory.
+
+    python3 exact80.py
+    python3 check.py data/base7.csv 7 78 --equal 3/7
+    python3 check.py data/orbit7-80.csv 7 80 --bound 0.452543809122 --unit-tolerance 1e-28
+    python3 verify.py
+
+No package installation, network access, floating-point optimizer or
+external convex hull calculation is required for these checks.
+
+The coordinates have one vector per line. Each vector is divided by
+its own positive length. Files containing a colon use a:b for a+b sqrt(D).
+The integer D and the target squared cosine for each such file are in
+quadratic.py. Decimal tokens are exact rational numbers. The decimal
+directions are distinct from the exact root in the paper. Their bound
+is verified independently by exact80.py.
+
+The data directory contains the coordinates and the rational centre of
+the root box. Its fans directory contains plain text cone lists in
+one-based indexing. The same transition list is tested separately against
+both weighted systems. The src directory has the proof computations,
+formula generators and optional search programs. Only numerical search
+and generation of new cone indices require NumPy and SciPy.
+
+The results directory contains scores, performance observations and
+the 35 distinct releasable solver endpoints. An endpoint marked reference
+is a re-normalized public start. Its unmodified input is identified by URL
+and digest in src/references.py. The original downloads are excluded.
+The history lists each anneal's incumbent and cumulative evaluation count.
+The file and digest fields refer to the final saved endpoint for that run.
+
+To audit the comparison while the original files remain available, run
+
+    python3 src/references.py --fetch
+    python3 verify.py --references work/private
+
+If the upstream files change, the digest test stops. The existence proof,
+local optimality bound and sharp threshold are independent of these files.

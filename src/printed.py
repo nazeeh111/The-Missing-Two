@@ -4,8 +4,15 @@ import re
 from pathlib import Path
 
 
+def manuscript(name):
+    root = Path(__file__).resolve().parents[1]
+    # The arXiv bundle keeps the supplement in anc/ and TeX at the top.
+    path = root.parent/name if root.name == "anc" and not (root/"paper").exists() else root/"paper"/name
+    return path.read_text(encoding="utf-8")
+
+
 def verify():
-    text = (Path(__file__).resolve().parents[1] / 'paper/blocks.tex').read_text()
+    text = manuscript("blocks.tex")
     gen = {0,1,4,5,7,9,10}
     blocks = [{(i+j)%16 for j in gen} for i in range(16)]
     expected = {tuple(sorted(s-{0})) for s in blocks if 0 in s}
