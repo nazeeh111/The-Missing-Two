@@ -1,0 +1,210 @@
+\section{A cyclic system of overlapping sign blocks}\label{sec:blocks}
+
+On a $k$-subset of $n$ coordinates put a copy of $H_k$ and extend by
+zero elsewhere. With several supports, the within-block maximum is
+$1-4/k$ and the cross products are at most the intersection size
+divided by $k$. Thus any collection of $k$-sets with pairwise
+intersections at most $k-4$ gives a code at cosine $1-4/k$. For
+$k\ge7$ one can add all $2n$ signed axes. These observations already
+give a family of direct insertions.
+
+Here $n=16$, $k=7$ and the supports are the translates modulo 16 of
+\[
+ S=\{0,1,4,5,7,9,10\}.
+\]
+Let $K$ be the resulting 1024 sign vectors. Each pair of supports
+meets in two positions at cyclic distance 2 or 8 between the shifts,
+and in three otherwise.  This follows by counting differences in $S$.
+In fact 16 is the most such complete blocks one could use in this
+dimension.  The incidence vectors, after subtracting
+$(7/16)\mathbf 1$, have strictly negative mutual products in
+dimension 15, since $3<49/16$. A family of $m$ such vectors is
+affinely independent. In a nontrivial affine dependence, moving
+negative terms to the other side would give two positive sums with a
+negative mutual product representing the same vector. Thus $m\le16$.
+
+\begin{theorem}\label{thm:cyclic}
+The completion capacity of $K$ satisfies
+\[
+ M_K(s)=
+ \begin{cases}
+ 1056,&3/7\le s<2/\sqrt{21},\\
+ 1280,&s=2/\sqrt{21}.
+ \end{cases}
+\]
+The same capacities hold if the chosen parity on any of the 16
+supports is reversed independently.
+\end{theorem}
+
+We give details because the new points need not be signs or axes.
+Let $\mathcal B$ denote the supports. A triple of positions is
+\emph{free} if no block contains it. A pair is \emph{marked} if
+its cyclic distance is 2 or 3.
+
+\begin{lemma}\label{lem:links}
+Every free triple contains exactly one marked pair. For each position
+$i$, let $\mathcal L_i$ consist of the seven sets $B\setminus\{i\}$
+for $B\in\mathcal B$ containing $i$. Each other position $j$ occurs in
+$d_j=2$ or 3 of these sets, three of them having degree two. Write
+$N_j$ for the positions different from $i,j$ that never occur together
+with $j$ in $\mathcal L_i$. Any two elements of $N_j$ occur together
+in some member of $\mathcal L_i$. If $d_j=3$, then $|N_j|=2$.
+If $d_j=2$, then $|N_j|=4$ and some three of them occur together.
+\end{lemma}
+\begin{proof}
+We can take $i=0$. The members of $\mathcal L_0$ are as follows.
+\[
+\begin{array}{rrrrrr@{\qquad}rrrrrr}
+1&4&5&7&9&10 & 6&7&10&11&13&15\\
+1&7&8&11&12&14 & 2&3&9&10&13&14\\
+2&4&5&11&12&15 & 1&3&5&6&12&13\\
+3&4&6&8&9&15 &&&&&&
+\end{array}
+\]
+Taking complements of the union of the sets containing $j$ inside
+the 15 positions gives, in order of $j=1,\ldots,15$,
+\[
+\begin{array}{ccccc}
+\{2,15\}&\{1,6,7,8\}&\{7,11\}&\{13,14\}&\{8,14\}\\
+\{2,14\}&\{2,3\}&\{2,5,10,13\}&\{11,12\}&\{8,12\}\\
+\{3,9\}&\{9,10\}&\{4,8\}&\{4,5,6,15\}&\{1,14\}.
+\end{array}
+\]
+These lists give the asserted co-occurrences directly. The free triples
+through zero are precisely $\{0,j,k\}$ with $k\in N_j$. Their
+unordered cyclic distances are
+$(1,1,2),(2,4,6),(2,5,7),(2,6,8),(3,4,7),(3,5,8)$,
+which proves the marking rule.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+Let $z$ be a nonnegative vector on the 15 positions of $\mathcal L_i$.
+Suppose that on each member the four largest entries sum to at most
+one. Put $v=\max_j z_j$. Then
+\[
+ \|z\|^2\le F(v),\qquad F(v)=\tfrac34+\tfrac32v-\tfrac14v^2 .
+\]
+Equality requires $v=1$ and two entries equal to one, the others
+being zero.
+\end{lemma}
+\begin{proof}
+First take $0\le v\le 11/20$. Let $U(v)$ be the maximum squared norm
+of six nonnegative entries bounded by $v$ with the largest four
+summing to at most one. Count each square in a member of
+$\mathcal L_i$ with weight $1/3$. Three positions need a further
+weight $1/3$ each. Thus
+\[
+ \|z\|^2\le \tfrac73 U(v)+v^2 .
+\]
+The following short table suffices.
+\[
+\begin{array}{c|rrrrr}
+v &0&1/4&1/3&1/2&11/20\\ \hline
+U(v)&0&3/8&3/8&1/2&101/200
+\end{array}
+\]
+To check it, expand the six sorted entries in initial segments of
+ones as in Theorem~\ref{thm:eight}.  The two constraints have weights
+$1$ and $w_l=\min(l,4)$ on the segment of length $l$. A vertex is
+zero, is on one ray with squared norm $l\min(v,1/w_l)^2$, or has
+squared norm
+\[
+ jv^2+(l-j)\left(\frac{1-jv}{w_l-j}\right)^2,
+ \qquad 1\le j< w_l,\quad 1/w_l\le v\le 1/j .
+\]
+Substitution gives the table. On each interval the eligible expressions
+are convex quadratics, so the endpoint bounds interpolate from above.
+At all five endpoints $\tfrac73 U(v)+v^2<F(v)$, and $F$ is concave.
+
+For $11/20\le v\le1$ choose $j$ with $z_j=v$. On each of its $d_j$
+sets the other five entries have their three largest summing to at
+most $1-v$. By Lemma~\ref{lem:sum} their squared norm is at most
+$(1-v)^2$. Only $N_j$ is left.  If $d_j=3$, its two entries sum to
+at most one and are bounded by $v$, giving at most $v^2+(1-v)^2$
+in squares.  If $d_j=2$, the four entries have pairwise sums at most
+one and a triple with sum at most one. Their squared norm is at most
+$1-v+v^2$. Indeed, if their largest $w$ is at most $1/2$, the triple
+contributes at most $1/2$ and the fourth entry at most $1/4$ in
+squares. Otherwise the other entries are at most $1-w$. If $w$ is
+outside the triple their squared sum is at most $1-w$. If it is inside
+the triple their squared sum is at most $2(1-w)^2\le1-w$. Now use
+$w\le v$ and monotonicity of $1-w+w^2$ on $[1/2,1]$.
+
+Together these give
+\[
+ \|z\|^2\le\max\{2v^2+4(1-v)^2,\,v^2+2(1-v)^2+1-v+v^2\}
+ =4v^2-5v+3\le F(v).
+\]
+The last difference is $(1-v)(17v-9)/4$, positive until $v=1$.
+At $v=1$ all positions sharing a set with $j$ vanish.
+The remaining square sum can equal one only at a single unit entry,
+by the same estimates for $N_j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cyclic}]
+For a candidate unit vector $x$ set $\beta=\sqrt7\,s$ and
+$y=|x|/\beta$ coordinatewise. The sign condition forces the largest
+five entries on each block to sum to at most one, regardless of parity.
+Take $a=y_i$ maximal. Every pair occurs in a block, so $a\le1$,
+with equality impossible since $\beta>1$ and all remaining entries
+would vanish. Write
+\[
+ r=a/(1-a),\qquad z_j=y_j/(1-a)\quad(j\ne i),\qquad
+ v=\max_{j\ne i}z_j\le\min(1,r).
+\]
+The hypotheses of Lemma~\ref{lem:tail} hold. Since
+$\|y\|^2=1/\beta^2\ge3/4$,
+\[
+  F(r)=\tfrac34(1+r)^2-r^2\le\|z\|^2\le F(v).
+\]
+For $r<1$ the lower bound is at least $F(v)$ with equality impossible
+by Lemma~\ref{lem:tail}. For $1<r<5$ it is greater than $2=F(1)$.
+If $r=1$, equality forces $s=2/\sqrt{21}$ and three coordinates of
+$x$ of magnitude $1/\sqrt3$, the rest zero. The support must be free.
+Otherwise $r\ge5$, so $x$ has a signed coordinate at least
+$5\beta/6\ge5/(2\sqrt7)$. Two candidates with the same such label
+have inner product at least $2(5/(2\sqrt7))^2-1=11/14>s$.
+This gives the bound 32 on additions below the jump.
+The signed axes attain it.
+
+At the jump there are $32\cdot4=128$ signed marked pairs, with
+independent signs on the two positions. Each free signed triple uses
+one. Two distinct triples using the same signed pair on different
+supports would have inner product $2/3$. On the same support they
+can share a signed pair, since flipping just the third sign gives
+inner product $1/3$.
+Thus each signed marked pair can carry at most two triples.
+An axis label occupied by a nontriple candidate also excludes capacities.
+Suppose its signed coordinate is at least $5\beta/6$.
+Each other coordinate has magnitude at most $\beta/6$, by the
+block inequality for pairs. A triple using the label and agreeing
+weakly in sign with one more coordinate would have product at least
+$(5\beta/6-\beta/6)/\sqrt3=4/9>2/\sqrt{21}$.
+At each of the four marked neighbours at least one choice of sign
+therefore leaves the corresponding signed marked pair unused.
+For $m$ occupied axis labels this leaves at least $4m/2$ signed
+marked pairs unused, since a pair has two ends. The total number of
+additions is at most $m+2(128-2m)\le256$.
+
+For equality take all eight signs on each of the following supports,
+normalizing by $\sqrt3$.
+\[
+\begin{array}{llll}
+\{0,1,2\}&\{0,3,7\}&\{0,4,13\}&\{0,5,8\}\\
+\{0,9,12\}&\{0,14,15\}&\{1,3,9\}&\{1,4,8\}\\
+\{1,5,14\}&\{1,7,15\}&\{1,10,13\}&\{2,3,4\}\\
+\{2,5,9\}&\{2,6,15\}&\{2,10,12\}&\{2,11,14\}\\
+\{3,5,10\}&\{3,6,14\}&\{3,8,11\}&\{3,12,15\}\\
+\{4,5,6\}&\{4,7,11\}&\{4,12,14\}&\{5,7,12\}\\
+\{5,13,15\}&\{6,8,12\}&\{6,9,13\}&\{7,8,9\}\\
+\{7,10,14\}&\{8,10,15\}&\{9,10,11\}&\{11,12,13\}\\
+\end{array}
+\]
+Each is free by Lemma~\ref{lem:links} and its lists, and no two share
+two positions, as can be checked by listing their 96 pairs.
+Thus distinct new vectors have inner product at most $1/3$.
+Their products with the core are bounded by $2/\sqrt{21}$, since
+only two positions can overlap. This bound is attained by matching
+two signs in a block, with parity set on the other positions.
+All estimates and constructions are independent of the block parities.
+\end{proof}

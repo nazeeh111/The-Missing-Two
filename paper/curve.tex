@@ -1,0 +1,101 @@
+\section{The complete axis replacement problem in dimension eight}
+\label{sec:curve}
+
+The next result determines the entire tradeoff when signs are retained.
+It also allows arbitrary existing vacancies in the axis set.
+
+\begin{theorem}\label{thm:curve}
+Fix $R\subseteq A_8$, $r=|R|$, and let $p$ count the opposite pairs
+in $R$. At cosine $1/2$,
+\[
+  M_{C_8\setminus R}(1/2)=144-r+
+       \max\left\{2r,\binom r2-p\right\}.
+\]
+Every intermediate size from $144-r$ to this value is attainable.
+The upper bound allows all real directions.
+\end{theorem}
+
+\begin{proof}
+The two constructions are the cyclic pairs of Theorem~\ref{thm:eight}
+on the vacant labels, or $(u+v)/\sqrt2$ on every nonopposite pair
+$u,v\in R$. Two distinct vectors of the latter kind share at most
+one positive contribution unless they have the same support, when
+their product is nonpositive. Their products against $H_8$ are at most
+$1/2$, and against the retained axes at most zero. Take subsets for
+intermediate sizes.
+
+For the converse, write $k=1/\sqrt2$. Any added unit vector has
+largest magnitude $a\ge k$, by the sum of its six largest magnitudes
+being at most $\sqrt2$ and Lemma~\ref{lem:sum}. If $a=k$, the tail
+has norm $k$ and its five largest magnitudes sum to at most $k$.
+Thus exactly one other entry is nonzero. Such vectors correspond to
+edges joining nonopposite vacant labels. We call the other vectors
+strict, with unique label $u\in R$ and $a>k$. We allow even the
+restoration of $u$ itself.
+
+Write a strict vector as $a u+c v+w$, where $v$ is a largest signed
+transverse direction, $c\ge0$ its magnitude and $w$ perpendicular to
+$u,v$. Put $\eta=\|w\|$, $b^2=c^2+\eta^2$, $L=2k-a$ and $\delta=a-k$.
+The key estimate is
+\begin{equation}\label{eq:spread}
+ \eta\le\delta .
+\end{equation}
+Indeed $L^2-b^2=2\delta^2$, and Lemma~\ref{lem:sum} on the last six
+entries bounds $\eta\le L-c$. If $c\ge\eta$, then
+$2\delta^2\ge 2c\eta\ge 2\eta^2$.
+Otherwise $c<L/2$, and on the seven entries transverse to $u$ we have
+$b^2\le\max(cL,7L^2/25)$. If $b^2\le7L^2/25$, then $b^2\le\delta^2$.
+In the other case $c\ge b^2/L$ and $b^2<L^2/2$, so
+\[
+ \eta^2\le b^2-b^4/L^2=2b^2\delta^2/L^2\le\delta^2 .
+\]
+
+Two strict vectors with the same label must have opposite leading
+transverse directions for every choice in a tie. Indeed, unless
+$v'=-v$, their product is at least
+\[
+ aa'-\eta b'-c\eta'\ \ge\
+ aa'-k(\delta+\delta')=1/2+\delta\delta'>1/2.
+\]
+Hence at most two are possible. In case of two, each has a unique
+nonzero leading transverse coordinate of largest magnitude.
+An edge incident with $u$ requires its other signed endpoint to
+contribute at most $-\delta$ against a strict vector there. By
+\eqref{eq:spread} at most two endpoints qualify.
+
+We show that a label with two strict vectors admits no incident edge.
+An endpoint on the leading transverse coordinate conflicts with one
+of the two vectors. Any other endpoint requires $\eta=\delta$.
+In the proof of \eqref{eq:spread}, the case $c<\eta$ gives strict
+inequality for $\eta>0$ and the case $c\ge\eta$ requires $c=\eta$
+for equality. The endpoint must then account for all of $\eta$,
+giving a tie, also impossible.
+
+Let $F$ be the vacant labels with no strict vector, $f=|F|$, and let
+$E(F)$ count nonopposite pairs there. The $r-f$ other labels each
+account for at most three points including incident edges. Consequently
+the number of additions is at most
+\[
+ 3(r-f)+E(F).
+\]
+If $f=0$, count the edges instead with half weight at each end,
+giving at most $2r$. If $f=1$, at most one incident edge per
+single-strict label can go to $F$, giving at most $5(r-1)/2$.
+For $f\ge2$, the bound is at most $\max(3r-5,E(R))$.
+To see this, $f=2,3$ give at most $3r-5$ and $3r-6$ respectively,
+and for $f\ge4$ adjoining a label increases $E(F)$ by at least three.
+
+For $r\le5$ both extra bounds are at most $2r$.
+For $r\ge7$ they are at most $E(R)$ by $p\le r/2$.
+For $r=6$ the only possible excess is 13 instead of 12,
+requiring $p=3$ and $f=2$ with the two labels in $F$ nonopposite.
+Equality would require each of the four other labels to have one
+strict vector and two edges to $F$, with no edge counted twice.
+Yet the opposite of each label in $F$ is among those four and cannot
+join that label. This proves the theorem.
+\end{proof}
+
+In particular choosing the vacancies to minimize opposite pairs gives
+$p=\max(0,r-8)$. At $r=16$ the pair construction together with $H_8$
+is the familiar 240-vector $E_8$ configuration. The theorem optimizes
+only the stated completion problem.

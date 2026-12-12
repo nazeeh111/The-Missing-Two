@@ -65,8 +65,11 @@ if __name__ == '__main__':
     p.add_argument('--unit-tolerance', type=Fraction, help='check raw squared norms too')
     p.add_argument('--bound', type=Fraction, help='upper bound on normalized cosine')
     p.add_argument('--equal', type=Fraction, help='require exact normalized cosine')
+    p.add_argument('--signed-square', type=Fraction, help='require max cosine times its absolute value')
     a = p.parse_args()
     v, count, pair = inspect(a.file, a.dimension, a.size, a.unit_tolerance)
+    if a.signed_square is not None and v != a.signed_square:
+        raise SystemExit('signed square test failed')
     for t, exact in [(a.bound, False), (a.equal, True)]:
         if t is not None and (v > t*abs(t) or (exact and v != t*abs(t))):
             raise SystemExit("cosine test failed")

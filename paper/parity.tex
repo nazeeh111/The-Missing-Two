@@ -1,0 +1,203 @@
+\section{Axis labels and the first change in capacity}\label{sec:axes}
+
+For a finite subset $X$ of the unit sphere, write
+\[
+  \mu(X)=\max_{x\ne y\in X}\langle x,y\rangle,\qquad
+  M_X(s)=\max\{|Y|: X\subseteq Y,\ \mu(Y)\le s\}.
+\]
+We use $M_X$ only for $\mu(X)\le s<1$.  Put
+\[
+  H_d=\{d^{-1/2}(\epsilon_1,\ldots,\epsilon_d):\epsilon_i=\pm1,\
+             \textstyle\prod_i\epsilon_i=1\},\quad
+  A_d=\{\pm e_i:1\le i\le d\},\quad C_d=H_d\cup A_d .
+\]
+The sign vectors form a demihypercube, also called a hemicube.
+The number of minus signs is even.  We use this convention throughout.
+Two sign vectors differing in $j$ positions have inner product $1-2j/d$.
+Thus $\mu(H_d)=1-4/d$ and
+$\mu(C_d)=\max(1-4/d,1/\sqrt d)$ for $d\ge 6$.
+
+\begin{lemma}\label{lem:sum}
+Let $z_1\ge\cdots\ge z_m\ge0$ and $L=z_1+\cdots+z_k$, $1\le k\le m$.
+Then
+\[
+ \sum_{i=1}^m z_i^2\le\max\{z_1L,mL^2/k^2\}.
+\]
+In particular, if $k^2>m$ then $\|z\|\le L$, with equality for
+nonzero $z$ only when it has one nonzero coordinate.
+\end{lemma}
+\begin{proof}
+Write $b=z_k$.  On $[b,z_1]$ the chord joining the endpoints of the
+parabola bounds it above. Summing gives at most
+$(z_1+b)L-kz_1 b+(m-k)b^2$. This is convex in $b$ on $[0,L/k]$.
+Use its two endpoint values. Equality in the last assertion requires
+$z_1=L$.
+\end{proof}
+
+For a unit vector $x$ let $z_i$ be the nonincreasing rearrangement of
+its absolute coordinates. Define
+$h(x)=\sqrt d\max_{u\in H_d}\langle x,u\rangle$.
+This equals $\sum_i z_i$ when the matching signs have even parity,
+and $\sum_i z_i-2z_d$ otherwise. Either expression works at a zero.
+In particular $h(x)\ge\sum_{i=1}^{d-2}z_i$.
+
+\begin{lemma}\label{lem:label}
+If $d\ge6$ and $h(x)<\sqrt2$, then $a=z_1>1/\sqrt2$ and
+\[
+ a+\sqrt{1-a^2}\le h(x).
+\]
+Equality in this inequality requires at most two nonzero coordinates.
+\end{lemma}
+\begin{proof}
+If $a\le1/\sqrt2$, Lemma~\ref{lem:sum} with $k=d-2$ bounds the squared
+norm strictly below one, since $(d-2)^2>2d$.  For the second assertion
+apply it to the last $d-1$ entries with $k=d-3$, using
+$(d-3)^2>d-1$.
+\end{proof}
+
+Call the unique signed axis closest to such an $x$ its \emph{label}.
+The following form separates the tolerance on old points from the one
+on new pairs. This distinction also allows errors in the old points.
+
+\begin{theorem}\label{thm:label}
+Let $d\ge6$, $0\le s<1$ and $1\le B<\sqrt2$. Suppose all new unit
+vectors $x$ satisfy $h(x)\le B$ and mutual inner products at most $s$.
+If
+\begin{equation}\label{eq:cap}
+ B^2<1+\sqrt{1-s^2},
+\end{equation}
+there are at most $2d$ such vectors. At equality there are at most
+$4d$. A label used twice at equality has precisely the two vectors
+\[
+  a u+b e_j,\qquad a u-b e_j,\qquad
+  a=\sqrt{(1+s)/2},\quad b=\sqrt{(1-s)/2},\quad e_j\perp u ,
+\]
+where $u$ denotes the label.
+\end{theorem}
+\begin{proof}
+Set $\theta=\arccos(s)/2$. On $[0,\pi/4]$ the function
+$\cos t+\sin t$ increases, and its square at $\theta$ is the right
+side of \eqref{eq:cap}. Lemma~\ref{lem:label} puts each vector
+within angle $\theta$ of its label, strictly within in the strict case.
+Two with the same label require angular separation at least $2\theta$.
+This forces both onto the boundary with opposite transverse components,
+as is also immediate from Cauchy--Schwarz.  Equality in
+Lemma~\ref{lem:label} forces a single transverse coordinate.
+A third vector cannot be opposite to both.
+\end{proof}
+
+\begin{corollary}\label{cor:jump}
+For $d=6,7$ put $\tau_d=\sqrt{2d-1}/d$. Then
+\[
+ M_{H_d}(s)=
+ \begin{cases}
+  2^{d-1}+2d,&\mu(C_d)\le s<\tau_d,\\
+  2^{d-1}+4d,&s=\tau_d .
+ \end{cases}
+\]
+At the jump every intermediate size can be realized by replacing
+one signed axis at a time by a pair, with exactly one old point moved
+per unit increase when all of $H_d$ is retained.
+\end{corollary}
+\begin{proof}
+Use $B=s\sqrt d$.  The increasing left and decreasing right sides
+of \eqref{eq:cap} agree at $\tau_d$. The signed axes realize the first
+bound. At equality send each $u=\pm e_i$ to the pair in
+Theorem~\ref{thm:label} with $j=i+1$ cyclically. Its maximum dot product
+against $H_d$ is $(a+b)/\sqrt d=\tau_d$. Between pairs with different
+underlying indices the upper bound is $ab$ or zero.
+Opposite labels of the same index give at most $-a^2+b^2$.
+An unsplit different axis gives at most $b$ and an unsplit opposite
+axis gives $-a$. We have $ab\le b\le\tau_d$ since $\tau_d\ge1/2$.
+An original axis left in place occupies its label alone. Counting
+labels gives the lower bound on the number of replacements.
+\end{proof}
+
+In dimension seven, $64+14=78$ and $64+28=92$. The least possible
+cosine for \emph{any} size from 79 through 92 containing this $H_7$
+is $\sqrt{13}/7$. This obstruction survives simultaneous small movements.
+If every old sign has a representative at Euclidean distance at most
+$\delta$ in a code with cosine at most $s$, discard these representatives
+and use $B=\sqrt7(s+\delta)$ on the remainder, by Cauchy--Schwarz.
+At $s=3/7$, any code of size at least 79 must therefore miss at least
+one sign by at least
+\begin{equation}\label{eq:radius}
+ \sqrt{(1+\sqrt{1-9/49})/7}-3/7 .
+\end{equation}
+This holds after every common orthogonal change of basis.
+
+\subsection{Insertion without any changes}
+The absence of spare labels differs from the obstruction imposed by
+already occupied axes. Here is the exact insertion threshold in the
+second setting.
+
+\begin{proposition}\label{prop:fixed}
+For $C_7$ the least cosine allowing one further point, or two further
+points, is $(13-4\sqrt7)^{-1/2}$.
+\end{proposition}
+\begin{proof}
+If the new point has inner products at most $s$ against $C_7$, divide
+the sorted magnitudes by $s$, obtaining $z_1\le1$ and
+$\sum_{i=1}^5 z_i\le\sqrt7$. To maximize the squared norm one can
+set the last two coordinates to $m=z_5$ and exhaust the budget on
+the first five. For fixed $m$, transferring mass to the larger of two
+entries in $(m,1)$ increases their sum of squares. Hence all but at
+most one entry are at $1$ or $m$. On each interval with the same
+number of ones this gives a convex quadratic in $m$. Its endpoints
+are $m=0$ and $(\sqrt7-j)/(5-j)$ for $j=0,1,2$.  The latter give
+$j+(7-j)m^2$, all strictly smaller than the value at zero,
+$2+(\sqrt7-2)^2=13-4\sqrt7$. Thus $1/s^2$ is at most this value.
+The normalized directions of $\pm(1,1,\sqrt7-2,0,0,0,0)$ attain the
+bound simultaneously.
+\end{proof}
+
+\subsection{An angle-preserving repair}
+The obstruction in Corollary~\ref{cor:jump} changes at the next
+dimension. The following statement counts all old points that change,
+including any old signs.
+
+\begin{theorem}\label{thm:eight}
+At cosine $1/2$, a code of size 146 can be obtained from the 144
+points of $C_8$ by moving exactly two points and inserting two more.
+No such extension is possible by moving at most one old point.
+\end{theorem}
+\begin{proof}
+Replace $\pm e_1$ by the four independent sign choices
+$(\pm\sqrt3\, e_1\pm e_2)/2$. The within-pair cosine is $1/2$,
+and $(\sqrt3+1)/(2\sqrt8)<1/2$ bounds the products with $H_8$.
+The same cyclic rule as before works for any selection of signed axes.
+
+If one axis is removed, all candidates for replacement or insertion
+have largest magnitude $a$ and second magnitude at most $1/2$.  The
+sum of the largest six magnitudes is at most $\sqrt2$. Apply
+Lemma~\ref{lem:sum} with $m=7,k=5$ to the tail to get
+\[
+ 1\le a^2+\tfrac12(\sqrt2-a),
+\]
+since $(7/25)\sqrt2<1/2$. The right side is less than one on
+$[0,\sqrt{2/3}]$ by convexity. Thus all candidates project by more
+than $\sqrt{2/3}$ onto the removed axis with its specified sign.
+Three of them would have a sum of squared length greater than six,
+whereas their pairwise constraints give at most six.
+
+If one sign is removed, all magnitudes are at most $1/2$.  The second
+largest unscaled product against the signs (counting ties) is at least
+$z_1+\cdots+z_6-z_7-z_8$. Indeed, matching even parity allows a flip
+of the two smallest entries. Odd parity allows two choices for a
+single flip.  This expression must be at most $\sqrt2$.
+In the sorted nonnegative cone write $z=\sum_{i=1}^8 c_i r_i$ where
+$r_i$ has $i$ initial ones and the remaining entries zero.
+Then $c_i\ge0$, $\sum c_i\le1/2$, and $\sum w_i c_i\le\sqrt2$ with
+$w=(1,2,3,4,5,6,5,4)$.  A vertex uses at most two positive $c_i$.
+A single ray gives squared norm at most
+$i\min(1/4,2/w_i^2)$, reaching one only at $i=8$.
+A mixed vertex uses $j=1,2$ and $i\ge3$ and gives
+\[
+ j/4+(i-j)\left(\frac{\sqrt2-j/2}{w_i-j}\right)^2
+ \le j/4+(8-j)\left(\frac{\sqrt2-j/2}{4-j}\right)^2<1 ,
+\]
+where the maximum of $(i-j)/(w_i-j)^2$ for $3\le i\le8$ is
+at $i=8$. By convexity the only unit possibility has equal magnitudes.
+Odd parity then has multiple violations, and even parity permits
+only the deleted vector. This also rules out direct insertion.
+\end{proof}

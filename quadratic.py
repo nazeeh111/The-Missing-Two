@@ -6,6 +6,10 @@ from pathlib import Path
 
 
 def check(path, n, d, D, P, Q, R=0):
+    return verify_rows(Path(path).read_text(encoding="ascii").splitlines(), n,d,D,P,Q,R)
+
+
+def verify_rows(lines, n, d, D, P, Q, R=0):
     def entry(s):
         x, *y = s.split(':')
         if len(y) > 1:
@@ -30,8 +34,7 @@ def check(path, n, d, D, P, Q, R=0):
 
     if P <= 0 or sign((Q, R), (P, 0)) <= 0:
         raise ValueError("expected a cosine strictly between zero and one")
-    data = [[entry(s) for s in line.split(',')] for line in
-            Path(path).read_text(encoding='ascii').splitlines()]
+    data = [[entry(s) for s in line.split(',')] for line in lines]
     if len(data) != n or any(len(u) != d for u in data):
         raise ValueError("shape")
     lens = [dot(u, u) for u in data]
@@ -55,6 +58,7 @@ def check(path, n, d, D, P, Q, R=0):
 
 
 CASES = {
+    'layers80': (80, 7, 3, 25, 121), 'layers81': (81, 7, 3, 25, 121),
     'split6': (46, 6, 11, 11, 36), 'cycle6': (56, 6, 11, 11, 36),
     'split7': (80, 7, 13, 13, 49), 'cycle7': (92, 7, 13, 13, 49),
     'fixed7': (80, 7, 7, 1, 13, -4),
