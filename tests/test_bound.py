@@ -25,7 +25,7 @@ class ThreePoint(unittest.TestCase):
         self.assertFalse(proof.negative([5],[1]))
 
     def test_elevated_majorant(self):
-        for d in (2,3,9):
+        for d in (2,3,9,13):
             values=[(-1)**j*(j*j+7) for j in range(2*d+1)]
             out=proof.majorant(values,proof.transfer(d))
             for i in range(2*d+1):

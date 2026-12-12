@@ -25,12 +25,14 @@ cells7-81.csv. The file orbit7-81.csv is the earlier witness with the
 68-point component fixed. The existence and local optimality theorems
 use the algebraic roots specified in parameters.txt and parameters81.txt.
 
-The three-point proof uses the 240 integers in data/upper7.txt.
-For direct degree-18 Bernstein subdivision, run
+The proof that 85 points are impossible at cosine 3/7 uses the 588
+integers in data/upper7-85.txt. For full degree-26 subdivision run
 python3 src/threepoint.py --direct. The default speedup is also exact.
-The optional NumPy program src/find_bound.py fits another polynomial
-on the 492 retained triples in results/upper-support.txt and tests it
-on the full domain. Pass a new output file as the sole argument.
+The optional NumPy program src/find_bound.py fits a polynomial on
+the 1278 triples in results/upper-support85.txt and tests it on the
+full domain. Pass a fresh output filename. Use --small for the
+earlier test excluding 86, based on 492 triples. Its certificate
+in data/upper7.txt is also checked by verify.py.
 
 The data directory contains the coordinates and the cone lists. The
 lists in data/fans use one-based indices. One transition list is checked

@@ -54,6 +54,7 @@ def payload():
     contents = {n+'.tex':raw(f'paper/{n}.tex') for n in TEX.split()}
     contents['anc/README.txt'] = raw('submission/ancillary.txt')
     fixed = ['check.py','edits.py','quadratic.py','exact80.py','verify.py',
+             'data/upper7-85.txt','results/upper-support85.txt',
              'data/upper7.txt','results/upper-support.txt','tests/test_bound.py',
              'tests/test_checks.py','tests/test_cube.py','data/parameters.txt','data/parameters81.txt']
     fixed.extend(f'results/tuned/{d}-{i}.csv' for d in (7,8) for i in range(8))

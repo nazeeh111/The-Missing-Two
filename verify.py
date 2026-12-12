@@ -115,8 +115,12 @@ def main():
     erasures.verify()
     hyperplanes.run()
     global_bound.run()
-    require(gridcheck.check(threepoint.DEFAULT)==(86,9,6859),'three-point interpolation')
-    require(threepoint.run()==(86,9,[0,0,3,60,250,298,397,170]),'three-point exclusion')
+    for file,n,m,counts in (
+        (threepoint.SMALL,86,9,[0,0,3,60,250,298,397,170]),
+        (threepoint.DEFAULT,85,13,[0,0,2,31,399,943,998,1015,804,798,503,130])
+    ):
+        require(gridcheck.check(file)==(n,m,(2*m+1)**3),'three-point interpolation')
+        require(threepoint.run(file)==(n,m,counts),'three-point exclusion')
     materialize.run()
     x,X,Z,edges=rigidity.core()
     radius=rigidity.stress(x,Z,edges)

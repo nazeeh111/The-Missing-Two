@@ -161,9 +161,9 @@ class Frames(unittest.TestCase):
                     tight=Search('file.csv',79,20,1,pinned=range(15,70))
                     self.assertEqual(tight.solve(),('excluded',None))
                     self.assertIn('Pinned signs',tight.certificate)
-                    loose=Search('file.csv',86,78,1)
+                    loose=Search('file.csv',85,78,1)
                     self.assertEqual(loose.solve(),('excluded',None))
-                    self.assertIn('85',loose.certificate)
+                    self.assertIn('84',loose.certificate)
                 else:
                     n={'cube7-18':69,'zero7-72':73,'stars7-36':37}[name]
                     direct=Search('file.csv',n,0,1)

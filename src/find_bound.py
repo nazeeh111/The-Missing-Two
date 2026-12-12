@@ -84,8 +84,8 @@ class Model:
         A,b=self.constraints(points)
         x=self.interior(A)
         d=2*self.m
-        weight=.011
-        for stage in range(11):
+        weight,stages=(.005,13) if self.N==85 else (.011,11)
+        for stage in range(stages):
             mu=.0005*.25**stage
             for iteration in range(40):
                 residual=b-A@x
@@ -145,9 +145,12 @@ if __name__=='__main__':
     from threepoint import run
     cli=ArgumentParser(description=__doc__)
     cli.add_argument('out',type=Path)
-    cli.add_argument('--points',type=Path,default=ROOT/'results/upper-support.txt')
+    cli.add_argument('--points',type=Path)
+    cli.add_argument('--small',action='store_true',help='fit the smaller certificate excluding 86')
     opt=cli.parse_args()
-    model=Model(9,86)
-    model.save(model.search(np.loadtxt(opt.points)),opt.out)
+    model=Model(9,86) if opt.small else Model(13,85)
+    default='upper-support.txt' if opt.small else 'upper-support85.txt'
+    points=opt.points or ROOT/'results'/default
+    model.save(model.search(np.loadtxt(points)),opt.out)
     # A sampled bound alone never certifies a polynomial.
     run(opt.out)

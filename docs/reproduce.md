@@ -122,7 +122,7 @@ python3 -B -c "from quadratic import check; print(len(check('work/repaired.csv',
 | Thirteenth addition | `transition.py` uses the same cone indices with two different lists of vectors |
 | Fixed decimal input | `fan.py` verifies both orientation and integer normal equations |
 | Elementary two-point upper bound of 87 | `global_bound.py` |
-| [Three-point upper bound of 85](global.md) | `threepoint.py`, `gridcheck.py` |
+| [Three-point upper bound of 84](global.md) | `threepoint.py`, `gridcheck.py` |
 
 The following generators rewrite the corresponding files in `data/`.
 Use them on a clean checkout to compare the regenerated formulas.

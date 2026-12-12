@@ -6,11 +6,11 @@ spherical harmonics in the three-point method of Bachoc and Vallentin
 \begin{theorem}\label{thm:global}
 Without any restriction on the positions of the points,
 \[
- 78\le A(7,3/7)\le85 .
+ 78\le A(7,3/7)\le84 .
 \]
 \end{theorem}
 \begin{proof}
-The lower bound is $C_7$. It suffices to exclude $N=86$, since any
+The lower bound is $C_7$. It suffices to exclude $N=85$, since any
 larger code has a subset of that size. Let $P_k^{(d)}$ denote the
 normalized Gegenbauer polynomials for the sphere in $\mathbb R^d$.
 They start with $1,t$ and satisfy
@@ -33,8 +33,8 @@ third indices coincide, giving $R_k(x,x,1)=(1-x^2)^k$.
 
 \smallskip
 \noindent\emph{Data.}
-Read the 240 integers in \texttt{upper7.txt} in order. The first
-two are $N=86$ and $m=9$. The next $2m$ are nonnegative weights
+Read the 588 integers in \texttt{upper7-85.txt} in order. The first
+two are $N=85$ and $m=13$. The next $2m$ are nonnegative weights
 $f_j$, $1\le j\le2m$. For $k=0,\ldots,m$ the next row is the
 upper triangle, in row order including the diagonal, of a symmetric
 matrix $M_k$ of order $m-k+1$. Each is positive definite. This is
@@ -115,19 +115,19 @@ expansion after substituting $u/2$ or $(1+u)/2$. Keep only children
 with nondecreasing dyadic interval indices in the three coordinates.
 The retained closed boxes cover all sorted triples, which suffice by
 symmetry. Starting with the unit cube, the numbers of accepted boxes
-at depths zero through seven are
+at depths zero through eleven are
 \[
- 0,\quad 0,\quad 3,\quad 69,\quad 202,\quad 210,\quad 281,\quad 154.
+ 0,\ 0,\ 2,\ 35,\ 401,\ 761,\ 742,\ 695,\ 594,\ 603,\ 287,\ 130.
 \]
-There are no remaining boxes. All operations are rational, implemented
+These 4250 boxes suffice. All operations are rational, implemented
 by the direct option of \texttt{threepoint.py}. This finishes the proof.
 \end{proof}
 
 For an independent check of coefficient formation, \texttt{gridcheck.py}
 uses the explicit Gegenbauer expansion and the real part of a complex
 power for the Chebyshev values. It compares both tensors with these
-formulas on the full $19^3$ grid with coordinates $i/18$. Since each
-individual degree is at most 18, agreement on this grid proves the
+formulas on the full $27^3$ grid with coordinates $i/26$. Since each
+individual degree is at most 26, agreement on this grid proves the
 polynomial identities. It does not by itself prove the sign between
 grid points.
 
@@ -146,6 +146,6 @@ dominates the exact one entry by entry. Add these three upper
 approximations back to the mixed tensor and apply the same box
 test with degree $m$ for both arrays. Failure to accept a box
 still calls for subdivision using the exact original polynomials.
-This second test certifies the inequality on 1178 boxes.
+This second test certifies the inequality on 5623 boxes.
 
 \subsection{What remains open}

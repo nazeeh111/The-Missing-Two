@@ -5,7 +5,8 @@ from math import comb,lcm
 from pathlib import Path
 from argparse import ArgumentParser
 
-DEFAULT=Path(__file__).resolve().parents[1]/"data/upper7.txt"
+DEFAULT=Path(__file__).resolve().parents[1]/"data/upper7-85.txt"
+SMALL=DEFAULT.with_name("upper7.txt")
 
 ONE={(0,0,0):1}
 
