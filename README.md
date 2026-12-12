@@ -50,8 +50,8 @@ eleventh loss is necessary. Its sufficiency is unknown.
 | The 14 signed axes | Greater than 0.43183. The threshold is unknown here. |
 | No restriction | An example below 0.45255. The optimum is unknown. |
 
-A [degree-nine linear programming bound](src/global_bound.py) gives
-$78\le A(7,3/7)\le87$ for unrestricted codes. Whether 80 points can
+An [exact three-point certificate](docs/global.md) gives
+**$78\le A(7,3/7)\le85$** for unrestricted codes. Whether 80 points can
 attain that angle remains open in this work. The [historical audit](docs/history.md)
 explains why we cannot identify the public code, or its angle, with
 the disputed 80-point entry in Ericson and Zinoviev’s 2001 book.
@@ -68,6 +68,7 @@ python3 exact80.py --size 81
 python3 check.py data/base7.csv 7 78 --equal 3/7
 python3 check.py data/orbit7-80.csv 7 80 --bound 0.452543809122 --unit-tolerance 1e-28
 python3 check.py data/cells7-81.csv 7 81 --bound 0.452920537141 --unit-tolerance 1e-28
+python3 src/threepoint.py
 python3 -Bu verify.py
 python3 package.py --check
 ```

@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'src'))
 from check import inspect, enclosure, decimal
 from algebraic import require
+import gridcheck, threepoint
 import block_group, cells81, completion81, controls, followup, symmetry81
 import curve, degrees, erasures, exact80, fan, global_bound, hyperplanes, incidence
 import materialize, orthants, prefix, printed, quadratic, references, rigidity, transition, trials
@@ -114,6 +115,8 @@ def main():
     erasures.verify()
     hyperplanes.run()
     global_bound.run()
+    require(gridcheck.check(threepoint.DEFAULT)==(86,9,6859),'three-point interpolation')
+    require(threepoint.run()==(86,9,[0,0,3,60,250,298,397,170]),'three-point exclusion')
     materialize.run()
     x,X,Z,edges=rigidity.core()
     radius=rigidity.stress(x,Z,edges)

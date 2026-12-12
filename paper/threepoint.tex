@@ -1,0 +1,151 @@
+\subsection{A certificate using three points}
+We can decrease the upper end of the interval by using projected
+spherical harmonics in the three-point method of Bachoc and Vallentin
+\cite{BV}. We give an integer certificate for this particular angle.
+
+\begin{theorem}\label{thm:global}
+Without any restriction on the positions of the points,
+\[
+ 78\le A(7,3/7)\le85 .
+\]
+\end{theorem}
+\begin{proof}
+The lower bound is $C_7$. It suffices to exclude $N=86$, since any
+larger code has a subset of that size. Let $P_k^{(d)}$ denote the
+normalized Gegenbauer polynomials for the sphere in $\mathbb R^d$.
+They start with $1,t$ and satisfy
+\[
+ (k+d-2)P_{k+1}^{(d)}(t)
+   =(2k+d-2)tP_k^{(d)}(t)-kP_{k-1}^{(d)}(t).
+\]
+Write $x,y,z$ for the inner products of an ordered triple, in the
+order $12,13,23$. Put $b=(1-x^2)(1-y^2)$ and
+\[
+ R_k(x,y,z)=b^{k/2}P_k^{(6)}\bigl((z-xy)/\sqrt b\bigr).
+\]
+Use the polynomial continuation at $b=0$. In particular $R_0=1$,
+$R_1=z-xy$ and
+\[
+ (k+4)R_{k+1}=(2k+4)(z-xy)R_k-kbR_{k-1}.
+\]
+The same formula applies to the triple in which the second and
+third indices coincide, giving $R_k(x,x,1)=(1-x^2)^k$.
+
+\smallskip
+\noindent\emph{Data.}
+Read the 240 integers in \texttt{upper7.txt} in order. The first
+two are $N=86$ and $m=9$. The next $2m$ are nonnegative weights
+$f_j$, $1\le j\le2m$. For $k=0,\ldots,m$ the next row is the
+upper triangle, in row order including the diagonal, of a symmetric
+matrix $M_k$ of order $m-k+1$. Each is positive definite. This is
+checked by repeatedly testing that the first diagonal entry is
+positive and replacing the matrix by its Schur complement there,
+using exact fractions.
+
+Use the Chebyshev polynomials $T_i$ of the first kind, given by
+$T_i(\cos\theta)=\cos(i\theta)$. Write $v_k(t)$ for the column with
+entries $T_i((7t+2)/5)$ for $0\le i\le m-k$, and put
+$K_k(x,y)=v_k(x)^{\mathsf T}M_kv_k(y)$. Define the symmetric polynomial
+\[
+\begin{aligned}
+ g(x)&=\sum_{j=1}^{2m} f_j\left(P_j^{(7)}(x)+\frac1{N-1}\right)
+       +\sum_{k=0}^m(1-x^2)^kK_k(x,x),\\
+ H(x,y,z)&=\sum_{\rm cyc}\left[g(x)+(N-2)\sum_{k=0}^m
+                       R_k(x,y,z)K_k(x,y)\right].
+\end{aligned}
+\]
+We claim that the integers above give
+\begin{equation}\label{eq:three-neg}
+ H<0 \quad\text{on}\quad [-1,3/7]^3\cap\{\Delta\ge0\},
+ \qquad \Delta=1+2xyz-x^2-y^2-z^2 .
+\end{equation}
+
+\smallskip
+\noindent\emph{Why this excludes $N$ points.}
+Every ordered triple of distinct points satisfies the domain
+conditions, since $\Delta$ is its Gram determinant. Sum $H$ over all
+such triples. The three cyclic parts give equal sums. In one part,
+each $P_j^{(7)}(x)+1/(N-1)$ gives $N-2$ times the sum of
+$P_j^{(7)}$ over all ordered pairs including the diagonal. This
+is nonnegative by the addition formula.
+
+For the remaining terms fix the first point $a$. Project each of the
+other $N-1$ points onto $a^\perp$ and normalize. The scalar product
+of two projected directions is $(z-xy)/\sqrt b$. By the same addition
+formula in dimension six the matrix of $R_k$ is positive semidefinite,
+as it multiplies the rows and columns of the harmonic Gram matrix by
+$(1-x^2)^{k/2}$ and $(1-y^2)^{k/2}$. For a vanishing projection use any
+direction, with factor zero for $k>0$ and one for $k=0$.
+Entrywise multiplication by the Gram matrix of $K_k$ preserves
+positive semidefiniteness, as seen by taking tensor products of the
+representing vectors. Its sum over all entries is therefore
+nonnegative. In the sum over distinct triples each diagonal term
+occurs $N-2$ times from $g$, and each off-diagonal term has that same
+factor. This contradicts \eqref{eq:three-neg}.
+
+\smallskip
+\noindent\emph{Verification of the strict inequality.}
+We specify the entire finite test. Put $x=(10u-7)/7$ and do the
+same in the other two coordinates. The new domain lies in the unit
+cube. Use tensor Bernstein coefficients of degree $d=2m$ in each
+variable for $H$ and $\Delta$. To convert a power $u^j$, its coefficient
+at slot $i$ is $\binom{i}{j}/\binom{d}{j}$. This follows by expanding
+the identity $u^j=u^j(u+1-u)^{d-j}$. The degree suffices by the
+displayed recurrences. Any common positive scaling of each array
+is allowed.
+
+On a box let $p_i,q_i$ be the resulting two arrays, with a joint
+index $i$. Accept the box when there exists $\lambda\ge0$ with
+$p_i+\lambda q_i<0$ at every index. Indeed the basis polynomials are
+nonnegative and sum to one, so this certifies $H<0$ wherever
+$\Delta\ge0$. To implement the test accept immediately if all
+$p_i<0$. Otherwise require $q_i<0$ whenever $p_i\ge0$, and check that
+\[
+ \max_{p_i\ge0}\frac{p_i}{-q_i}
+ <\min_{q_i>0}\frac{-p_i}{q_i},
+\]
+where an empty minimum is infinite.
+
+If the test fails, bisect each coordinate at its midpoint. On each
+coefficient line use consecutive pair averages, repeating until one
+value is left. The first entries down this triangle give the left
+half and the last entries in reverse order the right half. This
+is the Bernstein subdivision identity, obtained also by binomial
+expansion after substituting $u/2$ or $(1+u)/2$. Keep only children
+with nondecreasing dyadic interval indices in the three coordinates.
+The retained closed boxes cover all sorted triples, which suffice by
+symmetry. Starting with the unit cube, the numbers of accepted boxes
+at depths zero through seven are
+\[
+ 0,\quad 0,\quad 3,\quad 69,\quad 202,\quad 210,\quad 281,\quad 154.
+\]
+There are no remaining boxes. All operations are rational, implemented
+by the direct option of \texttt{threepoint.py}. This finishes the proof.
+\end{proof}
+
+For an independent check of coefficient formation, \texttt{gridcheck.py}
+uses the explicit Gegenbauer expansion and the real part of a complex
+power for the Chebyshev values. It compares both tensors with these
+formulas on the full $19^3$ grid with coordinates $i/18$. Since each
+individual degree is at most 18, agreement on this grid proves the
+polynomial identities. It does not by itself prove the sign between
+grid points.
+
+The default checker uses a speedup. Separate from $H$ its pure
+positive-degree terms in each single variable. The mixed tensor
+including the constant has degree at most $m$ in each variable.
+On each interval propose a degree-$m$ Bernstein upper approximation
+to the separated part. To certify it, elevate its coefficients
+to degree $2m$ by the matrix
+\[
+ E_{ij}=\binom{m}{j}\binom{m}{i-j}\big/\binom{2m}{i}.
+\]
+This identity follows by multiplying by $(u+1-u)^m$. Increase all
+proposed coefficients by a common amount until the elevated array
+dominates the exact one entry by entry. Add these three upper
+approximations back to the mixed tensor and apply the same box
+test with degree $m$ for both arrays. Failure to accept a box
+still calls for subdivision using the exact original polynomials.
+This second test certifies the inequality on 1178 boxes.
+
+\subsection{What remains open}

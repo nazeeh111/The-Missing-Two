@@ -14,6 +14,8 @@ python3 -B check.py data/cells7-81.csv 7 81 --bound 0.452920537141 --unit-tolera
 python3 -B check.py data/orbit7-80.csv 7 80 --bound 0.452543809122 --unit-tolerance 1e-28
 python3 -B quadratic.py
 python3 -B src/degrees.py
+python3 -B src/gridcheck.py
+python3 -B src/threepoint.py
 python3 -B verify.py
 python3 -B package.py --check
 ```
@@ -119,7 +121,8 @@ python3 -B -c "from quadratic import check; print(len(check('work/repaired.csv',
 | Five caps for the 78-point component | `completion81.py` |
 | Thirteenth addition | `transition.py` uses the same cone indices with two different lists of vectors |
 | Fixed decimal input | `fan.py` verifies both orientation and integer normal equations |
-| Elementary global upper bound | `global_bound.py` |
+| Elementary two-point upper bound of 87 | `global_bound.py` |
+| [Three-point upper bound of 85](global.md) | `threepoint.py`, `gridcheck.py` |
 
 The following generators rewrite the corresponding files in `data/`.
 Use them on a clean checkout to compare the regenerated formulas.

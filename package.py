@@ -23,10 +23,10 @@ DIGESTS = DEST/'SHA256SUMS'
 EPOCH = 1797076800
 
 # Keep this explicit. Do not traverse work directories or user-provided downloads.
-TEX = 'main parity orthants rounding erasures curve blocks numerical witness scores rigidity transition cells fivecaps repairs'
-PROGRAMS = ('algebraic archive_runs benchmark block_group blockers blocks build cells81 completion81 controls cube curve degrees erasures explore fan '
-            'followup frames global_bound holes hyperplanes incidence layers materialize orbit orthants '
-            'polar polar_trials polish prefix printed references repair rigidity score symmetric symmetry81 transition trials tuned')
+TEX = 'main parity orthants rounding erasures curve blocks numerical witness scores rigidity transition cells fivecaps repairs threepoint'
+PROGRAMS = ('algebraic archive_runs benchmark block_group blockers blocks build cells81 completion81 controls cube curve degrees erasures explore fan find_bound '
+            'followup frames global_bound gridcheck holes hyperplanes incidence layers materialize orbit orthants '
+            'polar polar_trials polish prefix printed references repair rigidity score symmetric symmetry81 threepoint transition trials tuned')
 DATA = ('cube7-18 cube7-68 stars7-36 stars7-61 zero7-72 '
         'cells7-78 cells7-81 cells7-82 cells7-83 '
         'belt2 belt3 belt2-repaired belt3-repaired blocked7-76 repair7-77 repair7-78 '
@@ -54,6 +54,7 @@ def payload():
     contents = {n+'.tex':raw(f'paper/{n}.tex') for n in TEX.split()}
     contents['anc/README.txt'] = raw('submission/ancillary.txt')
     fixed = ['check.py','edits.py','quadratic.py','exact80.py','verify.py',
+             'data/upper7.txt','results/upper-support.txt','tests/test_bound.py',
              'tests/test_checks.py','tests/test_cube.py','data/parameters.txt','data/parameters81.txt']
     fixed.extend(f'results/tuned/{d}-{i}.csv' for d in (7,8) for i in range(8))
     fixed.extend(f'results/followup/{a}-{i}.csv' for a in ('layers','polar') for i in range(8))

@@ -36,7 +36,8 @@ $0.452920537140078\ldots$. They
 improve specific public coordinate files. We isolate their
 algebraic parameters, determine the completion thresholds
 of their rigid components and give a general search procedure
-with finite exclusion certificates.
+with finite exclusion certificates. A three-point bound gives
+$78\le A(7,3/7)\le85$.
 \end{abstract}
 \maketitle
 
@@ -166,8 +167,9 @@ They follow from $(2j+5)tP_j=(j+5)P_{j+1}+jP_{j-1}$, starting
 with $P_0=1$. By the spherical harmonic addition formula,
 $\sum_{x,y}P_j(\langle x,y\rangle)\ge0$. Hence a code of size
 $N$ satisfies $16739727 N^2\le N f(1)$, giving
-$N\le1469188900/16739727<88$. We use this bound to delimit the
-question and do not claim it is the strongest available bound.
+$N\le1469188900/16739727<88$.
+
+\input{threepoint}
 
 An enlargement at the original angle must break a connected part
 of the contact graph described in Theorem~\ref{thm:erasures}.
@@ -230,5 +232,10 @@ I. Vahteristo, \emph{New spherical codes by tuning an annealing solver},
 I. Vahteristo, \emph{Solver, parameters and certificates for
 New spherical codes by tuning an annealing solver}, 2026,
 \href{https://doi.org/10.5281/zenodo.23270597}{doi:10.5281/zenodo.23270597}.
+\bibitem{BV}
+C. Bachoc and F. Vallentin,
+\emph{New upper bounds for kissing numbers from semidefinite programming},
+J. Amer. Math. Soc. \textbf{21} (2008), 909--924,
+\href{https://doi.org/10.1090/S0894-0347-07-00589-9}{doi:10.1090/S0894-0347-07-00589-9}.
 \end{thebibliography}
 \end{document}

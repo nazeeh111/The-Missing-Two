@@ -9,6 +9,8 @@ TeX files in the parent directory for checking the printed tables.
     python3 check.py data/orbit7-80.csv 7 80 --bound 0.452543809122 --unit-tolerance 1e-28
     python3 check.py data/cells7-81.csv 7 81 --bound 0.452920537141 --unit-tolerance 1e-28
     python3 src/degrees.py
+    python3 src/gridcheck.py
+    python3 src/threepoint.py
     python3 verify.py
 
 No package installation, network connection, external hull program or
@@ -22,6 +24,13 @@ rational numbers. The two submissions are the files orbit7-80.csv and
 cells7-81.csv. The file orbit7-81.csv is the earlier witness with the
 68-point component fixed. The existence and local optimality theorems
 use the algebraic roots specified in parameters.txt and parameters81.txt.
+
+The three-point proof uses the 240 integers in data/upper7.txt.
+For direct degree-18 Bernstein subdivision, run
+python3 src/threepoint.py --direct. The default speedup is also exact.
+The optional NumPy program src/find_bound.py fits another polynomial
+on the 492 retained triples in results/upper-support.txt and tests it
+on the full domain. Pass a new output file as the sole argument.
 
 The data directory contains the coordinates and the cone lists. The
 lists in data/fans use one-based indices. One transition list is checked

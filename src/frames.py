@@ -111,8 +111,8 @@ def needed(old,pinned,parity):
 
 def exclusion(old,key,size,moves,pins):
     """Return a proof reason or None. A missing reason does not imply feasibility."""
-    if key<=Q(9,49) and size>87:
-        return 'Degree-nine linear programming bound at cosine 3/7 gives at most 87.'
+    if key<=Q(9,49) and size>85:
+        return 'The three-point bound at cosine 3/7 gives at most 85.'
     if key>Q('0.43478')**2:
         return None
     basis=find(old)
