@@ -22,23 +22,26 @@ These tests also allow positive rescaling and arbitrary row order.
 
 \begin{corollary}\label{cor:movement}
 Every repair of $C_7$ to more than 78 points at cosine $3/7$ must
-lose at least eleven old directions. More generally suppose a code
+lose at least twelve old directions. More generally suppose a code
 at this bound contains the signed axes in some orthonormal frame.
 For each parity, form the graph on all 64 sign words of that parity
 with edges at distance two. Delete the words required to remain.
 Consider only components $K$ of size at least ten containing a
 tetrahedron or five members of a star of the opposite parity.
-Let $h(K)$ count the words in $K$ already missing from the input.
+Let $h(K)$ count the words in $K$ already missing from the input,
+and let $h$ count all missing words of that parity.
 An enlargement past 78 requires at least
 \[
-  1+\sum_{\text{two parities}}\min_K\max(0,10-h(K))
+  1+\sum_{\text{two parities}}\max\left(0,11-h,\min_K(10-h(K))\right)
 \]
-lost directions. An empty minimum precludes the enlargement.
+lost directions. An empty minimum or fewer than eleven unprotected
+words of either parity preclude the enlargement.
 \end{corollary}
 \begin{proof}
 At least one axis must move by Theorem~\ref{thm:axesfixed}.
-Theorem~\ref{thm:erasures} applies to either parity by reflecting
-one coordinate. The required connected set of omissions in each
+Theorems~\ref{thm:erasures} and~\ref{thm:ten} apply to either parity
+by reflecting one coordinate. At least eleven omissions are needed
+overall in each parity. The required connected set of omissions in each
 parity is contained in one of the corresponding components $K$.
 At least $10-h(K)$ omissions there must be new. The three sets
 of losses are disjoint.

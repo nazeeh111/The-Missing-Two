@@ -16,17 +16,21 @@ are disjoint for each submitted file and every corresponding reference.
 | Seven-dimensional input | Maximum inner product, outward enclosure | A maximizing pair, 1-based |
 | --- | --- | --- |
 | [Initial 80, credited to Vadim Borisov](https://spherical-codes.org/data/7/80) | [0.4526511531013477359859, 0.4526511531013477359860] | 58, 59 |
-| [Later 80, attribution unverified](https://spherical-codes.org/data/7/80) | [0.4526313466696964108069, 0.4526313466696964108070] | 35, 67 |
+| [Second 80, attribution unverified](https://spherical-codes.org/data/7/80) | [0.4526313466696964108069, 0.4526313466696964108070] | 35, 67 |
+| [Third 80, credited to Vadim Borisov](https://spherical-codes.org/data/7/80) | [0.4525888754528782964870, 0.4525888754528782964871] | 47, 53 |
 | [New 80](../data/orbit7-80.csv) | **[0.4525438091213157486003, 0.4525438091213157486004]** | 17, 57 |
 | [81, credited to Antoine Jay](https://spherical-codes.org/data/7/81) | [0.4529374953062866657356, 0.4529374953062866657357] | 1, 77 |
 | [New 81](../data/cells7-81.csv) | **[0.4529205371400785762120, 0.4529205371400785762121]** | 29, 41 |
 
-The same 80-point address returned two different files. A repeat of the
+The same 80-point address returned three different files. A repeat of the
 initial download agreed with the initial hash. A later response had a
 smaller cosine, while the table page retrieved at the time still displayed
 0.452651153102 and Borisov’s credit. The cause of this discrepancy is
 unknown. No credit or publication order is inferred for the second file.
-The 81-point download was unchanged on rechecking. Its table value of
+On another check on December 12, the table credited Borisov for
+0.452588875453. The third download agrees with that upper rounding.
+The 79- and 81-point files remained unchanged. The table credits
+Antoine Jay for 81 points. Its value of
 0.452937495307 is rounded up to twelve places. Values labelled approximate
 below use nearest rounding.
 
@@ -37,7 +41,7 @@ digest, row numbers, scale for those two rows, two squared lengths and
 a dot product after clearing denominators. These give offline lower bounds
 conditional on the recorded inputs. Independent verification of provenance
 requires the matching files. The full audit on the matching files checked
-all pairs, including both versions at size 80.
+all pairs, including all three versions at size 80.
 
 The [angle checker](../src/degrees.py) uses rational bounds for pi and
 alternating series for cosine. The respective gains in degrees are
@@ -45,7 +49,8 @@ alternating series for cosine. The respective gains in degrees are
 | Comparison | Strict lower bound | Strict upper bound |
 | --- | ---: | ---: |
 | New 80 against initial 80 | 0.006897223313528 | 0.006897223313530 |
-| New 80 against later 80 | 0.005624559624421 | 0.005624559624423 |
+| New 80 against second 80 | 0.005624559624421 | 0.005624559624423 |
+| New 80 against third 80 | 0.002895616908138 | 0.002895616908140 |
 | New 81 against public 81 | 0.001089826793835 | 0.001089826793837 |
 
 The ceilings at twelve decimal places are **0.452543809122** and
@@ -154,7 +159,7 @@ the published per-instance parameters.
   used an earlier archived 80-point entry, with 578 contacts and cosine near
   0.45388799206338. A similar point count alone does not identify the codes.
 * Exact fan certificates bound the insertion cosines of the fixed public
-  79 and 80, and of the new rounded 80. The latter is between 0.47787155
+  79, all three public versions of 80 and the new rounded 80. The latter is between 0.47787155
   and 0.47787197. The [cone proof](fan.md) explains the arithmetic.
   For the exact 68-point core, the two weighted covers further rule out
   **any** rearrangement of twelve fillers that would allow a thirteenth
@@ -187,7 +192,7 @@ formula](../src/cells81.py). The mathematical proof starts from that formula.
 As specified in the follow-up, we applied the original unrestricted
 solver to all three **unpolished** starts, with eight seeds and 20,000
 evaluations each. We separately repeated the 80-point warm start from
-the later download. [All 32 trials](../results/followup.csv) and
+the second and then the third downloads. [All 40 trials](../results/followup.csv) and
 [the histories](../results/followup-trace.csv) are included.
 
 | Size and start | Best | Median | Search CPU, seconds | Initialization CPU, seconds |
@@ -195,15 +200,19 @@ the later download. [All 32 trials](../results/followup.csv) and
 | 81, polar split | 0.453027033871 | 0.453247153889 | 55.241 | 0.017 |
 | 81, independent layers | 0.452940857845 | 0.453027267737 | 56.855 | 0.006 |
 | 81, public | 0.452937495306 | 0.452937495306 | 57.120 | 0.018 |
-| 80, later download | 0.452544503410 | 0.452631346670 | 58.138 | 0.025 |
+| 80, second download | 0.452544503410 | 0.452631346670 | 58.138 | 0.025 |
+| 80, third download | 0.452544451957 | 0.452588875453 | 37.986 | 0.011 |
 
 None of the 81-point anneals improved the public input. Local relaxation
-of the polar split achieved the improvement. One trial from the later
-80-point file improved its start, reaching approximately 0.452544503410
-with seed 2.
+of the polar split achieved the improvement. With each of the second and
+third public 80-point files, only seed 2 improved its start. The latter
+endpoint has cosine in [0.4525444519573246189433, 0.4525444519573246189434].
+The third file arrived after the first two controls. We reused all eight
+seeds, the same solver and 20,000 evaluations per seed. The different CPU
+times in these rows do not establish a difference in algorithmic efficiency.
 
 Across the initial 48 trials, 16 supplementary runs, [16 external
-controls](external.md) and these 32 follow-ups, the archived full-budget
-runs account for **2,240,000** objective and gradient evaluations.
+controls](external.md) and these 40 follow-ups, the archived full-budget
+runs account for **2,400,000** objective and gradient evaluations.
 This count excludes short implementation checks, initialization outside
 the recorded budgets, local refinements and certification.

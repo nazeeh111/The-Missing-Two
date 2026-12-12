@@ -77,4 +77,4 @@ to Vadim Borisov. Its rigid 68-point component led to a separate 81-point
 start by splitting a pole. After the core moved, the new 81-point geometry
 had three copies of the 24-cell and three triangles. Neither solution
 recovers the disputed entry. The [comparison](comparison.md) separates the
-two files returned for 80 points and records the independent controls.
+three files returned for 80 points and records the independent controls.

@@ -1,4 +1,4 @@
-"""Exact audits for the 81-point trials and the second 80-row reference."""
+"""Exact audits for the 81-point trials and the two later 80-row references."""
 from argparse import ArgumentParser
 from fractions import Fraction as Q
 from hashlib import sha256
@@ -13,8 +13,8 @@ from algebraic import require
 from check import inspect,decimal,enclosure
 from controls import table
 
-ARMS=('polar','layers','public','refresh')
-EXPORTED={(k,i) for k in ('polar','layers') for i in range(8)}|{('refresh',2)}
+ARMS=('polar','layers','public','refresh','third')
+EXPORTED={(k,i) for k in ('polar','layers') for i in range(8)}|{('refresh',2),('third',2)}
 
 
 def export(work,out):
@@ -23,8 +23,9 @@ def export(work,out):
     histories=[]
     for k in ARMS:
         for i in range(8):
-            if k=='refresh':
-                f=work/'updated-runs'/f'7-public-{i}.csv'
+            if k in ('refresh','third'):
+                runs='updated-runs' if k=='refresh' else 'dec12-runs'
+                f=work/runs/f'7-public-{i}.csv'
                 n=80
             else:
                 f=work/'polar-trials'/f'{k}-{i}.csv'
@@ -56,14 +57,14 @@ def verify(folder=ROOT/'results'):
             return list(csv.DictReader(f))
     records=read('followup.csv')
     history=read('followup-trace.csv')
-    require(len(records)==32 and len(history)==sum(int(r['cycles']) for r in records),
+    require(len(records)==40 and len(history)==sum(int(r['cycles']) for r in records),
             'coverage of follow-up')
     for k in ARMS:
         group=[r for r in records if r['arm']==k]
         require([int(r['seed']) for r in group]==list(range(8)),'seed list')
         unchanged=set()
         for i,r in enumerate(group):
-            n=80 if k=='refresh' else 81
+            n=80 if k in ('refresh','third') else 81
             require((r['d'],int(r['n']),int(r['evals']))==('7',n,20000),'dimensions')
             trace=[(int(t['cycle']),int(t['evals']),Q(t['incumbent']))
                    for t in history if (t['arm'],int(t['seed']))==(k,i)]
@@ -74,7 +75,8 @@ def verify(folder=ROOT/'results'):
             if (k,i) not in EXPORTED:
                 require(r['endpoint']=='reference','omitted public input')
                 unchanged.add((r['sha256'],r['lower'],r['upper'],r['i'],r['j']))
-                base='0.4529374953062867' if n==81 else '0.4526313466696965'
+                base={'public':'0.4529374953062867','refresh':'0.4526313466696965',
+                      'third':'0.4525888754528784'}[k]
                 require(abs(Q(r['upper'])-Q(base))<Q('1e-14'),'public normalization')
                 continue
             require(r['endpoint']==f'followup/{k}-{i}.csv','file label')
@@ -83,7 +85,7 @@ def verify(folder=ROOT/'results'):
             q,_,pair=inspect(path,7,n,Q('1e-14'))
             require(tuple(map(decimal,enclosure(q)))==(r['lower'],r['upper']) and
                     pair==(int(r['i']),int(r['j'])),'winner')
-        require(len(unchanged)==int(k in ('public','refresh')),'reference variants')
+        require(len(unchanged)==int(k in ('public','refresh','third')),'reference variants')
         scores=[Q(r['upper']) for r in group]
         print('Follow-up',k,n,'best',decimal(min(scores)),'median',
               decimal(round(median(scores),15),15),'search CPU',

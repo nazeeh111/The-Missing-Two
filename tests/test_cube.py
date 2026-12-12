@@ -153,10 +153,10 @@ class Frames(unittest.TestCase):
             with patch.object(Path,'read_text',return_value=text),patch('builtins.open',mock_open(read_data=text)):
                 if name=='base7':
                     self.assertIsNone(frames.find(old[2:]))
-                    stop=Search('file.csv',80,10,1)
+                    stop=Search('file.csv',80,11,1)
                     self.assertEqual(stop.solve(),('excluded',None))
-                    self.assertIn('11 losses',stop.certificate)
-                    go=Search('file.csv',80,11,1)
+                    self.assertIn('12 losses',stop.certificate)
+                    go=Search('file.csv',80,12,1)
                     self.assertEqual(go.solve(),('undecided',None))
                     tight=Search('file.csv',79,20,1,pinned=range(15,70))
                     self.assertEqual(tight.solve(),('excluded',None))
@@ -179,7 +179,11 @@ class Frames(unittest.TestCase):
         free={x for x in even if (x&7) in (0,7)}
         self.assertEqual(sorted(map(len,frames.components(free))),[8,8])
         self.assertIsNone(frames.needed(even,even-free,0))
-        self.assertEqual(frames.needed(even,set(),0),10)
+        self.assertEqual(frames.needed(even,set(),0),11)
+        connected={0,3,5,6,9,10,12,15,17,18}
+        self.assertIsNone(frames.needed(even,even-connected,0))
+        self.assertEqual(frames.needed(even-{3,5},set(),0),9)
+        self.assertEqual(frames.needed(even-{3,5},set(),1),0)
 
 
 if __name__=='__main__':

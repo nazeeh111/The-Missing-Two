@@ -32,11 +32,11 @@ python3 -B package.py --check
   exact squared maximum. A token `a:b` means a + b times the positive
   square root of that radicand. In `split8.csv`, for example, it is 3.
 * `src/degrees.py` uses rational enclosures for pi and cosine to
-  certify the angles in degrees. By default it checks the three stored
+  certify the angles in degrees. By default it checks the four stored
   reference pairs. Pass `work/private` to check matching source files too.
 * `verify.py` also runs negative controls, recounts every coordinate
-  file and checks the finite geometric certificates. It audits 112 trials,
-  re-scores 35 original endpoints, 16 external solver outputs and 17
+  file and checks the finite geometric certificates. It audits 120 trials,
+  re-scores 35 original endpoints, 16 external solver outputs and 18
   follow-up endpoints, and checks the polar refinement. Unchanged public
   starts have hashes and scores only. The complete run performs
   millions of exact integer comparisons. Use `python3 -Bu verify.py` to
@@ -68,10 +68,10 @@ For a mirror of the raw inputs, use names of the form `live-7-80.csv`
 and set `--references` to its path. Canonical hashing trims outer whitespace
 per nonblank line, preserves all coordinate tokens and writes one LF per
 row. The table's 2024 archive identifies the dataset. The live files may
-differ from that snapshot. The downloader recognizes two 80-point hashes
-and stores them as `live-7-80.csv` (initial) and `late-7-80.csv` (later).
-One is enough for an audit against that version. To verify both comparisons
-place both files in the same directory. A new download may supply just one.
+differ from that snapshot. The downloader recognizes three 80-point hashes
+and stores them as `live-7-80.csv` (initial), `late-7-80.csv` (second)
+and `dec12-7-80.csv` (third). Each file suffices for its own comparison.
+Place all three in the same directory to verify every comparison. A new download may supply just one.
 Both submitted codes and the stored scalar comparisons can be checked
 offline. Confirming that the witness rows belong to the original files
 requires those files.
@@ -121,6 +121,7 @@ python3 -B -c "from quadratic import check; print(len(check('work/repaired.csv',
 | Five caps for the 78-point component | `completion81.py` |
 | Thirteenth addition | `transition.py` uses the same cone indices with two different lists of vectors |
 | Fixed decimal input | `fan.py` verifies both orientation and integer normal equations |
+| [Ten sign omissions](../paper/ten.tex) | `ten.py` checks the incidences and eight separate covers |
 | Elementary two-point upper bound of 87 | `global_bound.py` |
 | [Three-point upper bound of 84](global.md) | `threepoint.py`, `gridcheck.py` |
 
@@ -178,7 +179,7 @@ python3 src/holes.py work/private/live-7-79.csv --out work/from79.csv
 
 See [the external comparison](external.md) for the 16 runs of the
 published solver. To repeat the 81-point refinement and its 24 anneals,
-then the eight runs from the second 80-point reference, use
+then eight runs each from the second and third 80-point files, use
 
 ```sh
 python3 src/polar.py
@@ -187,11 +188,14 @@ python3 src/polar_trials.py
 mkdir -p work/updated
 cp work/private/late-7-80.csv work/updated/live-7-80.csv
 python3 src/benchmark.py --arms public --dimensions 7 --public work/updated --out work/updated-runs
+mkdir -p work/dec12
+cp work/private/dec12-7-80.csv work/dec12/live-7-80.csv
+python3 src/benchmark.py --public work/dec12 --dimensions 7 --arms public --out work/dec12-runs
 python3 src/followup.py --work work --out work/rebuilt-followup
 ```
 
 The last command expects the reported pattern of exported trials, including
-the improvement at seed 2 of the second 80-point reference. Other numerical
+the seed 2 improvements of the second and third 80-point references. Other numerical
 trajectories can fail this regression check. To verify only the stored
 follow-up evidence, use `python3 src/followup.py`.
 

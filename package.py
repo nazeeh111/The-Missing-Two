@@ -23,17 +23,17 @@ DIGESTS = DEST/'SHA256SUMS'
 EPOCH = 1797076800
 
 # Keep this explicit. Do not traverse work directories or user-provided downloads.
-TEX = 'main parity orthants rounding erasures curve blocks numerical witness scores rigidity transition cells fivecaps repairs threepoint'
+TEX = 'main parity orthants rounding erasures ten curve blocks numerical witness scores rigidity transition cells fivecaps repairs threepoint'
 PROGRAMS = ('algebraic archive_runs benchmark block_group blockers blocks build cells81 completion81 controls cube curve degrees erasures explore fan find_bound '
             'followup frames global_bound gridcheck holes hyperplanes incidence layers materialize orbit orthants '
-            'polar polar_trials polish prefix printed references repair rigidity score symmetric symmetry81 threepoint transition trials tuned')
+            'polar polar_trials polish prefix printed references repair rigidity score symmetric symmetry81 ten threepoint transition trials tuned')
 DATA = ('cube7-18 cube7-68 stars7-36 stars7-61 zero7-72 '
         'cells7-78 cells7-81 cells7-82 cells7-83 '
         'belt2 belt3 belt2-repaired belt3-repaired blocked7-76 repair7-77 repair7-78 '
         'axes16 base6 base7 base8 candidate7-80 core16 cycle6 cycle7 cycle8 fixed7 '
         'insert7-80 layer-search7-80 layers80 layers81 orbit7-68 orbit7-78 orbit7-80 '
         'orbit7-81 released7-80 roots8 split6 split7 split8 triples16')
-FANS = 'cells late-7-80 candidate7-80 live-7-79 live-7-80 orbit7-80 transition'
+FANS = 'cells dec12-7-80 late-7-80 candidate7-80 live-7-79 live-7-80 orbit7-80 transition'
 RESULTS = ('trials supplementary history 7-80-public 7-80-sobol 7-80-split 8-146-sobol '
            'reference-pairs followup followup-trace tuned tuned-trace '
            'polish/layers polish/public polish/polar polish/endpoint')
@@ -59,7 +59,7 @@ def payload():
              'tests/test_checks.py','tests/test_cube.py','data/parameters.txt','data/parameters81.txt']
     fixed.extend(f'results/tuned/{d}-{i}.csv' for d in (7,8) for i in range(8))
     fixed.extend(f'results/followup/{a}-{i}.csv' for a in ('layers','polar') for i in range(8))
-    fixed.append('results/followup/refresh-2.csv')
+    fixed.extend(('results/followup/refresh-2.csv','results/followup/third-2.csv'))
     for group, prefix, suffix in ((PROGRAMS,'src/','.py'),(DATA,'data/','.csv'),
                                    (RESULTS,'results/','.csv')):
         fixed.extend(prefix+n+suffix for n in group.split())

@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'src'))
 from check import inspect, enclosure, decimal
 from algebraic import require
-import gridcheck, threepoint
+import gridcheck, threepoint, ten
 import block_group, cells81, completion81, controls, followup, symmetry81
 import curve, degrees, erasures, exact80, fan, global_bound, hyperplanes, incidence
 import materialize, orthants, prefix, printed, quadratic, references, rigidity, transition, trials
@@ -114,6 +114,7 @@ def main():
     curve.audit()
     erasures.verify()
     hyperplanes.run()
+    ten.run()
     global_bound.run()
     for file,n,m,counts in (
         (threepoint.SMALL,86,9,[0,0,3,60,250,298,397,170]),
@@ -148,6 +149,9 @@ def main():
         if 'late-7-80' in seen:
             run_fan(seen['late-7-80'],'late-7-80',7,(10172,35602),
                     ('0.47057239','0.47057276'))
+        if 'dec12-7-80' in seen:
+            run_fan(seen['dec12-7-80'],'dec12-7-80',7,(10194,35679),
+                    ('0.47243164','0.47243201'))
     print('PASS')
 
 

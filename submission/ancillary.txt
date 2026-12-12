@@ -40,7 +40,7 @@ with two sets of scaled vectors. The src directory contains the proof
 computations, formula generators and optional search programs.
 
 Run edits.py with --help for arbitrary rational inputs. The command
-python3 edits.py data/base7.csv 80 --moves 10 reports a proved exclusion.
+python3 edits.py data/base7.csv 80 --moves 11 reports a proved exclusion.
 The matching example can be checked with
 
     python3 src/repair.py data/cube7-18.csv 68 matched.csv
@@ -61,12 +61,12 @@ experiments require NumPy and SciPy. The optional published-solver control
 also needs the external checkout identified in src/tuned.py.
 
 The file results/reference-pairs.csv records derived scalar witnesses
-for the three dated comparisons. For a full audit against the sources,
+for the four dated comparisons. For a full audit against the sources,
 while the individual snapshots remain available, run
 
     python3 src/references.py --fetch
     python3 verify.py --references work/private
 
-The checker accepts either pinned 80-point file and can audit both
-together. It rejects unknown downloads. Missing old files do not affect
+The checker accepts any of the three pinned 80-point files and can audit
+all three together. It rejects unknown downloads. Missing old files do not affect
 the independent existence or completion proofs.

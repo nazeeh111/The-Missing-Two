@@ -37,11 +37,11 @@ has 64 even sign vectors and 14 signed coordinate axes. Its maximum
 inner product is exactly **3/7**, so the minimum angle is about
 **64.62306647°**. Neither new code attains that angle.
 
-To grow at 3/7, at least ten signs must be absent from one connected
-part of the original contact graph, including a tetrahedron or five
-neighbours of an odd sign. At least one axis must also move. This
-rules out **every repair losing at most ten old directions**. The
-eleventh loss is necessary. Its sufficiency is unknown.
+To grow at 3/7, at least eleven signs must be absent. At least ten
+must lie in one connected component of the omitted signs, containing
+a tetrahedron or five neighbours of an odd sign. One signed axis
+must also move. This rules out **every repair losing at most eleven
+old directions**. Whether twelve losses suffice is unknown.
 
 | What stays fixed | Cosine needed for 80 points |
 | --- | --- |
@@ -89,7 +89,7 @@ witness, a proved exclusion or an inconclusive result.
 
 ```sh
 # This request is excluded even when all directions are free to move.
-python3 edits.py data/base7.csv 80 --moves 10
+python3 edits.py data/base7.csv 80 --moves 11
 
 # A 50-edge matching certifies this extension is as large as possible.
 python3 src/repair.py data/cube7-18.csv 68 matched68.csv
@@ -132,6 +132,6 @@ subcode of a known 1,056-point configuration. The distinct book claim
 remains unverified.
 
 The reference dataset is [Henry Cohn, *Table of spherical codes*, DSpace@MIT](https://dspace.mit.edu/handle/1721.1/153543).
-The [comparison](docs/comparison.md) records two different versions
+The [comparison](docs/comparison.md) records three different versions
 served for 80 points. The repository excludes scans, downloaded coordinate
 files, third-party solver code and private material.

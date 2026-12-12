@@ -20,8 +20,8 @@ they differ, compare $a^2$ with $D b^2$.
 The 80 rows in the ancillary file \texttt{orbit7-80.csv}, individually normalized,
 give distinct points of $S^6$ with maximum inner product below
 $0.45255$. This is strictly smaller than the maximum for the
-80-row file attributed to V.~Borisov in the December 12, 2026
-comparison with \cite{Cohn}.
+three 80-row files from the comparison with \cite{Cohn}
+on December 11--12, 2026.
 \end{proposition}
 \begin{proof}
 All 80 raw squared norms differ from one by less than $10^{-14}$.
@@ -30,9 +30,10 @@ The decimal tokens are read as exact fractions. For each of the
 $10^{10}p^2<45255^2 q_iq_j$. The included integer checker verifies
 these finite inequalities, and also verifies the tighter enclosure
 below. A second implementation forms $2p$ by subtracting the squared
-difference from $q_i+q_j$. In the comparison file, rows 58 and 59
-(numbered from one) have a normalized product strictly larger than
-$0.45265$, by the reverse squared inequality with 45265.
+difference from $q_i+q_j$. In the three reference files, respectively,
+the pairs $(58,59)$, $(35,67)$ and $(47,53)$, numbered from one,
+have normalized products strictly larger than $0.45258$ by the
+reverse squared inequality with 45258.
 This comparison does not depend on a rounded table value.
 \end{proof}
 
@@ -86,7 +87,7 @@ $1\le b\|h_I\|\max_{u\in X}x\cdot u$, as required.
 A hull calculation supplies proposed index sets. We check determinants,
 all adjacencies and all linear solves over the integers. Testing
 $h_I/\|h_I\|$ from the weakest cone against every point gives an
-upper witness. For 79 points and the later 80 we used a small rational
+upper witness. For 79 points and the last two files of 80 we used a small rational
 perturbation to separate nearly degenerate faces, then rounded the
 radii to high precision. For each row the chord between the original
 and surrogate unit vectors is bounded by outward rounding of
@@ -101,7 +102,8 @@ Public input in $\mathbb R^7$ & Cones & Shared facets & Interval for $\rho$\\
 \midrule
 79 points & 10230 & 35805 & $[0.47633418,0.47633460]$\\
 80 points, initial & 10068 & 35238 & $[0.47508855,0.47508856]$\\
-80 points, later & 10172 & 35602 & $[0.47057239,0.47057276]$\\
+80 points, second & 10172 & 35602 & $[0.47057239,0.47057276]$\\
+80 points, third & 10194 & 35679 & $[0.47243164,0.47243201]$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -152,7 +154,7 @@ For each size the starts were greedy farthest-point selections from
 and the public coordinates. Each start received eight trials of
 20000 full objective and gradient evaluations, counting line searches.
 Initialization and final verification are separate. These are
-matched evaluation counts, not equal elapsed times. The independently
+matched counts of evaluations. Elapsed times varied. The independently
 specified three-layer starts were explored separately in dimension
 seven. The supplementary data record the per-run scores and CPU costs.
 \input{scores}
@@ -180,7 +182,7 @@ extra Gram calculation at each call. The episode's other peak checks
 were also timed. Thus the comparison fixes gradient evaluations,
 without equating processor times or including historical fitting costs.
 We separately repeated the public-start arm of our solver with
-the later 80-row file.
+the second and third 80-row downloads.
 \begin{center}
 \begin{tabular}{@{}llrrr@{}}
 \toprule
@@ -188,7 +190,8 @@ $(d,N)$ & Control & Best & Median & CPU seconds\\
 \midrule
 $(7,80)$ & Fitted & 0.453888012 & 0.457360048 & 88.16\\
 $(8,146)$ & Fitted & 0.488337203 & 0.489967311 & 171.27\\
-$(7,80)$ & Later input & 0.452544503 & 0.452631347 & 58.14\\
+$(7,80)$ & Second input & 0.452544503 & 0.452631347 & 58.14\\
+$(7,80)$ & Third input & 0.452544452 & 0.452588875 & 37.99\\
 \bottomrule
 \end{tabular}
 \end{center}

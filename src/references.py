@@ -29,9 +29,11 @@ def normalize(data):
 
 
 LATER = '10aa230cc564b09f98ca1b0e5ec68955c843d8b031f2b98dc51ea7c511263862'
+THIRD = '2ba7e13badfe2e5a6de6c6805b988ae6f976e7099a38d2eed3d0a1dc4fc25a4d'
 WITNESSES = {
     'live-7-80': (80,FILES[7,80],(58,59),'0.4526511531013477359859'),
     'late-7-80': (80,LATER,(35,67),'0.4526313466696964108069'),
+    'dec12-7-80': (80,THIRD,(47,53),'0.4525888754528782964870'),
     'live-7-81': (81,FILES[7,81],(1,77),'0.4529374953062866657356')}
 CANDIDATES = {80:'orbit7-80',81:'cells7-81'}
 
@@ -55,7 +57,7 @@ def scalar_checks():
         if not (decimal(enclosure(key)[0])==lower and core<key):
             raise ValueError('comparison')
         found[name]=key
-    print('All three reported reference-pair lower bounds exceed the submitted maxima.')
+    print('All four reported reference-pair lower bounds exceed the submitted maxima.')
     return found
 
 
@@ -76,7 +78,7 @@ def match_witness(name,raw):
 def local_files(folder,d,n):
     f=folder/f'live-{d}-{n}.csv'
     if (d,n)==(7,80):
-        paths=[path for path in (f,folder/'late-7-80.csv') if path.is_file()]
+        paths=[path for path in (f,folder/'late-7-80.csv',folder/'dec12-7-80.csv') if path.is_file()]
         if paths:
             return paths
     return [f]
@@ -92,6 +94,7 @@ def verify(folder,fetch=False,only80=False):
         names={sha:f'live-{d}-{n}'}
         if (d,n)==(7,80):
             names[LATER]='late-7-80'
+            names[THIRD]='dec12-7-80'
         if fetch:
             with urlopen(url,timeout=90) as stream:
                 raw=normalize(stream.read(2000000))
@@ -123,8 +126,8 @@ def verify(folder,fetch=False,only80=False):
                     raise ArithmeticError('download and stored witness differ')
                 print('strict improvement confirmed against',digest,flush=True)
             verified[name]=f
-    if (7,80) in FILES and not {'live-7-80','late-7-80'}<=set(verified):
-        print('Only the available 80-point snapshot was audited in full.')
+    count=sum(k in verified for k,(n,*_) in WITNESSES.items() if n==80)
+    print(f'Audited {count}/3 pinned 80-point downloads in full.')
     return verified
 
 

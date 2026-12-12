@@ -1,0 +1,254 @@
+\subsection{The case of ten omissions}
+
+The preceding result is a constraint on one connected component.
+We can sharpen the bound on the \emph{total} number of omissions.
+In the two exceptional configurations below the proof uses retained
+signs outside the component.
+
+\begin{theorem}\label{thm:ten}
+If $\mu(Y)\le3/7$ and $|Y|>78$, then $|H_7\setminus Y|\ge11$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:erasures} we need only handle the case of a
+single component $K=R$ of size ten. We prove that at most 24 points
+outside $H_7$ can occur. Use the chamber and notation from that
+theorem, now assigning a candidate to a signed axis if its projection
+on that axis in the $y$ coordinates exceeds $c=161/72$. This still
+permits only one point per label since $c^2>5$. We call these the
+ordinary axis assignments. The remaining candidates have
+$y_1\le c$ in the chamber and nonempty $D(y)\subseteq K$.
+
+\smallskip
+\noindent\emph{Improved projection test.}
+For a face in Lemma~\ref{lem:face} we may use the test
+\[
+ A\ge3+51D/100
+\]
+instead of \eqref{eq:lift}. In fact for $0<D\le\sqrt3$ the square
+of the right hand side exceeds $9+2D^2$, and for $D>\sqrt3$ it
+exceeds 15. Thus the proof still gives $A^2/3\ge3+\|z\|^2$,
+strictly unless $a=\mathbf1$.
+
+With seven face members the limit is still four, even with three
+outsiders. To check the boundary case $-w\cdot b=0$, recall that
+then $a=\mathbf1$. At most one opposite-parity string $v_0$ can
+have all three corresponding single reversals in $K$.
+If $v\cdot b\le2$ holds for all eight strings, the signed basis
+argument of the lemma gives an original sign or a vector with
+$w\cdot b\ne0$. Thus every remainder on the boundary satisfies
+$v_0\cdot b>2$ for the same $v_0$, or there are none. A nonzero
+positive combination of remainders cannot vanish, by first taking
+the product with $-w$ and then with $v_0$. Linear independence
+follows as before.
+
+With eight face members, eight projection assignments are still
+allowed. If both outsiders reverse just one of the three fixed
+signs, we may reduce this to five, transferring certain candidates
+to the axes. Indeed if some $a\ne\mathbf1$, its remainder has
+strictly negative product with every other remainder. A zero
+remainder permits no other point. Otherwise the Gram matrix has
+nullity at most one. A dependence avoiding that particular remainder
+would give a vanishing positive combination of the others, by
+separating signs and using nonpositive products. Its product with
+the distinguished remainder rules this out. Hence the number is
+at most $4+1$. If all $a=\mathbf1$, the signed basis argument
+applies since there are only two outsiders. Transfer each possibility
+$b=\pm2e_j$ to that signed axis. There is at most one per label.
+An ordinary assignment with coordinate $t>c$ there would have signed
+sum at least $t-3$ on the first three coordinates. This follows
+by averaging the retained words with all three fixed signs reversed
+and the specified sign at $j$. Its product with the transferred
+candidate would be at least $3t-3>3$.
+
+\smallskip
+\noindent\emph{Ordinary count.}
+For a single distinguished face with at least seven members use
+its projection limit. Count one per tetrahedron outside that face,
+or per tetrahedron if there is no such face. Add the star limits
+$1,5,6$ for sizes $5,6,7$ respectively and two per pair of
+five-member stars with two common members and the same absent flips
+(the $P$ test). This is the rule of the preceding proof.
+We specify the additional checks for applying it.
+
+The size-ten upper sets have minimal elements
+\[
+ (4567,36),\ (4567,27),\ (35),\ (45,36,27),\
+ (45,17),\ (26),\ (36,17).
+\]
+In the ordinary cases only the first and last can occur. In
+$4567,36$ use $F:1$ and in $36,17$ use $U:6$.
+Without a distinguished face, the change to the earlier rules is
+that one of two large stars can now have seven members. For row
+$36$ use $U:6$ or $J:1$ if the first star is full, and $W:6$ or
+$F:1$ if the other is full, where $W=(1,1,1,1,1,-1,1)$.
+For $36,27$ with the first star full use $T:1$, $U:6$ or $J:1$.
+These five tests are checked as for Table~\ref{tab:caps}.
+In the ordinary cases with a distinguished face either every large
+star has five members or there is a single six-member star and
+only seven face members. Thus the earlier alternatives still apply.
+In particular $45,36$ requires two large stars, and $4567,37$
+requires a full face.
+
+Here are the details bounding this count when there is no
+distinguished face and at most one large star. The graph of flips
+at a vertex now has at most nine edges and still has no $K_4$.
+There are at most four triangles. For maximum degree at most three
+or at least five use the earlier argument. For degree four, removal
+of a maximum-degree vertex leaves at most five edges. If there is a
+triangle, at least two of its edges cannot complete triangles
+through the deleted vertex. If there are two triangles they share an
+edge, using all five edges, and at most two of these edges can be
+induced on a triangle-free subset of their endpoints. This proves
+the claim, so there are at most ten tetrahedra.
+
+Relative to a star of size $q$, let $r$ count outsider triples
+whose three singletons are present. These give $r$ tetrahedra,
+all others using at least three outsiders. For $q=7$ we have at
+most $3+1$ tetrahedra. For $q=6$ there are four outsiders. Two
+tetrahedra using at least three outsiders each must use distinct
+triples of outsiders and share two. As in the preceding proof the
+outsiders are all four triples on four positions, of which at most
+two singletons are present. Thus $r=0$ and there are at most four
+tetrahedra in this case. Otherwise there are at most $4+1$.
+For $q=5$, ten tetrahedra would have four incidences at every word.
+Counting at the five singletons gives $20\le3r+(10-r)$, hence
+$r=5$. A further tetrahedron with one singleton would then give
+seven members of a face, and one with no singleton is impossible
+because the four words of a tetrahedron cannot all have weight three.
+This proves the required bound of ten including the star.
+
+\smallskip
+\noindent\emph{Finite incidence checks.}
+Use bit $2^{i-1}$ for a minus sign at $i$ and write sets of words
+in decimal. The following loops give the remaining counts in
+\texttt{ten.py}.
+\begin{enumerate}
+\item There may be more than two large stars. Start with any qualifying
+pair and count every large star and eligible pair in the completed set.
+Fix the first odd centre to be $1$ and obtain
+the second by reversing the first $d$ bits, $d=2,4,6$. Choose five
+flips at each centre. Sort the two membership bits of the positions
+lexicographically within each of the first $d$ and last $7-d$
+positions. This uses permutations, restoring the first centre by
+an even sign change. Complete the union to ten words in every way
+and discard duplicates and cases with seven members of a face.
+Of 4252 sets, eight have two six-member stars. For all others the
+ordinary count is at most ten.
+\item Put $\mathcal B=\{0,3,5,6,9,10,12,15\}$. With a full face, use $\mathcal B$
+and any two other words. In 24 of the 1540 sets a six-member star
+occurs. These are equivalent to row $4567,27$ since the outsiders
+are two different fixed-bit reversals from a common centre. In
+the other cases the ordinary count is at most ten, using the reduced
+projection limit in 72 cases.
+\item For seven face members use $\mathcal B\setminus\{0\}$ and any three
+words outside $\mathcal B$. Of the 27720 sets, reserve those with two
+distinguished faces, a full star, or both a five- and a six-member
+star. The ordinary count is at most ten on the rest. The 160
+reserved sets reduce to the five triples in the next table by
+permuting the first four and last three bits separately and keeping
+the lexicographically least sorted triple.
+\end{enumerate}
+
+\smallskip
+\noindent\emph{Eight separate covers.}
+In the first five cases the first column lists the three outsiders
+in the last loop. Use all faces with at least seven members, at
+cost four each, and the indicated caps. The full-face row uses
+the reduced cost five. In the last two rows take the odd centres
+$W,U$, each with six flips. Omit flip 1 at $W$ and flip $j$ at $U$,
+where $j=1,2$, respectively. These exhaust the two-six-star cases
+since both common members must be present. Use the corresponding
+two boosted star directions, at cost five each. Put
+$Q=(-2,-2,-2,2,2,2,3)$ and $I=(0,0,0,0,0,1,1)$.
+\[
+\begin{array}{llr}
+\text{Case}&\text{Caps}&\text{Tests}\\\hline
+23,27,39& Q:5,\ (-10,-10,3,-3,3,16,16):1&2434\\
+23,39,75& Q:5,\ (-1,-1,1,-1,3,3,1):1&1076\\
+17,23,27& I:2&171\\
+23,27,29& I:2&172\\
+23,39,71& (-1,-1,-1,1,1,1,1):6&175\\
+4567,27\ \text{(full face)}& C:5&261\\
+j=1&\text{two boosted stars}&97\\
+j=2&\text{two boosted stars}&321
+\end{array}
+\]
+Here is the complete test prescription. Take every permutation and
+even sign change mapping the all-plus word into $K$. Pull $K$,
+the face tests and caps back to the ordered chamber. For each of
+the 27 nonexcluded upper sets contained in the pulled-back $K$,
+test the disjunction of the listed caps and projection tests.
+Each face test uses weights $49,100,151$ on the three signed
+coordinates in decreasing order, with threshold 300. That order
+is fixed in the chamber. Merge identical lists for the same row,
+sorting interchangeable tests by their values on the chamber rays.
+Use the same vertex check as before with $y_1\le c$, allowing equality
+on a projection test at a vertex of squared length seven.
+The following details account for all exceptions.
+\begin{enumerate}
+\item For row $46$ if a face uses positions $2,3,4$ with positive
+signs, charge directly to it. To verify this, test successively
+$A\ge3+sD$ for $s=3/5,1/3,1/4,11/50$, keeping the weak reverse
+inequality of each previous test. Before the last three tests the
+vertices with squared length at least seven other than original
+signs are excluded respectively by imposing $D\ge1,3/4,2/3$.
+After the last test only $(2,1,1,1,0,0,0)$ can remain, with $A=3$
+and $D=0$. In each range $(3+sD)^2>9+2D^2$ for $D>0$, using the
+earlier argument for the first range.
+\item For $j=1,2$, respectively 30 and 57 tests need a weak cap
+inequality at the single vector $(2,1,1,1,0,0,0)$ in chamber
+coordinates. This gives a product at least 11 with a boosted
+direction. There are at most four such candidates since their
+sets $D(y)$ are tetrahedra, each carrying at most one by $T:1$,
+and each $K$ here contains at most four tetrahedra. Six candidates
+charged to the same boosted direction would thus include a strict
+one, which suffices in the sum argument.
+\item In case $23,39,71$ one test in row $56,27$ remains, with
+positive fixed positions $2,3,4$. In case $j=1$ one test in row
+$36$ remains, with the two centres agreeing positively on positions
+1 through 5. Adding $y_1\le2$ to the failed tests leaves at most
+$(2,1,1,1,0,0,0)$, whose strict conflict set has size four. Charge
+these exceptions to the signed axis of $y_1>2$.
+\end{enumerate}
+
+For the last transfer two exceptions at the same label have product
+greater than three. In the first case their next three entries agree
+in sign on the fixed positions and dominate in magnitude the last
+three. In the second case four entries agree on the other common
+positions and dominate the last two. Thus the product of the
+remainders is nonnegative in either case.
+
+It remains to exclude an ordinary assignment $(t,v)$ at this label.
+In the two exceptional tests, for every orientation the missing
+words matching the first sign have at most two minus signs, and
+the only possible one negative in position 2 has minus positions 2 and 7. These bit tests
+are made before discarding the list of orientations.
+Write $w=(y_2,\ldots,y_7)$, and let $P$ consist of the last six
+positions of all retained words matching the first sign.
+We show $-w\in L\operatorname{conv} P$ for some $0\le L<1.9$
+(with the usual convention at zero).
+Decompose $w$ in the six-dimensional chamber rays, the prefixes
+of lengths one through four and $(1,1,1,1,1,\pm1)$.
+The negative of the first ray is an average of permitted words
+with first tail sign negative. At most one of the 16 choices is
+missing. From such a missing choice, or any chosen one if none
+is missing, mix the uniform distributions at distances two and
+four on the five remaining bits with probabilities $3/4,1/4$.
+Each bit then changes with probability $1/2$. For prefixes of
+lengths two through four the uniform completions work directly.
+The negative all-ones vector is permitted. For the remaining
+negative ray take the average of its six single flips, all permitted,
+obtaining $2/3$ of the ray. Thus the required sum of weights is
+\[
+ L=y_2+(y_6-y_7)/4\le y_2+y_6/2
+   \le\sqrt{51}/4,
+\]
+using $y_2^2+4y_6^2\le3$. Every $p\in P$ satisfies
+$p\cdot v\le3-t$. Hence
+\[
+ t y_1+w\cdot v\ge 2t-1.9(3-t)>3
+ \qquad (t>161/72),
+\]
+a contradiction. This finishes the axis accounting. Together with
+the 54 retained signs the count is at most $54+14+10=78$.
+\end{proof}

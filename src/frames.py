@@ -101,12 +101,15 @@ def needed(old,pinned,parity):
     """Necessary losses in one parity. Return None if the pins block every pattern."""
     from blockers import allowed
     from cube import sign
-    available={p for p in range(128) if p.bit_count()%2==parity}-pinned
+    universe={p for p in range(128) if p.bit_count()%2==parity}
+    available=universe-pinned
+    if len(available)<11:
+        return None
     lower=[]
     for group in components(available):
         if len(group)>=10 and not allowed([sign(u,7) for u in group]):
             lower.append(max(0,10-len(group-old)))
-    return min(lower,default=None)
+    return max(11-len(universe-old),min(lower)) if lower else None
 
 
 def exclusion(old,key,size,moves,pins):
@@ -139,8 +142,8 @@ def exclusion(old,key,size,moves,pins):
                     protected.add(digit(p))
         costs=[needed(present,protected,k) for k in (0,1)]
         if None in costs:
-            return ('Pinned signs exclude a connected set of ten vacancies containing '
-                    'a tetrahedron or five neighbours of an opposite-parity centre.')
+            return ('Pinned signs prevent eleven vacancies including ten connected ones '
+                    'containing a tetrahedron or five neighbours of an opposite-parity centre.')
         if 1+sum(costs)>moves:
             return (f'At least {1+sum(costs)} losses required by the frame and sign bounds '
                     f'(one signed axis and at least {sum(costs)} signs).')

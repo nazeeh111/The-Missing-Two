@@ -10,16 +10,24 @@ The following commands request a repair from the public 78 at the same
 angle. They let any original directions move within the stated count.
 
 ~~~sh
-python3 edits.py data/base7.csv 80 --moves 10
-python3 edits.py data/base7.csv 80 --moves 11 --budget 50
+python3 edits.py data/base7.csv 80 --moves 11
+python3 edits.py data/base7.csv 80 --moves 12 --budget 50
 ~~~
 
-The first command returns **excluded**. At least ten signs must be absent
-in one connected part of the sign graph, and at least one of the remaining
-14 axes must also move. This uses [46 rational tests](../paper/erasures.tex)
-and the separate [bound with the axes fixed](../paper/orthants.tex).
-The second command returns **undecided**. Eleven is a necessary count.
-We have no proof it is sufficient.
+The first command returns **excluded**. The [component proof](../paper/erasures.tex)
+requires at least ten connected omissions in the sign graph. The
+[ten-omission proof](../paper/ten.tex) rules out losing just those ten,
+even with all axes free. The [bound with the axes fixed](../paper/orthants.tex)
+requires losing one signed axis as well. The second command returns
+**undecided**. Twelve is necessary. We have no proof it is sufficient.
+
+The extra calculation uses the same chamber of ordered absolute
+coordinates. In the eight exceptional patterns the checker pulls back
+face and cap tests through signed permutations. It explicitly handles
+boundary equality and checks when a candidate uses up the only point
+available at a signed axis. These tests refer to a total of ten sign
+omissions. The argument does not require eleven omissions
+in a single connected component.
 
 The [frame test](../src/frames.py) identifies seven orthogonal antipodal
 pairs even after a rational change of orientation, row permutation and
