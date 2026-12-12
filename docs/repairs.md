@@ -4,6 +4,74 @@ A repair of cost $k$ retains all but $k$ of the old **directions**. A different
 row order or a positive change of scale has zero cost. In every example
 below the target bound is the maximum inner product of the starting code.
 
+## What an 80-point repair must change
+
+The following commands request a repair from the public 78 at the same
+angle. They let any original directions move within the stated count.
+
+~~~sh
+python3 edits.py data/base7.csv 80 --moves 10
+python3 edits.py data/base7.csv 80 --moves 11 --budget 50
+~~~
+
+The first command returns **excluded**. At least ten signs must be absent
+in one connected part of the sign graph, and at least one of the remaining
+14 axes must also move. This uses [46 rational tests](../paper/erasures.tex)
+and the separate [bound with the axes fixed](../paper/orthants.tex).
+The second command returns **undecided**. Eleven is a necessary count.
+We have no proof it is sufficient.
+
+The [frame test](../src/frames.py) identifies seven orthogonal antipodal
+pairs even after a rational change of orientation, row permutation and
+positive rescaling. It applies the connected-set bound to both parities.
+Required rows split the available graph into components. A component that
+cannot contain a tetrahedron or five neighbours of an opposite-parity
+word cannot support the necessary change. The tests include a reflection
+where the axes have unequal integer lengths before normalization.
+
+## Real completions computed by matching
+
+For a code containing every signed axis and an arbitrary set of normalized
+sign rows, the [matching theorem](../paper/rounding.tex) reduces the
+continuous completion problem to a finite graph. It applies at the
+sign-and-axis threshold in dimensions five, six and seven. Sign rows
+may use both parities. The theorem also gives intervals for more general
+coordinate restrictions. The structured driver checks that the input
+attains its family threshold.
+
+Join two sign words when they differ in one place. An admissible real
+completion can be rounded to an independent set in this graph by keeping
+all signs and resolving zero coordinates to a common parity. Remove the
+old words and their neighbours. A matching with m edges in the remaining
+graph rules out at least m of its vertices. The solver supplies an
+independent set of exactly the complementary size, certifying optimality
+**with the frame and required sign words retained**.
+
+| Input | Target | Minimum losses | Certificate |
+| --- | ---: | ---: | --- |
+| [18 points](../data/cube7-18.csv) | [68](../data/cube7-68.csv) | 0 | A perfect matching of the 100 available words excludes a 69th point with this input fixed. |
+| Same 18 | 69–72 | 1 | The axes remain fixed and one sign is replaced. |
+| Same 18 | 73–78 | 2 | Both parities occur twice. At least 59 nonaxis points force just one parity. |
+| [36 points](../data/stars7-36.csv) | [61](../data/stars7-61.csv) | 5 | Each replacement gains at most six with the axes retained. |
+| [72 points](../data/zero7-72.csv) | 73–78 | 1 | No direct insertion works. Moving the point with a zero coordinate suffices, even with no required rows. |
+
+~~~sh
+mkdir -p work
+python3 src/repair.py data/cube7-18.csv 68 work/grow68.csv
+python3 check.py work/grow68.csv 7 68 --equal 3/7
+python3 edits.py data/cube7-18.csv 69
+python3 src/repair.py data/stars7-36.csv 61 work/grow61.csv --move-neighbors
+python3 src/repair.py data/zero7-72.csv 78 work/zero78.csv --move-neighbors
+~~~
+
+For the first four growth problems the structured driver keeps all axes.
+The 36-point example comes from seven pairwise distance-four odd words.
+The same construction for any one to seven such words gives a code of
+size 78 minus six per word. Every gain up to 78 costs the gain divided
+by six and rounded up. The [solver](../src/cube.py) also accepts sign
+subsets outside this construction. Individual capacity tests take one
+matching, while minimizing losses may enumerate many subsets.
+
 ## Restoring missing signs
 
 The [76-point test](../data/blocked7-76.csv) starts with the public model.
@@ -95,14 +163,14 @@ python3 check.py work/pooled.csv 7 80 --bound 0.452543809122
 | Status | Exit code | Meaning |
 | --- | ---: | --- |
 | `repaired` | 0 | Each pair and the permitted losses passed an exact check. |
-| `excluded` | 1 | The finite covering proof excludes every real configuration within this movement limit and these pins. |
+| `excluded` | 1 | A geometric bound or a finite covering proof excludes every real configuration within the movement limit and pins. |
 | Invalid input | 2 | Fix the invocation or data. The program refuses to overwrite an existing output file. |
 | `undecided` | 3 | The search reached a resource limit. There is no exclusion. |
 
 With `--pin` give a space-separated list of required input indices.
 `--depth` sets the last level, with default 8. `--budget` limits counted
 search comparisons and branch visits, with default 5,000,000. It does not
-limit the initial and final exact audits. The search can grow rapidly
+limit the initial geometric tests or final exact audits. The search can grow rapidly
 with dimension or movement budget. The structured driver is the practical
 choice for the sign families. The program eventually detects infeasibility
 with unbounded resources and finds a witness if a solution exists with

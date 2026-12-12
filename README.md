@@ -12,7 +12,7 @@ Both constructions improve the public coordinate files checked on
 **December 12, 2026**. Their active components are locally rigid. No
 claim of global optimality or priority follows from these comparisons.
 
-| Points | Submitted directions | Maximum cosine, rounded up | Minimum angle | Active points and contacts in the algebraic code |
+| Points | Certified directions | Maximum cosine, rounded up | Minimum angle | Active points and contacts in the algebraic code |
 | ---: | --- | ---: | ---: | ---: |
 | 80 | [orbit7-80.csv](data/orbit7-80.csv) | 0.452543809122 | 63.09299039° | 68 and 586 |
 | 81 | [cells7-81.csv](data/cells7-81.csv) | 0.452920537141 | 63.06878245° | 78 and 627 |
@@ -37,9 +37,11 @@ has 64 even sign vectors and 14 signed coordinate axes. Its maximum
 inner product is exactly **3/7**, so the minimum angle is about
 **64.62306647°**. Neither new code attains that angle.
 
-To grow at 3/7, at least nine signs must be absent from one connected
+To grow at 3/7, at least ten signs must be absent from one connected
 part of the original contact graph, including a tetrahedron or five
-neighbours of an odd sign. At least one axis must also move.
+neighbours of an odd sign. At least one axis must also move. This
+rules out **every repair losing at most ten old directions**. The
+eleventh loss is necessary. Its sufficiency is unknown.
 
 | What stays fixed | Cosine needed for 80 points |
 | --- | --- |
@@ -78,11 +80,19 @@ check the external files and rebuild the paper from the archive.
 ## Try a repair
 
 The [repair guide](docs/repairs.md) covers a minimum-cost rule for
-obstructed signs and a [general search](edits.py) for rational directions.
+obstructed signs, an exact reduction of real completions to
+[bipartite matching](paper/rounding.tex), and a [general search](edits.py)
+for rational directions.
 A cost counts old directions displaced. The general search reports a
 witness, a proved exclusion or an inconclusive result.
 
 ```sh
+# This request is excluded even when all directions are free to move.
+python3 edits.py data/base7.csv 80 --moves 10
+
+# A 50-edge matching certifies this extension is as large as possible.
+python3 src/repair.py data/cube7-18.csv 68 matched68.csv
+
 # Exactly four old neighbours must move to reach 78 at cosine 3/7.
 python3 src/repair.py data/blocked7-76.csv 78 repaired78.csv --move-neighbors
 python3 check.py repaired78.csv 7 78 --equal 3/7
@@ -108,6 +118,7 @@ obstruction in dimension seven.
 
 | Retained set | Result |
 | --- | --- |
+| All 14 axes and any subset of sign words in dimension seven | A matching gives the exact completion capacity, allowing real new directions. From 73 points onward the nonaxis labels must have a common parity. |
 | All 64 signs in dimension seven | Capacity 78 from $3/7$ up to but excluding $\sqrt{13}/7$, then 92 at equality. |
 | New 78-point three-frame component | Capacity 81, then 82 and 83 at two [sharp thresholds](paper/fivecaps.tex). The formula extends to nearby parameters. |
 | 128 signs and any retained axes in dimension eight | With $r$ missing signed axes including $p$ opposite pairs, capacity $144-r+\max(2r,\binom{r}{2}-p)$ at cosine $1/2$. |

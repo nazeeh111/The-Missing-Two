@@ -51,7 +51,7 @@ def run():
     above={p:{q for q in h if q!=p and all(a<=b for a,b in zip(h[p],h[q]))} for p in h}
     manuscript=read_paper("erasures.tex")
     families={frozenset()}
-    for i in range(8):
+    for i in range(9):
         families |= {m|{p} for m in families for p in h if above[p]<=m}
     n=0
     for size,tag,tests in re.findall(r'^(\d) & \$(.*?)\$ & (.*)\\\\',manuscript,re.M):
@@ -63,24 +63,35 @@ def run():
         constraints=[tuple(-x for x in h[p])+(-3,) for p in generators]
         constraints.extend(h[p]+(3,) for p in h.keys()-mask if above[p]<=mask)
         constraints.append((4,)*7+(9,))
-        centers={'U':[1]*6+[-1],'B':[2,3,2,2,2,2,-2],'C':[3,2,2,2,2,2,-2],
-                 'T':[1]*4+[0]*3,'F':[3,3,2,2,2,2,-2],'W':[5,5,5,1,1,1,1],
-                 'P':[sum(signs[p][j] for p in mask) for j in range(7)]}
+        centers={
+            'P':[2, 2, 1, 1, 1, 0, 0],
+            'J':[3, 3, 1, 1, 1, -1, 1],
+            'F':[3, 3, 1, 1, 1, 1, -1],
+            'E':[2, 3, 2, 2, 2, -2, 2],
+            'C':[3, 2, 2, 2, 2, 2, -2],
+            'B':[2, 3, 2, 2, 2, 2, -2],
+            'U':[1, 1, 1, 1, 1, 1, -1],
+            'V':[1, 1, 1, 0, 1, 0, 0],
+            'T':[1, 1, 1, 1, 0, 0, 0],
+        }
         for part in tests.replace('$','').replace('\\','').split(', '):
             planes=constraints.copy()
             linear=None
-            if part.startswith('L_'):
-                i=int(part[2:])-1
-                linear=[0]*7
-                linear[i:i+3]=[2,5,8]
-                planes.append(values(linear)+(15,))
-            elif part!='excluded':
+            if part!='excluded':
                 for item in part.split('|'):
-                    f,m=item.split(':')
-                    w=centers[f]
-                    m=int(m)
-                    lim=isqrt(10**12*inner(w,w)*(3*m+7)//(m+1))+1
-                    planes.append(tuple(10**6*b for b in values(w))+(lim,))
+                    if item.startswith('L_'):
+                        i=int(item[2:])-1
+                        linear=[0]*7
+                        linear[i:i+3]=[2,5,8]
+                        planes.append(values(linear)+(15,))
+                    else:
+                        f,m=item.split(':')
+                        w=centers[f]
+                        k=int(m)+1
+                        # ceil(sqrt(r/k)) = floor(sqrt((r-1)/k))+1 for r>0
+                        r=10**12*inner(w,w)*(3*k+4)
+                        lim=isqrt((r-1)//k)+1
+                        planes.append(tuple(10**6*b for b in values(w))+(lim,))
             # Other active constraints set the omitted chamber variables to zero.
             for k in range(1,min(7,len(planes))+1):
                 for active in combinations(planes,k):
@@ -98,9 +109,9 @@ def run():
                         if inner(y,y)>=7*d*d and y!=[d]*7:
                             raise ArithmeticError((tag,part,y,d))
             n+=1
-    if families or n!=31:
+    if families or n!=46:
         raise ValueError((families,n))
-    print('Verified all upper sets and all 31 printed tests by direct intersection.')
+    print('Verified all upper sets and all 46 printed tests by direct intersection.')
 
 
 if __name__=='__main__':

@@ -2,8 +2,47 @@
 
 In this section the \emph{cost} of a repair from $Z$ to $Y$ is
 $|Z\setminus Y|$. No restriction is imposed on how far the replaced
-points move. We first give an exact rule in the original dimension
-and then a procedure usable without symmetry.
+points move. We give a necessary cost for enlarging the public model,
+an exact rule for restoring missing signs and a procedure usable
+without symmetry.
+
+\subsection{Recognizing the frame and using required rows}
+It is possible to apply the seven-dimensional obstructions in a
+new orientation using only rational comparisons. Look for seven
+pairwise orthogonal lines with both orientations present. Write
+$w_i$ for a representative of each line. A row $x$ becomes a sign
+in this frame precisely when
+\[
+ 7(x\cdot w_i)^2=\|x\|^2\|w_i\|^2\qquad(1\le i\le7).
+\]
+One such row gives a rational construction of any further signs.
+Use the orthogonal vectors $|x\cdot w_i|w_i/\|w_i\|^2$, which have
+a common length. Take the indicated signed sum, then normalize.
+These tests also allow positive rescaling and arbitrary row order.
+
+\begin{corollary}\label{cor:movement}
+Every repair of $C_7$ to more than 78 points at cosine $3/7$ must
+lose at least eleven old directions. More generally suppose a code
+at this bound contains the signed axes in some orthonormal frame.
+For each parity, form the graph on all 64 sign words of that parity
+with edges at distance two. Delete the words required to remain.
+Consider only components $K$ of size at least ten containing a
+tetrahedron or five members of a star of the opposite parity.
+Let $h(K)$ count the words in $K$ already missing from the input.
+An enlargement past 78 requires at least
+\[
+  1+\sum_{\text{two parities}}\min_K\max(0,10-h(K))
+\]
+lost directions. An empty minimum precludes the enlargement.
+\end{corollary}
+\begin{proof}
+At least one axis must move by Theorem~\ref{thm:axesfixed}.
+Theorem~\ref{thm:erasures} applies to either parity by reflecting
+one coordinate. The required connected set of omissions in each
+parity is contained in one of the corresponding components $K$.
+At least $10-h(K)$ omissions there must be new. The three sets
+of losses are disjoint.
+\end{proof}
 
 \subsection{Restoring obstructed signs}
 Suppose a code $Z$ with maximum product at most $3/7$ consists of

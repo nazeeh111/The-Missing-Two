@@ -80,7 +80,8 @@ See [repair examples](repairs.md) for the 76-to-78 rule and the
 arbitrary-dimensional search with required rows and certified exclusions.
 
 [The repair driver](../src/repair.py) accepts rational rows aligned with
-the specified coordinate frames. It removes positive scaling but preserves
+the specified coordinate frames. It also recognizes a rationally rotated
+seven-dimensional signed frame with sign words. It removes positive scaling but preserves
 orientations. It refuses to overwrite its output or to enlarge a subset
 whose present angle is stricter than the proposed family bound. A message
 that a case is undecided is a limitation of this routine.
@@ -108,7 +109,8 @@ python3 -B -c "from quadratic import check; print(len(check('work/repaired.csv',
 
 | Part of the proof | Programs in `src/` |
 | --- | --- |
-| Fixed axes and binary neighbourhoods | `orthants.py` |
+| Fixed axes and binary neighbourhoods | `orthants.py`, `prefix.py` |
+| Sign rounding and minimum-cost repairs | `cube.py` checks matchings, `frames.py` transports rational solutions and tests required rows |
 | Missing signs | `erasures.py` uses clipping, `hyperplanes.py` reads the printed table and solves by direct intersection |
 | Sixteen-dimensional blocks | `incidence.py` checks the incidence argument, `printed.py` reads the printed lists, `block_group.py` reproduces the symmetry calculation |
 | Algebraic core and twelve additions | `orbit.py`, `algebraic.py` |
@@ -124,6 +126,7 @@ Use them on a clean checkout to compare the regenerated formulas.
 
 ```sh
 python3 -B src/build.py
+python3 -B src/cube.py
 python3 -B src/blockers.py
 python3 -B src/blocks.py
 python3 -B src/block_group.py

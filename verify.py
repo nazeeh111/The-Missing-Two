@@ -12,12 +12,17 @@ from check import inspect, enclosure, decimal
 from algebraic import require
 import block_group, cells81, completion81, controls, followup, symmetry81
 import curve, degrees, erasures, exact80, fan, global_bound, hyperplanes, incidence
-import materialize, orthants, printed, quadratic, references, rigidity, transition, trials
+import materialize, orthants, prefix, printed, quadratic, references, rigidity, transition, trials
 
 
 def verify_coordinates():
     data=ROOT/'data'
     fixed={
+        'cube7-18':(7,18,Q(9,49),2),
+        'cube7-68':(7,68,Q(9,49),467),
+        'stars7-36':(7,36,Q(9,49),42),
+        'stars7-61':(7,61,Q(9,49),359),
+        'zero7-72':(7,72,Q(9,49),546),
         'belt2':(2,5,Q(9,25),1),
         'belt2-repaired':(2,6,Q(9,25),1),
         'belt3':(3,7,Q(9,25),1),
@@ -101,6 +106,7 @@ def main():
     controls.verify()
     followup.verify()
     orthants.run()
+    prefix.run()
     block_group.run()
     incidence.run()
     printed.verify()

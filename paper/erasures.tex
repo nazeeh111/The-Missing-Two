@@ -43,8 +43,8 @@ is the set of seven even neighbours at distance one from an odd string.
 \begin{theorem}\label{thm:erasures}
 Let $Y\subset S^6$ have $\mu(Y)\le3/7$, and let $R=H_7\setminus Y$.
 If $|Y|>78$ then some connected component of $G[R]$ has at least
-nine vertices and contains a tetrahedron or five members of a star.
-In particular even relocating all 14 axes and any eight old sign
+ten vertices and contains a tetrahedron or five members of a star.
+In particular even relocating all 14 axes and any nine old sign
 vectors cannot produce an enlargement.
 \end{theorem}
 
@@ -70,7 +70,7 @@ Order the strings by $p\preceq q$ if $p\cdot r_l\le q\cdot r_l$ for
 all $l$. Then $D(y)$ is an upper set. Write a string as its set of
 minus indices and $*$ for the all-plus string.
 Table~\ref{tab:caps} lists the minimal elements of every upper set of
-size at most eight, including unrealizable ones. Generate the list
+size at most nine, including unrealizable ones. Generate the list
 from the empty set by adjoining one maximal outside string at a time
 and discarding repeats.
 
@@ -83,13 +83,15 @@ original coordinates, even across several rows. Indeed the squared
 norm of the sum of $m+1$ such $y$'s is at most $7(m+1)+3m(m+1)$,
 contradicting its projection. A vertical
 bar between two tests means at least one holds. Tests separated
-by commas must all hold. The directions are
+by commas must all hold. Each alternative is either a strict cap
+test or a weak linear test. The directions are
 \[
 \begin{array}{ll}
- T=(1,1,1,1,0,0,0), & U=(1,1,1,1,1,1,-1),\\
+ T=(1,1,1,1,0,0,0), & V=(1,1,1,0,1,0,0),\\
  B=(2,3,2,2,2,2,-2), & C=(3,2,2,2,2,2,-2),\\
- F=(3,3,2,2,2,2,-2), & W=(5,5,5,1,1,1,1),\\
- P=\sum_{p\in D(y)}p. &
+ F=(3,3,1,1,1,1,-1), & J=(3,3,1,1,1,-1,1),\\
+ U=(1,1,1,1,1,1,-1), & E=(2,3,2,2,2,-2,2),\\
+ P=(2,2,1,1,1,0,0). &
 \end{array}
 \]
 An exclusion means no candidate remains. The two additional
@@ -108,27 +110,32 @@ Size & Minimal strings & Tests\\\midrule
 1 & $*$ & excluded\\
 2 & $67$ & excluded\\
 3 & $57$ & excluded\\
-4 & $47$ & excluded\\
 4 & $56$ & $T:1$, $L_2$\\
-5 & $56,47$ & $T:1$, $L_1$\\
-5 & $37$ & $F:1$, $B:6$, $U:7$\\
-6 & $46$ & $T:1$, $L_1$\\
-6 & $56,37$ & $T:1|F:1$, $B:6$, $U:7$\\
-6 & $27$ & $C:6$, $U:7$\\
-7 & $45$ & $T:1|W:2$, $L_1$\\
-7 & $46,37$ & $T:1|F:1$, $B:6$\\
-7 & $56,27$ & $C:6$, $T:1|U:7$\\
-7 & $17$ & $U:7$\\
+4 & $47$ & excluded\\
+5 & $56,47$ & $T:1$, $L_2$\\
+5 & $37$ & $F:1$, $B:5$, $U:6$\\
+6 & $46$ & $T:1$, $L_1$, $V:1|L_2$\\
+6 & $56,37$ & $T:1|F:1$, $T:1|B:5$, $T:1|U:6$, $F:1|L_2$, $B:5|L_2$\\
+6 & $27$ & $C:5$, $U:6$\\
+7 & $45$ & $L_1$\\
+7 & $46,37$ & $T:1|F:1$, $T:1|B:5$, $T:1|U:6$, $F:1|L_2$, $B:5|L_2$\\
+7 & $56,27$ & $C:5$, $T:1|U:6$\\
+7 & $17$ & $U:6$\\
 8 & $4567$ & $L_1$\\
-8 & $45,37$ & $T:1|W:2$\\
-8 & $36$ & $P:2$\\
-8 & $46,27$ & $C:6$\\
-8 & $56,17$ & $U:7$\\
+8 & $45,37$ & $F:1|L_1$, $B:5|L_1$\\
+8 & $36$ & $P:2$, $C:5$, $B:5|J:1$, $E:5|F:1$\\
+8 & $46,27$ & $C:5$, $T:1|U:6$\\
+8 & $56,17$ & $U:6$\\
+9 & $4567,37$ & $F:1|L_1$\\
+9 & $45,36$ & $F:1|L_1$\\
+9 & $45,27$ & $C:5$\\
+9 & $36,27$ & $C:5$\\
+9 & $46,17$ & $U:6$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The 31 tests, including the five exclusions, can be reproduced
+The 46 tests, including the five exclusions, can be reproduced
 as follows.
 \begin{enumerate}
 \item Write $y=\sum c_l r_l$. Start with $c_l\ge0,\ \sum c_l\le9/4$.
@@ -137,9 +144,11 @@ for each maximal outside string impose $p\cdot y\le3$. Weakening a
 strict inequality only enlarges the region.
 \item For a cap test impose $f\cdot y\le b$ where
 \[
- b=10^{-6}\left(1+\left\lfloor
-     \sqrt{10^{12}\|f\|^2(3m+7)/(m+1)}\right\rfloor\right).
+ b=10^{-6}\left\lceil
+     \sqrt{10^{12}\|f\|^2(3m+7)/(m+1)}\right\rceil.
 \]
+Use the exact ceiling, including at integer square roots. In particular
+the cuts for $B:5,C:5,E:5$ are at 11, and for $U:6$ at 5.
 For a disjunction impose both cuts together. For a linear test impose
 the reverse weak inequality in \eqref{eq:linear}. For an exclusion
 add no cut.
@@ -151,141 +160,211 @@ Strict convexity of squared norm proves the same alternative for the
 whole polytope. The all-plus point is an original sign.
 \end{enumerate}
 The code in \texttt{hyperplanes.py} reads the table and checks the
-intersections. A separate script, \texttt{erasures.py}, uses successive
+intersections, skipping the origin of squared norm zero. A separate script, \texttt{erasures.py}, uses successive
 half-space cuts. Start with the simplex vertices. At each cut retain
 the vertices on the allowed side, including the boundary. Add
 intersections of the cut plane with segments between opposite sides
-whose endpoints share at least six active constraints. Every crossing
-edge is included since its affine span has codimension six. Any
-additional intersections lie in the clipped polytope. Thus the
-resulting list contains all vertices.
+whose endpoints share at least six active constraints and have no
+third vertex satisfying all their common equalities. This enumerates
+the crossing edges. Indeed the common equalities define the smallest
+face containing both endpoints, and an edge has codimension six.
 
-\subsection{A component on four variable coordinates}
-Call the eight even strings formed by fixing three of the seven bits
-a \emph{face}. Each choice of one more fixed bit gives a tetrahedron.
-The following case needs a projection argument in place of cap counting.
+\subsection{A projection bound for a punctured face}
+Call the eight even strings formed by fixing three coordinates a
+\emph{face}. Fixing one more coordinate gives a tetrahedron.
 
 \begin{lemma}\label{lem:face}
-If a component consists of a whole face, at most eight of the
-remaining candidates have nonempty $D(y)$ in that component.
+Suppose a component $K$ of $G[R]$ of size at most nine contains
+seven or eight members of a face. For a candidate with
+$\varnothing\ne D(y)\subseteq K$, write $y=(a,b)$, putting the three
+fixed positions first and multiplying them by their prescribed signs.
+Let $A=\sum a_i$ and $D=\max a_i-\min a_i$. Among candidates satisfying
+\begin{equation}\label{eq:lift}
+ A\ge 3+3D/5
+\end{equation}
+there are at most eight in the full case and at most four in the
+seven-member case.
 \end{lemma}
 \begin{proof}
-Write $y=(a,b)$, taking the three fixed coordinates first and
-multiplying them by their fixed signs. The same change of coordinates
-is used for all candidates in the lemma. For each separately we can
-read off a bound in its ordered chamber. Only the rows
-$56$, $56,47$, $46$, $45$ and $4567$ are possible, since a star
-meets a face in at most four points. In the first row the three
-fixed coordinates are any three of the first four, all with positive
-sign. In the other rows they are the first three, also with positive
-sign. This follows by listing the coordinates constant throughout
-the upper set. Thus the $L_i$ tests and the ordering imply, with
-$A=\sum a_i$ and $D=\max a_i-\min a_i$,
-\[
- A\ge3+3D/5.
-\]
-Indeed the smallest weighted sum on three out of the first four
-entries, in decreasing order with weights $2,5,8$, uses the last three.
-
-Put $a=(A/3)\mathbf 1+z$ with $z\perp\mathbf 1$. We have
-$\|z\|^2\le2D^2/3$ by the formula for variance in terms of pair
-differences. We claim
+Write $a=(A/3)\mathbf 1+z$ with $z\perp\mathbf 1$. The formula for
+variance in terms of pair differences gives $\|z\|^2\le2D^2/3$.
+We claim
 \[
  A^2/3\ge 3+\|z\|^2,
 \]
 strictly unless $a=\mathbf 1$. For $D\le3/2$, square the bound on
-$A$ and use $18D/5\ge2D^2$. For $D>3/2$, use $A>3.9$ and
+$A$ and use $18D/5\ge 2D^2$. For $D>3/2$, use $A>3.9$ and
 $\|a\|^2\le7$, giving $2A^2/3>3+\|a\|^2$.
 
-It follows that $a\cdot a'\ge3$ for two such projections. Indeed
-$\sqrt{(3+\|z\|^2)(3+\|z'\|^2)}\ge3+\|z\|\|z'\|$.
-Equality requires $a=a'=\mathbf 1$. Thus the four-dimensional
-remainders have nonpositive mutual products. If one vanishes there
-can be no other candidate. Otherwise normalize them and let $G_0$
-be the resulting Gram matrix of order $m$. Then
-$m^2/4\le\operatorname{tr}(G_0^2)\le2m$. The lower bound follows
-from the rank, and the upper bound uses $u^2\le-u$ for off-diagonal
-entries and the nonnegative sum of all entries. Hence $m\le8$.
+It follows that $a\cdot a'\ge3$ for any two such projections, since
+$\sqrt{(3+\|z\|^2)(3+\|z'\|^2)}\ge 3+\|z\|\|z'\|$.
+The four-dimensional remainders have nonpositive mutual products.
+If one vanishes there is no other candidate, by strictness above.
+Otherwise normalize them and let $M$ be their Gram matrix, of order
+$m$. Then $m^2/4\le\operatorname{tr}(M^2)\le2m$. The lower bound
+uses the rank and the upper bound uses $u^2\le-u$ on off-diagonal
+entries and the nonnegative sum of all entries. This proves $m\le8$.
+
+Now suppose the face lacks one member, with last four signs $w$.
+This word is outside $K$, so $-w\cdot b\ge A-3\ge0$. In fact
+$-w\cdot b>0$. Otherwise $a=\mathbf 1$ and $\|b\|^2=4$. For each
+four-bit string $v$ of parity opposite to $w$, there are three even
+words having last signs $v$ and one of the three fixed positions
+reversed. At least one of those words is outside $K$. Therefore
+$v\cdot b\le2$. The eight vectors $v/2$ form a signed orthonormal
+basis. All four coordinates of $b$ in that basis must have magnitude
+one. Hence its entries in the original basis are integers. They
+are either four signs of the same parity as $w$ or a single $\pm2$
+and three zeros. The first case gives an original sign and the
+second contradicts $w\cdot b=0$.
+
+The remainders are now linearly independent. Indeed a dependence
+would give equal positive combinations of two disjoint subfamilies
+since they have a common strictly positive projection. These
+combinations would be nonzero with nonpositive inner product. Thus
+$m\le4$.
 \end{proof}
 
 \subsection{Counting by components}
 \begin{proof}[Proof of Theorem~\ref{thm:erasures}]
-Let a component have size $k\le8$. No candidate with empty $D(y)$
-remains by the first row of Table~\ref{tab:caps}. We may set aside
-the whole face case by Lemma~\ref{lem:face}. We count the candidates
-with $D(y)$ inside the component by charging them to directions
-defined in the original coordinates.
+Fix a component $K$ of size $k\le9$. We show that it accounts for at
+most $k$ remaining candidates. The following rules translate the table
+back to the original coordinates. All strings and directions in a row
+are subjected to the same inverse change of coordinates.
 
-The following facts describe the labels used in the count. They
-can be read by expanding the minimal strings in the table. In every
-row offering $T:1$ the set contains the tetrahedron on the last
-three bits, with centroid direction $T$. Thus we use at most one
-charge per tetrahedron. Two distinct stars meet in at most two
-strings. Call a star large if it has at least five members in the
-component. In the rows offering $F,B,C$ or $U$ there is a star
-with centre $U$ and at least five members in $D(y)$, namely $*$
-and the available $j7$ strings. Here and below the centre is
-expressed in the ordered chamber. A tetrahedron containing two
-members of a star contains three. Its fourth string differs from
-the odd centre on the three variable bits and determines this
-tetrahedron.
+A $T$ test uses the centroid direction of a tetrahedron in $D(y)$,
+namely $*,67,57,56$. The $V$ test in row $46$ uses the second
+tetrahedron $*,67,47,46$. Each tetrahedron takes at most one charge.
+Call a star large if $K$ contains at least five of its members.
+Two stars meet in at most two strings. There are at most two large
+stars. Three would have to meet pairwise in two members of $K$ with
+no triple intersection. Their three odd centres would then differ
+pairwise in two bits. The two pairs of flips from the first centre
+share a bit, whose flip gives a common neighbour, a contradiction.
 
-A face with seven strings present is unique if it exists, since
-distinct faces meet in at most four strings. It contributes exactly
-four tetrahedra and there are no others. Indeed any three members
-of a tetrahedron determine the fourth by coordinatewise product.
-The rows $45$ and $45,37$ contain such a punctured face, missing
-$4567$ in the chamber. The direction $W$ assigns weight five
-with the fixed sign to each of the three fixed bits and weight
-one with sign opposite the missing string to the other four.
-Thus these rows together take at most two charges besides those
-to tetrahedra. A star meets a face in at most four points, since
-its centre must agree on the three fixed bits to have more than
-one neighbour there. In the punctured case at most one star is
-large. Its centre is determined by the one possible outside string
-on the four variable bits. It has five members if large.
-
-We finish by considering the largest star intersection $q$.
+The following are the charges available for a large star, in terms
+of the positions whose single flips from its centre are absent
+from $K$.
 \begin{itemize}
-\item If $q\le4$ and a punctured face occurs, the preceding
-count gives at most six charges. Otherwise only tetrahedron
-charges occur. There are at most $k$ tetrahedra. Those through
-a given vertex correspond to triangles in the graph of available
-two-bit flips there, with at most seven edges. If the maximum
-degree is at most three, counting pairs of incident edges and
-dividing by three gives at most $\lfloor14/3\rfloor=4$ triangles.
-Otherwise deleting a vertex of maximum degree leaves at most
-three edges, giving at most one triangle without that vertex
-and at most three through it. Count the four incidences per
-tetrahedron.
-\item If $q=5$, at most two stars are large. Two would use all
-eight positions, with only two in common, so no third could
-supply five. Charge the rows $37$, $56,37$ and $46,37$ to $F$
-or to a tetrahedron as indicated. The two absent flips of the
-large star in each such row are 1 and 2. Thus $F$ is intrinsic,
-obtained by doubling the odd centre and increasing those two
-magnitudes to three. This gives at most one charge per large
-star. The row $36$ requires the full eight strings, contains two
-large stars and allows at most two charges to their common set
-sum $P$. It cannot occur with a punctured face. The extra count
-from either $36$ or the punctured face is therefore at most two.
-Relative to a large star, at most $k-5$ tetrahedra contain three
-of its members. At most one other tetrahedron is possible, since
-it needs three outsiders and they determine it. It requires $k=8$.
-For $k\le7$ the count is at most $(k-5)+1+2\le k$ and for $k=8$
-it is at most $4+2+2=8$.
-\item If $q=6$ or $7$ the large star is unique, and there are
-at most $k-q$ tetrahedra since there are at most two outsiders.
-When $q=6$, double the centre and increase the magnitude at the
-one absent flip to three. In the rows with five star members
-this absent index is 1 or 2. The smaller projection is the $B$
-test. In rows with six the absent index is 1, giving $C$.
-These tests permit at most six charges. When $q=7$ the possible
-rows besides the tetrahedron rows are $37$, $56,37$, $27$,
-$56,27$, $17$ and $56,17$. The $U:7$ tests, allowing the
-tetrahedron alternative for $56,27$, give at most seven further
-charges.
+\item With five members use the centre with its two absent magnitudes
+increased to three, at cost at most one. For rows $37$, $56,37$
+and $46,37$ the star in $D(y)$ has centre $U$ and absent flips
+1 and 2. Thus $F:1$ is this test.
+\item With six members double the centre and increase its one absent
+magnitude to three, at cost at most five. When six flips occur in
+$D(y)$ about $U$, the absent index is 1 and the test is $C:5$.
+If five occur, the absent index is 1 or 2, so $B:5$ suffices since
+$y_1\ge y_2$.
+\item With all seven use the centre itself, at cost at most six
+by $U:6$.
 \end{itemize}
+Here the cost is only an upper bound on the number assigned to the
+same direction. Row $36$ needs an extra observation. It is the union
+of two five-member stars with centres negative at 7 and 6, respectively,
+and both missing flips 1 and 2. If both stars still have five members
+in $K$, charge at most two points to the common sum of the eight
+strings, equal to $4P$. The two large stars in $K$ then determine
+this union uniquely. Otherwise one has six. Adding $17$ or $27$
+extends the first, so use $B:5$ or $J:1$ for the second. Adding
+$16$ or $26$ extends the second, so use $E:5$ or $F:1$ for the first.
+When flip 1 is absent the actual boosted vector differs from $B$
+or $E$ by $e_1-e_2$, which has nonnegative product with $y$.
+
+\smallskip
+\noindent\emph{No face contains seven members of $K$.}
+The rows containing such a set, namely $45$, $4567$, $45,37$,
+$4567,37$, $45,36$ and $45,27$, are absent. All other rows can
+be charged to the indicated tetrahedra or stars, with the possible
+extra $P$ charge. For clarity, the rows $27$, $56,27$, $46,27$
+and $36,27$ contain six members about $U$. In the last row there
+is also a second large star, so the first cannot have seven in $K$.
+The rows $17$, $56,17$ and $46,17$ contain all seven about $U$.
+These assertions follow by expanding the indicated upper sets.
+
+If there is no large star, only tetrahedra need be counted. At a
+vertex of $K$ form the graph on seven positions whose edges are
+the available two-bit flips in $K$. It has at most eight edges and
+no complete graph on four vertices, as that would give seven members
+of a face. Tetrahedra through the vertex are triangles. If all degrees
+are at most three, each position is in at most two triangles, so
+there are at most four. Otherwise delete a position of maximum
+degree. At most four edges remain. If there is no triangle among
+them we have at most four triangles originally. If there is a triangle,
+one of its vertices was not adjacent to the deleted position, so at
+most two of the remaining edges contribute triangles through it.
+Counting four incidences per tetrahedron gives at most $k$.
+
+Now take a star with the largest number $q\ge5$ of members in $K$.
+Relative to its odd centre, write strings as the sets of flipped
+positions. The $q$ members are singletons. A tetrahedron containing
+two contains three, and is determined by its fourth member, a triple.
+Any other tetrahedron uses at least three of the $k-q$ outsiders.
+For $q=7$ there are at most $k-7$ tetrahedra. For $q=6$ there
+are at most $k-6$. Indeed the only possible excess needs three
+outsiders making three tetrahedra with singletons and also a fourth
+tetrahedron. Those outsiders must be $hij,hik,hjk$ for distinct
+positions $h,i,j,k$ and all four singletons must be present, giving
+seven members of a face. The charges in these cases total at most
+$k$, since with $q=7$ the large star is unique, and with $q=6$
+a possible second star costs at most one.
+
+For $q=5$ we have at most $k-5$ tetrahedra if $k\le7$, and at most
+$k-5+1$ otherwise. To see the latter bound, suppose two tetrahedra
+each use at least three outsiders. They cannot share three words,
+since any three determine the fourth by coordinatewise product.
+Thus $k=9$, and each uses exactly three outsiders. Write the first
+three as $hij,hik,hjk$ with singleton $h$, and suppose $hij,hik$
+are shared. The second singleton must be $i$, since $h$ gives the
+same tetrahedron. The outsiders are all four triples on these four
+positions. At most two corresponding singletons occur, as three
+would give seven members of a face. Thus there are at most two
+tetrahedra in this case. This proves the counts. The star and $P$
+charges total at most four, and only one if $k\le7$, as required.
+
+\smallskip
+\noindent\emph{Seven or eight members of a face occur.}
+This face is unique, since different faces meet in at most four
+strings. At most one tetrahedron lies outside it, meaning one not
+wholly inside. Such a tetrahedron must use both available outsiders
+and two face members. Its outside pair differs in the same two
+variable bits as its inside pair. It must reverse a single common
+fixed bit, which determines the tetrahedron.
+
+We may now charge to the projection bound \eqref{eq:lift} as well
+as to the large stars and the possible outside tetrahedron.
+For three fixed entries the linear test with weights $2,5,8$ in
+decreasing coordinate order is exactly \eqref{eq:lift}. Hence
+$L_2$ suffices for any three among the first four, and $L_1$
+for the first three, with positive fixed signs.
+\begin{itemize}
+\item In rows $56$ and $56,47$, use $T:1$ for an outside tetrahedron
+or $L_2$ for an inside one. In row $46$ use $T:1$ if the first is
+outside. If both are inside their common fixed positions are 1, 2, 3,
+so use $L_1$. Otherwise use $V:1$ or $L_2$.
+\item In rows $56,37$ and $46,37$, use the applicable star test
+or, if it fails, use $T:1$ for an outside tetrahedron and $L_2$
+for an inside one. A star has at most four members in a face, so
+there is no seven-member star here.
+\item In all six rows containing seven or eight members of a face,
+the fixed positions are 1, 2, 3, all positive. The indicated $L_1$
+or star tests apply. In $45,36$ both centres have five neighbours
+in $K$ and the first uses $F:1$. All other rows use only the star
+and $P$ rules above, using $C:5$ when six members occur about $U$.
+\end{itemize}
+
+With eight face members there is at most one outsider. A large star
+must have its centre agreeing on the three fixed positions and the
+outsider determines it. Thus there are at most eight projection
+charges and at most one further charge. With seven face members
+the projection bound is four. A six-member star uses both outsiders,
+reversing different fixed bits, so it is unique and there is no
+outside tetrahedron. Its five charges give at most nine in total,
+with $k=9$. Otherwise we have at most two star charges, two $P$
+charges and one outside tetrahedron, hence at most nine in total.
+For $k=7$ or $8$, there is at most one outsider, giving at most one
+star charge and no $P$ or outside tetrahedron. This finishes the
+component count.
+
 Finally every upper set of size at least five contains a five-element
 upper set. Both five-element rows contain a tetrahedron or five members
 of a star, and the only admissible four-element row contains a

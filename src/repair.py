@@ -27,8 +27,8 @@ def parse(source):
     if len(old)<2 or len(set(old))!=len(old):
         raise ValueError("need at least two distinct directions and no duplicates")
     d=len(old[0])
-    if d not in (6,7,8,16) or any(len(x)!=d for x in old):
-        raise ValueError("expected dimension 6, 7, 8 or 16")
+    if d not in (5,6,7,8,16) or any(len(x)!=d for x in old):
+        raise ValueError("expected dimension 5, 6, 7, 8 or 16")
     return old,d
 
 
@@ -47,11 +47,27 @@ def target_is_active(old, d):
 
 
 def complete(old,d,n,mode='direct'):
+    if d not in (5,6,7,8,16) or any(len(u)!=d or not any(u) for u in old):
+        raise ValueError('unsupported dimension or zero direction')
+    if len(old)<2 or len(set(old))!=len(old):
+        raise ValueError('need at least two distinct directions and no duplicates')
     if n<=len(old):
         raise ValueError("target must be larger than the input")
     H=list(map(tuple,core() if d==16 else hemicube(d)))
     A=list(map(tuple,axes(d)))
     keep=set(old)
+    if d in (5,6,7) and set(A)<=keep and all(
+            all(abs(v)==1 for v in x) or (d==7 and len(old)==72 and 0 in x)
+            for x in keep-set(A)):
+        from cube import solve as solve_cube
+        return solve_cube(old,d,n,mode!='direct')
+    if d==5:
+        raise ValueError('dimension five requires all signed axes and sign rows')
+    if d==7 and not set(A)<=keep:
+        from frames import repair as frame_repair
+        transported=frame_repair(old,n,mode!='direct')
+        if transported is not None:
+            return transported
     if d==7 and not keep<=set(H+A):
         # Use only the supplied 32-place representatives for this path.
         # Taking a subset can improve the angle, so also require an active pair.

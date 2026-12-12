@@ -47,6 +47,10 @@ def cut(vertices, plane, bit):
             common = vertices[v] & vertices[u]
             if g>=0 or common.bit_count()<6:
                 continue
+            # Adjacent vertices span a face with no third vertex.
+            if any(mask & common == common for point,mask in vertices.items()
+                   if point!=u and point!=v):
+                continue
             w = tuple(f*x-g*y for x,y in zip(u,v))
             h = gcd(*w)
             w = tuple(x//h for x in w)
@@ -74,18 +78,17 @@ def long_points(v):
 def cap_cut(v,f,m,j):
     # Cut on f.y <= a rational upper rounding of |f| sqrt(3+4/(m+1)).
     scale = 10**6
-    a = isqrt(dot(f,f)*(3*m+7)*scale**2//(m+1))+1
+    num = dot(f,f)*(3*m+7)*scale**2
+    a = isqrt(num//(m+1))
+    if a*a*(m+1)<num:
+        a+=1
     return cut(v,tuple(t*scale for t in column(f))+(-a,),1<<(72+j))
 
 
-def cap(v,f,m):
-    return not any(long_points(cap_cut(v,f,m,0)))
-
-
-def linear(v,i):
+def linear(v,i,j):
     f = [0]*7
     f[i-1:i+2]=[2,5,8]
-    z = cut(v,column(f)+(-15,),1<<72)
+    z = cut(v,column(f)+(-15,),1<<(72+j))
     return all(dot(y,y)==7*r[-1]**2 and dot(y,f)==15*r[-1] for r,y in long_points(z))
 
 
@@ -98,33 +101,62 @@ def ideals(limit):
 
 
 def verify():
-    # One test per word. A vertical bar is a disjunction of strict cap tests.
+    # One test per word. A vertical bar permits either test, including a weak linear one.
     table = {
-        '0':'X', '*':'X', '67':'X', '57':'X', '47':'X',
-        '56':'T1 L2', '56.47':'T1 L1', '37':'F1 B6 U7',
-        '46':'T1 L1', '56.37':'T1|F1 B6 U7', '27':'C6 U7',
-        '45':'T1|W2 L1', '46.37':'T1|F1 B6', '56.27':'C6 T1|U7', '17':'U7',
-        '4567':'L1', '45.37':'T1|W2', '36':'P2', '46.27':'C6', '56.17':'U7'
+        '0':'X',
+        '*':'X',
+        '67':'X',
+        '57':'X',
+        '47':'X',
+        '56':'T1 L2',
+        '56.47':'T1 L2',
+        '37':'F1 B5 U6',
+        '46':'T1 L1 V1|L2',
+        '56.37':'T1|F1 T1|B5 T1|U6 F1|L2 B5|L2',
+        '27':'C5 U6',
+        '45':'L1',
+        '46.37':'T1|F1 T1|B5 T1|U6 F1|L2 B5|L2',
+        '56.27':'C5 T1|U6',
+        '17':'U6',
+        '4567':'L1',
+        '45.37':'F1|L1 B5|L1',
+        '36':'P2 C5 B5|J1 E5|F1',
+        '46.27':'C5 T1|U6',
+        '56.17':'U6',
+        '4567.37':'F1|L1',
+        '45.36':'F1|L1',
+        '45.27':'C5',
+        '36.27':'C5',
+        '46.17':'U6',
     }
+    centers = {
+        'T':(1, 1, 1, 1, 0, 0, 0),
+        'V':(1, 1, 1, 0, 1, 0, 0),
+        'U':(1, 1, 1, 1, 1, 1, -1),
+        'B':(2, 3, 2, 2, 2, 2, -2),
+        'C':(3, 2, 2, 2, 2, 2, -2),
+        'E':(2, 3, 2, 2, 2, -2, 2),
+        'F':(3, 3, 1, 1, 1, 1, -1),
+        'J':(3, 3, 1, 1, 1, -1, 1),
+        'P':(2, 2, 1, 1, 1, 0, 0),
+    }
+
     seen=set()
     total=0
-    for name,m in ideals(8):
+    for name,m in ideals(9):
         if name in seen:
             raise ArithmeticError("unexpected repeated ideal label")
         seen.add(name)
         v=vertices(m)
-        centers = {'T':(1,1,1,1,0,0,0), 'U':(1,1,1,1,1,1,-1),
-                   'B':(2,3,2,2,2,2,-2), 'C':(3,2,2,2,2,2,-2),
-                   'F':(3,3,2,2,2,2,-2), 'W':(5,5,5,1,1,1,1),
-                   'P':tuple(map(sum,zip(*(SIGNS[i] for i in m))))}
         for claim in table[name].split():
-            if claim.startswith('L'):
-                ok=linear(v,int(claim[1]))
+            w=v
+            for j,test in enumerate(claim.split('|')):
+                if test[0]=='L':
+                    ok=linear(w,int(test[1]),j)
+                    break
+                if test!='X':
+                    w=cap_cut(w,centers[test[0]],int(test[1:]),j)
             else:
-                w=v
-                if claim!='X':
-                    for j,test in enumerate(claim.split('|')):
-                        w=cap_cut(w,centers[test[0]],int(test[1:]),j)
                 ok=not any(long_points(w))
             if not ok:
                 raise ArithmeticError((name,claim))

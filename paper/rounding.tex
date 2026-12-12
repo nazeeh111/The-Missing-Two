@@ -1,0 +1,208 @@
+\subsection{Exact reduction to a matching}
+There is a stronger statement at the original angle. It applies to an
+arbitrary subset of signs, even with both parities represented. Write
+$Q_d$ for the graph of sign strings, with edges between strings differing
+in one place. Use $N(S)$ for the open neighbourhood of an independent
+set $S$ and $\nu(G)$ for the maximum number of disjoint edges in $G$.
+
+\begin{theorem}\label{thm:cube}
+Fix the signed axes and the normalized words of $S\subset Q_d$, where
+$S$ is independent. Require every nonaxis vector to have coordinates of
+magnitude at most $a$, and all pairwise products to be at most $s$. Let
+\[
+ 1/\sqrt d\le a\le s<1,\qquad 1-4/d\le s,\qquad
+ b=a^{-2},\qquad L=\lfloor b\rfloor+\sqrt{b-\lfloor b\rfloor}.
+\]
+Suppose $2L-d-2>sb$, or equality holds and $b\le d-1$.
+Then the largest total size is
+\begin{equation}\label{eq:cubematch}
+ 2d+2^d-|N(S)|-\nu\bigl(Q_d\setminus(S\cup N(S))\bigr).
+\end{equation}
+Any real completion can be converted into one using signs for every
+nonaxis point, without losing any of its sign words.
+\end{theorem}
+\begin{proof}
+Divide each nonaxis vector by $a$, obtaining $x$ with
+$\|x\|^2=b$ in the cube. Then $\|x\|_1\ge L$, by minimizing the
+sum of square roots on the unit box at fixed sum. Equality requires
+all but at most one squared entry to be zero or one. Give each row a
+matching sign label, resolving any zeros so that \emph{all} rows with
+zeros have the same chosen parity. If labels of two different rows
+coincide, the product inequality of Lemma~\ref{lem:gap} gives
+$x\cdot y\ge 2L-d>sb$. For adjacent labels the lower bound is
+$2L-d-2$. In the equality case both rows would have to minimize the
+one-norm, hence each would have a zero coordinate. Their labels would
+have the same parity, a contradiction. The labels are therefore
+independent. Conversely any independent set gives admissible vectors
+on division by $\sqrt d$.
+
+The remaining graph $G=Q_d\setminus(S\cup N(S))$ is bipartite.
+A matching of size $m$ leaves room for at most $|G|-m$ additional
+words, where $|G|$ counts vertices. To attain this with a maximum
+matching, start from unmatched even vertices. Follow unmatched edges
+to the odd side and matched edges back. No unmatched odd vertex
+is reached, since reversing a path to it would enlarge the matching.
+The reached even and unreached odd vertices are independent and
+contain all unmatched vertices and one endpoint of each matched
+edge. Adding them to $S$ proves \eqref{eq:cubematch}.
+\end{proof}
+
+Taking $a=s$ imposes no extra coordinate restriction in the presence
+of the axes. The theorem then applies on the intervals
+\[
+\begin{array}{cl}
+ d=5 & 1/\sqrt5\le s < (1+2\sqrt{13})/17,\\
+ d=6 & 1/\sqrt6\le s < (1+\sqrt{19})/12,\\
+ d=7 & s=3/7.
+\end{array}
+\]
+Indeed in the first two intervals put $t=1/s$. The strict inequality
+reduces to $d-4+2\sqrt{t^2-d+1}>t$. At the excluded endpoints set
+$h=\sqrt{t^2-d+1}$. The scaled rows $(1,h,1,1,\ldots,1)$ and
+$(-1,1,h,1,\ldots,1)$ have product $t$ and adjacent labels. This
+shows why the rounding argument stops there. In dimension seven at
+$3/7$ one has $b=49/9$ and $L=17/3$, giving the allowed equality.
+
+For $2d+|S|\le n\le 2d+2^{d-1}$ with the axes retained, minimize
+$|S\setminus T|$
+over $T\subseteq S$ for which \eqref{eq:cubematch}, applied to $T$,
+is at least $n$. This is the exact minimum number of old words lost.
+Indeed the old words retained by any repair give one such $T$.
+Conversely a maximum completion of $T$ can be trimmed to size $n$
+while retaining $T$. The search over $T$ may be exponential. Each
+individual capacity is certified by a list of disjoint edges and
+an independent set attaining the bound. The program
+\texttt{cube.py} gives both. For instance, encode minus signs by
+set bits, starting at the least significant bit. In $Q_7$ take
+$S=\{1,2,12,20\}$. Its open neighbourhood has size 24, and the
+100 remaining vertices admit a perfect matching. Thus these 18
+directions extend to 68 and no more. A second verification takes
+the 52 even words not adjacent to either odd word and includes both
+odd words. For the upper bound, both parities have at least two
+words. For the smaller class of size $q$, the recurrence above gives
+$g_6(q)-q\ge10$ for $2\le q\le32$, leaving at most 54 words.
+
+\begin{corollary}\label{cor:stars}
+Take $1\le k\le 7$ odd words in $Q_7$ at mutual distances at least
+four. Use these words, all even words outside their open neighbourhood,
+and all signed axes. The resulting code has $78-6k$ points with
+maximum product $3/7$. For every gain $1\le g\le 6k$ the minimum
+number of replacements with the axes retained is $\lceil g/6\rceil$.
+In particular the first six gains cost one even if any point can move.
+\end{corollary}
+\begin{proof}
+The seven neighbours of different chosen words are disjoint as sets.
+At least 15 even words remain. Two must differ in two places since
+otherwise their seven-element neighbourhoods would be disjoint in
+a set of size 64. The sign set is maximal independent. Indeed any
+other odd word has at most three chosen words at distance two,
+as the pairs of flipped bits must be disjoint. Each accounts for
+two of its neighbours, so at least one even neighbour remains.
+
+By Theorem~\ref{thm:cube} we can round any proposed repair. If
+$r$ old words are lost after rounding, every new word is adjacent
+to a lost one by maximality, hence at most $7r$ new words occur.
+The gain is at most $6r$. Conversely replace any chosen odd word by
+its seven neighbours. The disjointness allows these operations
+simultaneously, and any excess new words can be omitted. Zero changes
+would retain the axes, proving also the unrestricted last assertion.
+\end{proof}
+
+All seven choices of $k$ occur. Index coordinates by the nonzero
+elements $i$ of $\mathbb F_2^3$ and take the binary strings
+$(u\cdot i)_i$ for $u\in\mathbb F_2^3$, with a common bit reversed.
+They are odd and any two differ in four places. For $k=7$ the code
+has size 36 and a gain of 25 costs five changes with the axes fixed.
+
+\subsection{Stability of the orthants}
+The rounding argument also constrains real completions in which the
+sign words are free to move.
+
+\begin{theorem}\label{thm:stable}
+Suppose a code at cosine $3/7$ contains $A_7$ and $N$ other points.
+If $N\ge59$, all these other points have nonzero coordinates and
+their sign labels have one parity. If $N=58$, the only alternatives
+to this conclusion are 57 regular labels of one parity and one
+exception, either of the other parity or with a zero coordinate.
+In these cases the 57 labels omit exactly the seven neighbours of
+the opposite-parity label of the exception.
+\end{theorem}
+\begin{proof}
+Call a label regular if its point has no zero. Write $z$ for the
+number of other points with a zero, each of which has just one zero
+since $49/9>5$. Use both labels for these $z$ points. No labels
+coincide. Adjacent labels of distinct points require both points
+to have a zero by the equality argument above. Moreover the
+coordinate in which they differ must have magnitude one on both
+scaled rows, since changing that sign must cost the full two in
+either product estimate.
+
+Put $e=64-N$, so $0\le e\le6$, and let $p$ count the regular
+labels of one parity. Exactly $e+p$ opposite labels are unused.
+Each of these $p$ labels has seven unused neighbours. Each of the
+$z$ labels of the same parity also has an unused neighbour, obtained
+by reversing a nonzero coordinate strictly below one in magnitude.
+Such a coordinate exists since the squared length is not integral.
+Count incidences to get $7p+z\le 7(e+p)$, hence $z\le 42$.
+
+Choose the parity with more regular labels and round all rows
+with zeros to the other parity. There are at least eight labels
+in the first class. If the smaller of the two resulting classes
+has size $q>0$, its neighbourhood has size at least $g_6(q)$,
+so $g_6(q)-q\le e$. The recursion above gives $g_6(1)-1=6$ and
+$g_6(q)-q\ge10$ for $2\le q\le32$. Thus either only one parity
+occurs with no zeros, or $e=6$ and the other class is a singleton.
+Its neighbours are exactly the missing words.
+\end{proof}
+
+Both exceptions are realized. In Corollary~\ref{cor:stars} take the
+single odd word $(-1,1,1,1,1,1,1)$. One may also replace its first
+entry by zero and normalize, since every retained even word differs
+from it on at least two of the last six bits. The new point has
+product at most $2/\sqrt{42}$ with these words and at most $1/\sqrt6$
+with the axes. In either 72-point code no direct insertion works.
+Replacing just the exceptional point permits every size up to 78.
+
+\begin{proposition}\label{prop:near}
+If $N=64$ in Theorem~\ref{thm:stable}, each nonaxis point is at
+Euclidean distance less than $0.16$ from its normalized sign label.
+\end{proposition}
+\begin{proof}
+Use the same scaling $7/3$ and sort the magnitudes of each row
+as $x_1\le\cdots\le x_7$. Suppose $\sum_{i=1}^j x_i\ge l_j$
+for $1\le j\le5$ on every row. Write $l_0=0$. All words of one
+parity occur, so there is a neighbour differing in the two positions
+of least magnitude. The negative terms in the product are at least
+$-x_1-x_2$. Pair the five remaining magnitudes of the neighbour
+in decreasing order with $x_3,\ldots,x_7$ to obtain a lower bound.
+The sum of its $j$ smallest remaining entries is at least $l_j$.
+Partial summation gives
+\begin{equation}\label{eq:prefix}
+ -x_1-x_2+\sum_{j=1}^5(l_j-l_{j-1})x_{8-j}\le7/3.
+\end{equation}
+Here are successive lower bounds, in thousandths except for the
+first row, which follows by using $x_i^2\le1$ on the largest entries
+and minimizing the remaining one-norm.
+\[
+\begin{array}{rrrrr}
+0 &2/3&5/3&8/3&11/3\\
+172&1104&1966&2905&3874\\
+350&1280&2060&3029&4012\\
+464&1382&2081&3079&4072\\
+515&1417&2126&3094&4094\\
+533&1430&2146&3099&4099
+\end{array}
+\]
+For each transition start with the eight vertices of the ordered
+unit simplex $0\le x_1\le\cdots\le x_7\le1$. Cut by
+\eqref{eq:prefix} with the current row. For each $j$ separately
+make a second cut imposing that the sum of the first $j$ entries
+is at most the proposed next bound. At each cut keep the points
+inside and add the intersections along all segments with endpoints
+on opposite sides. This retains all vertices. Every final point
+has squared length strictly below $49/9$, proving the next row
+by convexity. The same test with the last row excludes
+$\sum_{i=1}^7x_i\le 6.096$. These 26 small rational checks are
+implemented in \texttt{prefix.py}. The product with the normalized
+label therefore exceeds $3(6.096)/(7\sqrt7)>1-0.16^2/2$.
+\end{proof}

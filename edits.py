@@ -2,7 +2,7 @@
 """Exact replacement search for rational directions in any dimension >= 2.
 
 Either find and verify a repair, rule out all real repairs within the edit
-budget by covering the sphere, or return undecided at a resource limit.
+budget via a geometric bound or spherical cover, or return undecided.
 An optional finite proposal pool can yield a witness but cannot exclude one.
 """
 from argparse import ArgumentParser
@@ -69,6 +69,7 @@ class Search:
         self.budget = budget
         self.used = 0
         self.trace = []
+        self.certificate = None
 
     def spend(self,n=1):
         self.used += n
@@ -152,6 +153,16 @@ class Search:
         if depth<0:
             raise ValueError('negative depth')
         try:
+            if self.d==7:
+                import sys
+                source=str(Path(__file__).resolve().parent/'src')
+                if source not in sys.path:
+                    sys.path.insert(0,source)
+                from frames import exclusion
+                self.certificate=exclusion(self.old,self.key,self.n+self.target,
+                                           self.moves,self.pinned)
+                if self.certificate:
+                    return 'excluded',None
             if pool is not None:
                 proposal = self.proposed(read(pool,self.d))
                 if proposal:
@@ -206,7 +217,10 @@ if __name__=='__main__':
     try:
         search = Search(a.input,a.size,a.moves,a.budget,a.pin)
         result,rows = search.solve(a.depth,a.pool)
-        print(result,'levels and surviving cells',search.trace,'work units',search.used)
+        if search.certificate:
+            print(result,search.certificate)
+        else:
+            print(result,'levels and surviving cells',search.trace,'work units',search.used)
         if rows:
             missing = [i+1 for i,u in enumerate(search.old) if u not in set(rows)]
             print('omitted input rows (1-based)',missing)

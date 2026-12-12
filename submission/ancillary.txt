@@ -28,8 +28,15 @@ lists in data/fans use one-based indices. One transition list is checked
 with two sets of scaled vectors. The src directory contains the proof
 computations, formula generators and optional search programs.
 
-Run edits.py with --help for arbitrary rational inputs. To restore
-two obstructed vacancies at the original seven-dimensional angle, use
+Run edits.py with --help for arbitrary rational inputs. The command
+python3 edits.py data/base7.csv 80 --moves 10 reports a proved exclusion.
+The matching example can be checked with
+
+    python3 src/repair.py data/cube7-18.csv 68 matched.csv
+    python3 check.py matched.csv 7 68 --equal 3/7
+
+To restore two obstructed vacancies at the original seven-dimensional
+angle, use
 
     python3 src/repair.py data/blocked7-76.csv 78 fixed.csv --move-neighbors
     python3 check.py fixed.csv 7 78 --equal 3/7
