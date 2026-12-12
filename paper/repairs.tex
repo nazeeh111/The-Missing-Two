@@ -47,6 +47,20 @@ At least $10-h(K)$ omissions there must be new. The three sets
 of losses are disjoint.
 \end{proof}
 
+For targets of size at least 80,
+Theorem~\ref{thm:weighted} strengthens the count. Enumerate the
+possible numbers $a$ of absent signed axes, taking account of the
+required ones. Replace 11 in the count by $17,15,12$ for
+$a=1,2,3$ respectively, or leave it at 11 for $a\ge4$.
+If fewer signs of a parity are available to omit, discard that
+case. If $b$ axes were present in the input, the contribution of
+axis losses is at least $\max(0,b-14+a)$. Minimize over the
+remaining cases. The program also tries this test on a partial
+frame. With at least 48 sign words present, each visible axis line
+has at least 48 absolute projections $1/\sqrt7$. Test orthogonal
+sixes of these lines and take their orthogonal complement for the
+seventh, checking the actual signs in the resulting frame.
+
 \subsection{Restoring obstructed signs}
 Suppose a code $Z$ with maximum product at most $3/7$ consists of
 $H_7\setminus R$ and a set $B$ of points outside $H_7$.

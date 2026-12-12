@@ -1,0 +1,53 @@
+\subsection{The angle gap at fixed size}
+
+Let $s_N$ be the least possible maximum inner product for $N$ points
+on $S^6$, with no prescribed directions. The minimum exists by
+compactness, since repetitions give maximum one. The same argument
+with two more polynomials gives the following bounds.
+
+\begin{theorem}\label{thm:sizebounds}
+\[
+\begin{aligned}
+ 0.419  &< s_{80} < 0.452543809122,\\
+ 0.4208 &< s_{81} < 0.452920537141 .
+\end{aligned}
+\]
+In degrees, the corresponding largest minimum angles are strictly
+between $63.09299039$ and $65.22853061$, and between $63.06878245$
+and $65.11489487$, respectively.
+\end{theorem}
+\begin{proof}
+The coordinate witnesses above give the upper bounds on $s_N$.
+For each lower bound take $m=12$ in the proof of
+Theorem~\ref{thm:global}. For $N=80,81$ respectively read the
+481 integers in \texttt{upper7-80.txt} and \texttt{upper7-81.txt}
+in the same order as before. The nonnegative weights and positive
+definite matrices of orders 13 down to 1 pass the same rational
+tests. Retain the basis $T_i((7x+2)/5)$.
+
+For the desired lower bound $s$, the change of variables is now
+$x=(1+s)u-1$, with $0\le u\le1$, and similarly for $y,z$.
+In the old unit-cube coordinates it suffices to replace each
+variable by $b/c$ times itself, where $b/c=7(1+s)/10$ and $b,c>0$.
+For each polynomial of total degree at most $d$, multiply the
+coefficient of every monomial of total degree $j$ by
+$b^jc^{d-j}$. This applies the substitution and multiplies by
+the positive constant $c^d$. Use $d=24$ for $H$ and $d=3$ for
+$\Delta$. Both scalings are allowed in the box test.
+
+Using the degree-12 test with elevated one-variable bounds gives
+the following counts by depth starting at zero:
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ N&0&1&2&3&4&5&6&7&8&9&10&11\\\hline
+ 80&0&0&2&36&382&777&883&897&717&392&253&8\\
+ 81&0&0&2&33&415&752&778&722&439&338&126&0
+\end{array}
+\]
+The check in \texttt{thresholds.py} accepts all 4347 and 3605
+terminal boxes respectively. Thus $H$ is strictly negative
+wherever the Gram determinant is nonnegative in each smaller
+cube, excluding a code at the stated lower endpoint. The angular
+bounds follow by monotonicity, using \texttt{degrees.py} to enclose
+the inverse cosines by rational comparisons.
+\end{proof}

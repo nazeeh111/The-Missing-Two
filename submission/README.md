@@ -11,7 +11,7 @@ Each row has seven comma-separated decimal coordinates encoded as UTF-8.
 | 7-81.txt | [cells7-81.csv](../data/cells7-81.csv) | **0.452920537141** |
 
 Both beat the [dated coordinate comparisons](../docs/comparison.md).
-The public 80-point download gave two different versions on December 12.
+The 80-point URL returned three versions across December 11 and 12.
 Check the [current table](https://spherical-codes.org/) before sending.
 
 Use the ZIP with the [upload form](https://spherical-codes.org/upload-code).

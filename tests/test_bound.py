@@ -8,6 +8,8 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 import threepoint as proof
+import thresholds
+from frames import exclusion
 
 
 class ThreePoint(unittest.TestCase):
@@ -43,6 +45,27 @@ class ThreePoint(unittest.TestCase):
         a=[1]*27
         with self.assertRaises(ArithmeticError):
             proof.audit(a,a,2)
+
+    def test_thresholds(self):
+        for n,(s,_,_) in thresholds.CASES.items():
+            self.assertIn(str(n),exclusion([],s*s,n,0,0))
+            self.assertIsNone(exclusion([],s*s+Q(1,10**20),n,0,0))
+        with self.assertRaises(ValueError):
+            thresholds.verify(proof.DEFAULT,80)
+
+    def test_domain(self):
+        obj={(0,0,0):1,(1,4,1):-3,(0,3,0):9,(0,0,5):7}
+        def at(p,x,y,z):
+            return sum(v*x**i*y**j*z**k for (i,j,k),v in p.items())
+        for s,_,_ in thresholds.CASES.values():
+            L=Q(7,10)*(1+s)
+            self.assertEqual(Q(10,7)*L-1,s)
+            p=thresholds.scale(obj,L,7)
+            for x,y,z in ((1,0,1),(1,1,1),(Q(4,5),Q(3,7),Q(1,17))):
+                self.assertEqual(at(p,x,y,z),L.denominator**7*at(obj,L*x,L*y,L*z))
+        for L,d in ((Q(-1),7),(Q(0),7),(Q(2),7),(Q(1),5)):
+            with self.assertRaises(ValueError):
+                thresholds.scale(obj,L,d)
 
     def test_polynomial_on_infeasible_corner(self):
         N,m,f,blocks=proof.read(proof.DEFAULT)

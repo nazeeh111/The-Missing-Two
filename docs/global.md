@@ -98,3 +98,38 @@ python3 -B src/threepoint.py data/upper7.txt
 python3 -B src/threepoint.py data/upper7.txt --direct
 python3 -B src/find_bound.py --small work/another-small.txt
 ~~~
+
+## Lower bounds on the optimum cosine
+
+The same certificate format gives unrestricted bounds at the two sizes of
+interest. In the table, the left endpoint is excluded by a polynomial and
+the right endpoint exceeds the maximum in the corresponding coordinate file.
+These are strict inequalities for the smallest possible maximum inner product.
+
+| Size | Lower bound | Upper bound | Accepted boxes | Samples for the optional fit |
+| ---: | ---: | ---: | ---: | ---: |
+| 80 | [0.419](../data/upper7-80.txt) | [0.452543809122](../data/orbit7-80.csv) | 4,347 | [2,099](../results/upper-support80.txt) |
+| 81 | [0.4208](../data/upper7-81.txt) | [0.452920537141](../data/cells7-81.csv) | 3,605 | [2,380](../results/upper-support81.txt) |
+
+The [proof](../paper/anglebounds.tex) uses 481 integers per size. Each
+polynomial has degree at most 24. The [checker](../src/thresholds.py)
+verifies the full 15,625-point interpolation grid in 2,925 permutation
+classes before restricting the cube to the desired interval. It uses a
+rational rescaling of each monomial, retaining the same Chebyshev basis.
+The default sign test uses tensor degree 12 and certified upper bounds
+on the three univariate parts. Both intervals contain 3/7.
+
+~~~sh
+python3 -B src/thresholds.py
+python3 -B src/thresholds.py 80 --direct
+python3 -B src/thresholds.py 81 --direct
+~~~
+
+The optional fits use the same Python program as the 85-point certificate.
+The sampled points affect the fit alone. The final test always checks the
+entire continuous domain.
+
+~~~sh
+python3 -B src/find_bound.py --size 80 work/another-80.txt
+python3 -B src/find_bound.py --size 81 work/another-81.txt
+~~~

@@ -1,0 +1,256 @@
+\subsection{Sixteen omissions in a face}\label{sec:face16}
+
+The locations of the omissions can be more informative than their
+number. Here is a certificate using only a projection and the
+two-point bound. In particular it does not need the finite chamber
+computations of the preceding subsections.
+
+\begin{theorem}\label{thm:face16}
+Prescribe signs in two coordinate positions and let $F\subset H_7$
+consist of the 16 words with these signs. If $\mu(Y)\le3/7$ and
+$H_7\setminus F\subseteq Y$, then $|Y|\le78$.
+At equality $H_7\subseteq Y$. No axis is required to stay fixed.
+\end{theorem}
+\begin{proof}
+By signed permutations preserving parity, take the prescribed
+positions to be the first two, both positive. For each point other
+than the 48 prescribed words write
+\[
+ y=\sqrt7\,x=(a,b,z),\qquad S=a+b,\qquad D=|a-b|,\qquad
+ t=\|z\|_\infty,\qquad z\in\mathbb R^5 .
+\]
+Pairwise products in these units are at most three. Testing against
+the retained signs of the forms $(+,-)$ and $(-,+)$ shows that the
+maximum product of $z$ with the odd five-bit strings is at most
+$r=3-D$. In particular the three largest absolute entries of $z$
+have sum at most $r$. Match signs and, if necessary, change the
+sign at a smallest absolute entry.
+
+\smallskip
+\noindent\emph{Fourteen labels.}
+Assign a point to one of the four labels
+\[
+ -e_1,\quad -e_2,\quad (4e_1+e_2)/\sqrt{17},\quad
+ (e_1+4e_2)/\sqrt{17}
+\]
+if its product with the label exceeds $\sqrt5$. No two points can
+use the same label, since then their product exceeds $5-2=3$.
+Next assign each still unassigned point with $t\ge8/5$ to the
+corresponding signed axis among the last five positions.
+
+We verify that no such axis receives two points. First, if
+$S\le0$, the missing $(+,+)$ tests are implied by the $(-,-)$
+tests. By Lemma~\ref{lem:label} the largest absolute entry $v$
+exceeds $\sqrt{7/2}$ and satisfies $v+\sqrt{7-v^2}\le3$.
+Thus $v\ge(3+\sqrt5)/2$. If it were among the first two, it
+would have negative sign and the point would already be assigned.
+Hence $t=v$. Its product with any other point assigned to the
+same axis is at least
+\[
+ (8/5)t-\sqrt{(7-64/25)(7-t^2)}>3.
+\]
+
+For two points with $S,S'>0$ at the same label the remainders of
+their tails after the labelled position have norms at most $3-D-t$
+and $3-D'-t'$ by Lemma~\ref{lem:sum} with $m=4,k=2$. Their product
+in seven dimensions is at least
+\begin{align*}
+ tt'+(SS'-DD')/2-(3-D-t)(3-D'-t')
+ &\ge 3(t+t'-3)+SS'/2 ,
+\end{align*}
+since $D\le3-t$ and $D'\le3-t'$. This exceeds three if $t+t'\ge4$.
+Otherwise both $t,t'$ are in $[8/5,12/5]$ and
+\[
+ S^2\ge14-2t^2-2(3-t-D)^2-D^2
+ \ge5-4(t-3/2)^2 .
+\]
+Bound $S$ below by the chord joining heights $11/5$ and $13/10$
+at the endpoints of this interval. Both are below the indicated
+square root, which is concave. Substituting the two linear bounds
+gives a bilinear expression with minimum at a corner, always
+greater than three. This proves the label count.
+
+\smallskip
+\noindent\emph{The remaining region.}
+We now have $t<8/5$, $S>0$, $5S+3D\le2\sqrt{85}$. With $h=8/5$
+we have
+\[
+ \|z\|^2\le
+ \begin{cases}
+ r^2 & (0\le r\le h),\\
+ \max\{h^2+(r-h)^2,5r^2/9\} & (h\le r\le3).
+ \end{cases}
+\]
+The first line follows from Lemma~\ref{lem:sum}. For the second,
+maximize $p^2+q^2+3w^2$ over the three largest magnitudes
+$h\ge p\ge q\ge w\ge0$, $p+q+w\le r$. The vertices are
+$0,(h,0,0),(h,r-h,0),(h,(r-h)/2,(r-h)/2),(r/2,r/2,0)$
+and $(r/3,r/3,r/3)$. In particular at $r=3$ equality requires
+five unit magnitudes.
+
+Since $S^2=14-2\|z\|^2-D^2$, this gives
+\begin{equation}\label{eq:sregion}
+ S^2\ge
+ \begin{cases}
+ 4+20D/3-19D^2/9 & (0\le D\le3/5),\\
+ 124/25+28D/5-3D^2 & (3/5\le D\le7/5),\\
+ -4+12D-3D^2 & (7/5\le D\le3).
+ \end{cases}
+\end{equation}
+The last line excludes $8/5\le D\le3$, since $5S+3D>2\sqrt{85}$
+at both ends using this lower bound, and its square root is concave.
+By the same concavity on each interval, $S\ge L(D)$, where $L$ is
+the polygonal line through the following points $(D,S)$:
+\begin{equation}\label{eq:svertices}
+ (0,2),\qquad (1.2,2.70),\qquad(1.4,2.63),\qquad(1.6,2.74).
+\end{equation}
+All decimals here are exact. Check also the intermediate breakpoint
+$D=3/5$. In particular $S\ge2+2D/5$.
+
+\smallskip
+\noindent\emph{Projecting to five dimensions.}
+It suffices to consider at least 16 remaining points. Write
+$W=14-S^2-D^2=2\|z\|^2$. If $W=0$ the point is incompatible with
+every other remaining point. Indeed
+\[
+ S S' -DD'\ge (10/3)(2+2D'/5)-(8/5)D'>6
+ \qquad\text{when } S=\sqrt{14-D^2}.
+\]
+For $W>0$ write $v=z/\|z\|$. Call a point exceptional if $D\ge1.2$,
+and distinguish its two possible types according to the sign of
+$a-b$. We claim the following bounds on $u=v\cdot v'$:
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Pair & Upper bound\\
+\midrule
+Neither exceptional & $1/5$\\
+Exactly one exceptional & $0.12$\\
+Both exceptional, same type & strictly below $-1/2$\\
+Both exceptional, opposite types & $0.27$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equality in the first row requires $D=D'=0$ and $S=S'=2$.
+
+For any nonnegative bound $c$ in the table it suffices to check
+\begin{equation}\label{eq:sproduct}
+ SS'-DD'+c\sqrt{WW'}\ge6.
+\end{equation}
+At fixed $D,D'$ use separate concavity in $S,S'$ to check just
+their upper and lower endpoints. The upper endpoints were handled
+strictly above. On substituting $S=L(D)$ and $S'=L(D')$ use
+separate concavity again on each segment, now in $D,D'$. For
+clarity the entries below bound
+$(6-SS'+DD')/\sqrt{WW'}$ at the four vertices
+of \eqref{eq:svertices} in order, by squaring when the numerator
+is positive:
+\[
+ \begin{pmatrix}
+ 0.200 &0.083&0.104&0.083\\
+ &0.029&0.112&0.115\\
+ &&0.204&0.231\\
+ &&&0.268
+ \end{pmatrix}.
+\]
+Only the first entry is exact. This also proves the equality
+assertion. For two exceptional points of the same type use
+$SS'+DD'\ge8.73$ by checking the last three vertices.
+In particular $W,W'\le5.27$ and
+$u\le(6-8.73)/5.27<-1/2$. Thus each type occurs at most twice,
+by taking the squared norm of a sum of three unit vectors.
+
+\smallskip
+\noindent\emph{A two-point bound with exceptional pairs.}
+Put $f(u)=(u-1/5)(u+3/5)^2$. Its coefficients in the normalized
+Gegenbauer basis for dimension five, in increasing order, are
+$16/125$, $3/7+3/25$, $4/5$, $4/7$. For $n$ projected points
+with sum $B$, the addition formula \cite{DGS} gives
+\[
+ \sum_{i\ne j} f(v_i\cdot v_j)
+ \ge (16/125)n(n-16)+(3/7+3/25)\|B\|^2 .
+\]
+There are at most eight ordered pairs with positive contribution,
+each at most $f(0.27)<0.053$. Thus $n=16$ and $\|B\|<1$.
+
+In the row of an exceptional point discard the at most two
+opposite-type entries. Over all fifteen off-diagonal entries the sum
+of $u+3/5$ exceeds seven since $\|B\|<1$. The remaining sum therefore
+exceeds $7-2(0.87)=5.26$. On the remaining entries
+$f(u)\le-0.08(u+3/5)^2$. By Cauchy--Schwarz the whole row has sum
+at most
+\[
+ 2(0.053)-0.08(5.26)^2/15<0 .
+\]
+All ordinary rows have nonpositive sums. Hence no exceptional
+point occurs. Equality now forces $B=0$ and all off-diagonal
+products in $\{1/5,-3/5\}$. Taking the product with $B$ shows
+each point has ten neighbours at $1/5$. Thus $S=2$ and $D=0$ for
+every point, so $a=b=1$ and $\|z\|^2=5$. The five entries of $z$
+are signs, of even parity by the odd-string inequalities.
+This gives $48+14+16=78$ as claimed and recovers all of $F$
+at equality.
+\end{proof}
+
+\begin{corollary}\label{cor:tilt}
+For a code at cosine $3/7$ containing $H_7\setminus F$, the
+minimum number of other points to displace to reach 78, with
+these 48 words fixed, equals the number of points outside $H_7$
+incompatible with some sign in $F$.
+
+In particular retain the 48 words outside the $(+,+)$ face and the
+normalization of $(L,1,1,1,1,1,1)$ for $L\ge30$. The capacity is
+77 for $30\le L<21+6\sqrt{15}$ and 78 for $L\ge21+6\sqrt{15}$.
+In the first interval reaching 78 costs exactly one change, even
+when every point is free to move.
+\end{corollary}
+\begin{proof}
+Necessity follows from Theorem~\ref{thm:face16}. Remove all
+incompatible points and restore the missing signs. Every remaining
+non-sign point has a distinct signed axis label by
+Theorem~\ref{thm:label}, and we may insert all unused signed axes.
+Indeed its largest absolute entry in scaled units is at least
+$(3+\sqrt5)/2$, leaving transverse norm below $1/2$.
+
+In the example only the all-plus sign can be incompatible. Its
+test fails precisely when $7(L+6)^2>9(L^2+6)$, giving the stated
+interval. Every other sign has numerator at most $L+2$ and
+$7(L+2)^2<9(L^2+6)$. The thirteen axes other than $e_1$ are
+compatible. Insert them and all compatible missing signs, or
+replace the tilted point by $e_1$ to restore the entire code.
+\end{proof}
+
+\subsection{Recognizing the 48 words}\label{sec:recognize}
+The prescribed frame need not be given. On rational input
+\texttt{face16.py} lists the unoriented directions of differences
+of unit vectors with product $3/7$. For input rows $u,v$ the
+difference has direction
+$7\langle u,v\rangle u-3\|u\|^2v$, an exact rational calculation.
+Keep directions occurring at least eight times.
+
+In the unknown frame consider a coordinate $i$ and a distinct
+position $j$ among the five free ones. The directions $e_i+e_j$
+and $e_i-e_j$ both survive. Indeed specify one of the two pairs
+of signs on these positions and pair each word with the one
+flipping both. There are 16 choices for the other five signs.
+If $i$ is prescribed, eight choices have the other prescribed bit
+opposite to its face value. If $i$ is free, twelve choices avoid
+the prescribed pattern. Thus both orthogonal directions are
+available. The bisectors of orthogonal pairs recover all seven
+axes among the candidates. To see that rational arithmetic
+suffices, take a third free index $k$ distinct from $i,j$. The
+line of $e_i+e_k$ survives too and makes an angle of $60^\circ$
+with each of the two lines. Against a common rational representative
+of the third line, the absolute products of the first two rational
+representatives are therefore in the ratio of their lengths.
+This ratio is rational. Thus we may test commensurability by an
+integer square test and form the required bisectors exactly.
+
+Keep candidate axes on which at least 48 input points have absolute
+unit projection $1/\sqrt7$. Enumerate mutually orthogonal sevens,
+test for sign words and require that one parity contain all words
+outside a face. The test discards false candidates without assuming
+uniqueness. Projection of any one recognized rational sign row
+onto the seven axes gives a common rational scale for the frame.
+The repair in this frame can then be transported back to the
+original coordinates.

@@ -11,6 +11,8 @@ TeX files in the parent directory for checking the printed tables.
     python3 src/degrees.py
     python3 src/gridcheck.py
     python3 src/threepoint.py
+    python3 src/thresholds.py
+    python3 src/retained.py
     python3 verify.py
 
 No package installation, network connection, external hull program or
@@ -32,7 +34,10 @@ The optional NumPy program src/find_bound.py fits a polynomial on
 the 1278 triples in results/upper-support85.txt and tests it on the
 full domain. Pass a fresh output filename. Use --small for the
 earlier test excluding 86, based on 492 triples. Its certificate
-in data/upper7.txt is also checked by verify.py.
+in data/upper7.txt is also checked by verify.py. Two further certificates,
+upper7-80.txt and upper7-81.txt, exclude 80 and 81 points at cosines
+0.419 and 0.4208 respectively. Run src/thresholds.py for those checks.
+The corresponding search options are --size 80 and --size 81.
 
 The data directory contains the coordinates and the cone lists. The
 lists in data/fans use one-based indices. One transition list is checked
@@ -40,7 +45,10 @@ with two sets of scaled vectors. The src directory contains the proof
 computations, formula generators and optional search programs.
 
 Run edits.py with --help for arbitrary rational inputs. The command
-python3 edits.py data/base7.csv 80 --moves 11 reports a proved exclusion.
+python3 edits.py data/base7.csv 80 --moves 14 reports a proved exclusion.
+The retained.py test uses weighted two-point sums and closed intervals
+to prove the loss bound at size 80. The cost of reaching 79 is at least
+twelve. Neither lower bound is known to be sufficient here.
 The matching example can be checked with
 
     python3 src/repair.py data/cube7-18.csv 68 matched.csv
@@ -51,6 +59,11 @@ angle, use
 
     python3 src/repair.py data/blocked7-76.csv 78 fixed.csv --move-neighbors
     python3 check.py fixed.csv 7 78 --equal 3/7
+
+For the example with 16 omissions on a face of the sign set, compare
+
+    python3 src/repair.py data/face7-49.csv 78 changed.csv --move-neighbors
+    python3 src/repair.py data/face7-safe49.csv 78 direct.csv
 
 The results directory contains the initial and supplementary trials,
 the published-solver control, the follow-up comparisons and their

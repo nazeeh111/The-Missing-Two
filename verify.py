@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'src'))
 from check import inspect, enclosure, decimal
 from algebraic import require
-import gridcheck, threepoint, ten
+import gridcheck, threepoint, ten, face16, thresholds, retained
 import block_group, cells81, completion81, controls, followup, symmetry81
 import curve, degrees, erasures, exact80, fan, global_bound, hyperplanes, incidence
 import materialize, orthants, prefix, printed, quadratic, references, rigidity, transition, trials
@@ -31,6 +31,10 @@ def verify_coordinates():
         'blocked7-76':(7,76,Q(9,49),690),
         'repair7-77':(7,77,Q(9,49),681),
         'repair7-78':(7,78,Q(9,49),672),
+        'face7-49':(7,49,Q(9,49),416),
+        'face7-safe49':(7,49,Q(9,49),416),
+        'face7-77':(7,77,Q(9,49),651),
+        'face7-78':(7,78,Q(9,49),672),
         'base6':(6,44,Q(1,6),192),
         'base7':(7,78,Q(9,49),672),
         'base8':(8,144,Q(1,4),1792),
@@ -115,13 +119,17 @@ def main():
     erasures.verify()
     hyperplanes.run()
     ten.run()
+    face16.audit()
     global_bound.run()
+    retained.run()
     for file,n,m,counts in (
         (threepoint.SMALL,86,9,[0,0,3,60,250,298,397,170]),
         (threepoint.DEFAULT,85,13,[0,0,2,31,399,943,998,1015,804,798,503,130])
     ):
         require(gridcheck.check(file)==(n,m,(2*m+1)**3),'three-point interpolation')
         require(threepoint.run(file)==(n,m,counts),'three-point exclusion')
+    for n in (80,81):
+        thresholds.run(n)
     materialize.run()
     x,X,Z,edges=rigidity.core()
     radius=rigidity.stress(x,Z,edges)

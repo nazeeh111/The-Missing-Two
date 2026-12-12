@@ -10,18 +10,42 @@ The following commands request a repair from the public 78 at the same
 angle. They let any original directions move within the stated count.
 
 ~~~sh
-python3 edits.py data/base7.csv 80 --moves 11
-python3 edits.py data/base7.csv 80 --moves 12 --budget 50
+python3 edits.py data/base7.csv 80 --moves 14
+python3 edits.py data/base7.csv 80 --moves 15 --budget 50
+python3 edits.py data/base7.csv 79 --moves 11
 ~~~
 
-The first command returns **excluded**. The [component proof](../paper/erasures.tex)
-requires at least ten connected omissions in the sign graph. The
-[ten-omission proof](../paper/ten.tex) rules out losing just those ten,
-even with all axes free. The [bound with the axes fixed](../paper/orthants.tex)
-requires losing one signed axis as well. The second command returns
-**undecided**. Twelve is necessary. We have no proof it is sufficient.
+The commands return **excluded**, **undecided** and **excluded**.
+The [component proof](../paper/erasures.tex) requires at least ten
+connected omissions in the sign graph. The [ten-omission proof](../paper/ten.tex)
+rules out losing just those ten even with all axes free. The
+[bound with the axes fixed](../paper/orthants.tex) requires losing
+one signed axis as well. This gives twelve necessary losses for any
+enlargement.
 
-The extra calculation uses the same chamber of ordered absolute
+At size 80 we can prove more. The [weighted two-point test](../paper/retained.tex)
+applies to arbitrary old point sets. Given a set to retain, the test
+bounds the mean of a polynomial over all additions. If even its minimum
+over the region for one new point exceeds that mean, the proposed
+size is impossible. We exploit the surviving axis pairs and give the
+unpaired axes a separate weight in each harmonic degree.
+
+| Signed axes absent | Necessary sign omissions for size 80 | Necessary total losses |
+| ---: | ---: | ---: |
+| 0 | Impossible | Impossible |
+| 1 | 17 | 18 |
+| 2 | 15 | 17 |
+| 3 | 12 | 15 |
+| 4 or more | 11 | 15 or more |
+
+The [checker](../src/retained.py) covers all directions in the ordered
+chamber with closed boxes, tries both parities and allows every choice
+of the surviving directions of the specified kinds. It checks every
+cost comparison with integers or fractions. The bound is necessary.
+Fifteen losses would require either three axes and twelve signs or
+four axes and eleven signs. Neither case has a known witness here.
+
+The ten-omission calculation uses the same chamber of ordered absolute
 coordinates. In the eight exceptional patterns the checker pulls back
 face and cap tests through signed permutations. It explicitly handles
 boundary equality and checks when a candidate uses up the only point
@@ -31,7 +55,10 @@ in a single connected component.
 
 The [frame test](../src/frames.py) identifies seven orthogonal antipodal
 pairs even after a rational change of orientation, row permutation and
-positive rescaling. It applies the connected-set bound to both parities.
+positive rescaling. With 48 or more sign words it can also recover a
+frame from six visible axis lines. The last line is the orthogonal
+complement. Every proposed frame is checked by exact inner products.
+The procedure applies the sign bounds to both parities.
 Required rows split the available graph into components. A component that
 cannot contain a tetrahedron or five neighbours of an opposite-parity
 word cannot support the necessary change. The tests include a reflection
@@ -119,6 +146,43 @@ mkdir -p work
 python3 src/repair.py data/blocked7-76.csv 78 work/repaired78.csv --move-neighbors
 python3 check.py work/repaired78.csv 7 78 --equal 3/7
 ```
+
+## Sixteen signs missing
+
+Fix the 48 even words outside the face whose first two signs are both
+positive. Keep one further direction proportional to $(L,1,1,1,1,1,1)$,
+where $L \ge 30$. All 49 points already have maximum cosine $3/7$.
+
+| Starting directions | Largest size with all 49 fixed | Old points to move to reach 78 |
+| --- | ---: | ---: |
+| [L = 44](../data/face7-49.csv) | [77](../data/face7-77.csv) | 1 |
+| [L = 45](../data/face7-safe49.csv) | [78](../data/face7-78.csv) | 0 |
+
+The [face theorem](../paper/face16.tex) forces all 64 signs at size 78.
+Only the all-plus sign can fail the test against the additional point.
+It fits exactly when $L\ge 21+6\sqrt{15}$. Moving the additional
+point to the first axis always works. For the lower interval this
+cost of one is necessary even when all points are allowed to move.
+
+~~~sh
+python3 src/face16.py
+python3 src/repair.py data/face7-49.csv 77 work/direct77.csv
+python3 edits.py data/face7-49.csv 78
+python3 src/repair.py data/face7-49.csv 78 work/changed78.csv --move-neighbors
+python3 src/repair.py data/face7-safe49.csv 78 work/direct78.csv
+python3 check.py work/changed78.csv 7 78 --equal 3/7
+python3 check.py work/direct78.csv 7 78 --equal 3/7
+~~~
+
+More generally, retain these 48 signs and any compatible extra rows.
+To reach 78 remove precisely the nonsign rows conflicting with missing
+signs, restore the signs and then fill the free axis labels. With the
+48 pinned, the number removed is minimal. The [driver](../src/face16.py)
+recognizes the frame from repeated contact differences even if no
+coordinate axis appears among the input rows. The tests cover all
+168 choices of parity and face and include rational rotations. For
+targets below 78 it first tries exact sign and axis additions. A failed
+attempt alone does not exclude a different completion.
 
 ## Restoring slack rows
 

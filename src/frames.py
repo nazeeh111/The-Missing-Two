@@ -103,7 +103,8 @@ def needed(old,pinned,parity):
     from cube import sign
     universe={p for p in range(128) if p.bit_count()%2==parity}
     available=universe-pinned
-    if len(available)<11:
+    from face16 import in_face
+    if len(available)<11 or in_face([sign(p,7) for p in available]):
         return None
     lower=[]
     for group in components(available):
@@ -112,17 +113,78 @@ def needed(old,pinned,parity):
     return max(11-len(universe-old),min(lower)) if lower else None
 
 
+def partial(rows):
+    """Recognize six axis lines using the 48 or more visible signs."""
+    if len(rows)<48:
+        return None
+    norms=[dot(x,x) for x in rows]
+    candidates=set()
+    for u,q in zip(rows,norms):
+        if sum(7*dot(u,x)**2==q*v for x,v in zip(rows,norms))>=48:
+            candidates.add(max(u,opposite(u)))
+    def extend(frame,remaining):
+        if len(frame)==6:
+            # Project a standard basis vector onto the remaining line.
+            coeff=lcm(*(dot(u,u) for u in frame))
+            for j in range(7):
+                z=[coeff*int(j==k)-sum(u[j]*u[k]*(coeff//dot(u,u)) for u in frame)
+                   for k in range(7)]
+                g=gcd(*z)
+                if g:
+                    basis=frame+(tuple(x//g for x in z),)
+                    if sum(word(x,basis) is not None for x in rows)>=48:
+                        return basis
+                    return None
+            raise ArithmeticError('six independent directions')
+        for i,u in enumerate(remaining):
+            if len(frame)+len(remaining)-i<6:
+                break
+            candidate=extend(frame+(u,),[v for v in remaining[i+1:] if dot(u,v)==0])
+            if candidate is not None:
+                return candidate
+        return None
+    return extend((),sorted(candidates,reverse=True))
+
+
+def losses(present,protected,axes,pinned,size):
+    """Minimize a necessary loss count over the number of absent axes."""
+    costs=[needed(present,protected,k) for k in (0,1)]
+    if None in costs:
+        return None
+    parities=[{p for p in range(128) if p.bit_count()%2==k} for k in (0,1)]
+    values=[]
+    for a in range(1,15-pinned):
+        minimum={1:17,2:15,3:12}.get(a,11) if size>=80 else 11
+        if any(len(U-protected)<minimum for U in parities):
+            continue
+        value=max(0,axes-14+a)
+        for c,U in zip(costs,parities):
+            value+=max(c,minimum-len(U-present))
+        values.append(value)
+    return min(values,default=None)
+
+
 def exclusion(old,key,size,moves,pins):
     """Return a proof reason or None. A missing reason does not imply feasibility."""
+    for n,s in ((80,Q(419,1000)),(81,Q(263,625))):
+        if size>=n and key<=s*s:
+            return f'The three-point bound at cosine {s} excludes size {n}.'
     if key<=Q(9,49) and size>84:
         return 'The three-point bound at cosine 3/7 gives at most 84.'
     if key>Q('0.43478')**2:
         return None
+    fixed={x for i,x in enumerate(old) if pins&(1<<i) or moves==0}
+    if key==Q(9,49) and len(fixed)>=48:
+        from face16 import obstruction
+        reason=obstruction(old,fixed,size,moves)
+        if reason:
+            return reason
     basis=find(old)
+    if basis is None and size>78 and key<=Q(9,49):
+        basis=partial(old)
     if basis is None:
         return None
     frame=directions(basis)
-    fixed={x for i,x in enumerate(old) if pins&(1<<i) or moves==0}
     if frame<=fixed:
         for s,cap in (('0.43060',78),('0.43183',79),('0.43478',86)):
             if key<=Q(s)**2 and size>cap:
@@ -140,13 +202,13 @@ def exclusion(old,key,size,moves,pins):
                 present.add(digit(p))
                 if row in fixed:
                     protected.add(digit(p))
-        costs=[needed(present,protected,k) for k in (0,1)]
-        if None in costs:
-            return ('Pinned signs prevent eleven vacancies including ten connected ones '
-                    'containing a tetrahedron or five neighbours of an opposite-parity centre.')
-        if 1+sum(costs)>moves:
-            return (f'At least {1+sum(costs)} losses required by the frame and sign bounds '
-                    f'(one signed axis and at least {sum(costs)} signs).')
+        required=losses(present,protected,len(frame.intersection(old)),len(frame&fixed),size)
+        if required is None:
+            return ('Pinned signs and axes preclude every allowed combination of losses '
+                    'in the sign and frame bounds.')
+        if required>moves:
+            return (f'At least {required} losses required by the sign and frame bounds '
+                    f'for a target of {size}.')
         return None
     if frame<=fixed:
         if size>=73:

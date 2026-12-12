@@ -84,7 +84,7 @@ class Model:
         A,b=self.constraints(points)
         x=self.interior(A)
         d=2*self.m
-        weight,stages=(.005,13) if self.N==85 else (.011,11)
+        weight,stages=(.011,11) if self.N==86 else (.005,13)
         for stage in range(stages):
             mu=.0005*.25**stage
             for iteration in range(40):
@@ -146,11 +146,18 @@ if __name__=='__main__':
     cli=ArgumentParser(description=__doc__)
     cli.add_argument('out',type=Path)
     cli.add_argument('--points',type=Path)
-    cli.add_argument('--small',action='store_true',help='fit the smaller certificate excluding 86')
+    spec=cli.add_mutually_exclusive_group()
+    spec.add_argument('--small',action='store_true',help='fit the smaller certificate excluding 86')
+    spec.add_argument('--size',type=int,choices=(80,81,85,86),default=85)
     opt=cli.parse_args()
-    model=Model(9,86) if opt.small else Model(13,85)
-    default='upper-support.txt' if opt.small else 'upper-support85.txt'
+    n=86 if opt.small else opt.size
+    model=Model({80:12,81:12,85:13,86:9}[n],n)
+    default='upper-support.txt' if n==86 else f'upper-support{n}.txt'
     points=opt.points or ROOT/'results'/default
     model.save(model.search(np.loadtxt(points)),opt.out)
     # A sampled bound alone never certifies a polynomial.
-    run(opt.out)
+    if n in (80,81):
+        from thresholds import verify
+        verify(opt.out,n)
+    else:
+        run(opt.out)

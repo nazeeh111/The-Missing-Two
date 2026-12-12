@@ -16,6 +16,8 @@ python3 -B quadratic.py
 python3 -B src/degrees.py
 python3 -B src/gridcheck.py
 python3 -B src/threepoint.py
+python3 -B src/thresholds.py
+python3 -B src/retained.py
 python3 -B verify.py
 python3 -B package.py --check
 ```
@@ -83,7 +85,8 @@ arbitrary-dimensional search with required rows and certified exclusions.
 
 [The repair driver](../src/repair.py) accepts rational rows aligned with
 the specified coordinate frames. It also recognizes a rationally rotated
-seven-dimensional signed frame with sign words. It removes positive scaling but preserves
+seven-dimensional signed frame with sign words, or 48 signs outside a
+two-coordinate face without any of the axes. It removes positive scaling but preserves
 orientations. It refuses to overwrite its output or to enlarge a subset
 whose present angle is stricter than the proposed family bound. A message
 that a case is undecided is a limitation of this routine.

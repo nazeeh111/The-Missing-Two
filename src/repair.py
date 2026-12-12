@@ -68,6 +68,11 @@ def complete(old,d,n,mode='direct'):
         transported=frame_repair(old,n,mode!='direct')
         if transported is not None:
             return transported
+    if d==7 and len(old)>=48 and (n>78 or not keep<=set(H+A)):
+        from face16 import solve as face_solve
+        result=face_solve(old,n,mode!='direct')
+        if result is not None:
+            return result
     if d==7 and not keep<=set(H+A):
         # Use only the supplied 32-place representatives for this path.
         # Taking a subset can improve the angle, so also require an active pair.

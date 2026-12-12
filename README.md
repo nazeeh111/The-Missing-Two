@@ -40,19 +40,33 @@ inner product is exactly **3/7**, so the minimum angle is about
 To grow at 3/7, at least eleven signs must be absent. At least ten
 must lie in one connected component of the omitted signs, containing
 a tetrahedron or five neighbours of an odd sign. One signed axis
-must also move. This rules out **every repair losing at most eleven
-old directions**. Whether twelve losses suffice is unknown.
+must also move. This gives a minimum loss of twelve for any enlargement.
+
+**Reaching 80 costs at least fifteen changes.** A [weighted bound](paper/retained.tex)
+uses the distances between the surviving points. With exactly one,
+two or three signed axes missing, at least 17, 15 or 12 signs must be
+absent, respectively. No construction here attains fifteen changes.
+Whether any 80 points can attain this angle remains open.
+
+Even 16 sign omissions can be insufficient. Fix two coordinates and
+prescribe a sign in each. Retain just the 48 signs outside that face.
+[Every 78-point completion](paper/face16.tex) must restore all 16
+omitted signs, and no larger code is possible. This holds with all
+axes free. A [worked example](docs/repairs.md#sixteen-signs-missing)
+shows the exact transition from one necessary move to direct insertion.
 
 | What stays fixed | Cosine needed for 80 points |
 | --- | --- |
 | All 78 public directions | Exactly $1/\sqrt{13-4\sqrt7}$ |
 | The 64 signs | Exactly $\sqrt{13}/7$ |
 | The 14 signed axes | Greater than 0.43183. The threshold is unknown here. |
-| No restriction | An example below 0.45255. The optimum is unknown. |
+| No restriction | Strictly between 0.419 and 0.452543809122. The optimum is unknown. |
 
 An [exact three-point certificate](docs/global.md) gives
-**$78\le A(7,3/7)\le84$** for unrestricted codes. Whether 80 points can
-attain that angle remains open in this work. The [historical audit](docs/history.md)
+**$78\le A(7,3/7)\le84$** for unrestricted codes. The best possible
+minimum angle is between 63.09299039° and 65.22853061° at size 80
+and between 63.06878245° and 65.11489487° at size 81. Both intervals
+include the 78-point angle. The [historical audit](docs/history.md)
 explains why we cannot identify the public code, or its angle, with
 the disputed 80-point entry in Ericson and Zinoviev’s 2001 book.
 
@@ -69,6 +83,8 @@ python3 check.py data/base7.csv 7 78 --equal 3/7
 python3 check.py data/orbit7-80.csv 7 80 --bound 0.452543809122 --unit-tolerance 1e-28
 python3 check.py data/cells7-81.csv 7 81 --bound 0.452920537141 --unit-tolerance 1e-28
 python3 src/threepoint.py
+python3 src/thresholds.py
+python3 src/retained.py
 python3 -Bu verify.py
 python3 package.py --check
 ```
@@ -89,7 +105,7 @@ witness, a proved exclusion or an inconclusive result.
 
 ```sh
 # This request is excluded even when all directions are free to move.
-python3 edits.py data/base7.csv 80 --moves 11
+python3 edits.py data/base7.csv 80 --moves 14
 
 # A 50-edge matching certifies this extension is as large as possible.
 python3 src/repair.py data/cube7-18.csv 68 matched68.csv

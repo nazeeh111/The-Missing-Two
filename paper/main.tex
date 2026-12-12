@@ -25,7 +25,10 @@ dimension seven the 64 even signs admit exactly 14 additions
 at cosine $3/7$. This capacity doubles at $\sqrt{13}/7$.
 Any enlargement of the classical 78-point configuration at its
 original angle must displace a signed axis and at least eleven
-signs, ten in a connected set. With the axes retained we reduce real completions of
+signs, ten in a connected set. Reaching 80 requires at least
+fifteen changes. If all missing signs agree on two coordinates,
+every 78-point completion restores all of them.
+With the axes retained we reduce real completions of
 arbitrary sign subsets to bipartite matching. We also give a minimum-cost
 rule for restoring missing signs. We solve the signed-axis replacement problem in
 dimension eight and find a sharp capacity jump for a cyclic
@@ -65,14 +68,15 @@ Directions required to remain & Maximum inner product\\
 All 78 & $(13-4\sqrt7)^{-1/2}\simeq0.643224$\\
 All 64 signs & $\sqrt{13}/7\simeq0.515079$\\
 All 14 axes & $>0.43183$ (a lower bound)\\
-None & $<0.45255$ (an example)\\
+None & $0.419<s_{80}<0.45255$\\
 \bottomrule
 \end{tabular}
 \end{center}
 The gap between the first two rows measures the benefit of allowing
 replacements. The third row shows that keeping even the axes alone
 prevents a repair at the original angle. We leave open whether
-80 points can attain $3/7$ without restrictions.
+80 points can attain $3/7$ without restrictions. Here $s_{80}$
+denotes the least possible maximum inner product for 80 points.
 
 \subsection{Sources and scope}
 Cohn's table \cite{Cohn} reports two omitted entries in the book
@@ -129,6 +133,7 @@ are separate.
 \input{rounding}
 \input{erasures}
 \input{ten}
+\input{face16}
 \input{curve}
 \input{blocks}
 \input{numerical}
@@ -171,12 +176,19 @@ $N$ satisfies $16739727 N^2\le N f(1)$, giving
 $N\le1469188900/16739727<88$.
 
 \input{threepoint}
+\input{anglebounds}
+\input{retained}
 
+\subsection{What remains open}
 An enlargement at the original angle must break a connected part
 of the contact graph described in Theorem~\ref{thm:erasures}.
 At least eleven signs and one axis must move, by
-Theorems~\ref{thm:ten} and~\ref{thm:axesfixed}. We have no
-proof of sufficiency at those counts. Larger connected replacements can change all
+Theorems~\ref{thm:ten} and~\ref{thm:axesfixed}. At size 80 at
+least fifteen changes are necessary by Theorem~\ref{thm:weighted}.
+We have no proof of sufficiency at either count. The missing signs cannot all
+agree in two positions, by Theorem~\ref{thm:face16}. Both intervals
+in Theorem~\ref{thm:sizebounds} contain $3/7$.
+Larger connected replacements can change all
 coordinates, as can codes with no embedded copy of the sign set.
 The hypotheses of the sixteen-dimensional theorem likewise fix the
 block supports and a full parity class on each. Different supports,

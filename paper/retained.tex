@@ -1,0 +1,181 @@
+\subsection{A weighted bound on the number of changes}
+\label{sec:retained}
+
+For a prescribed target size we can exploit distances between the
+points that survive. We first develop a test for arbitrary input
+and then use it on the seven-dimensional example.
+
+\begin{proposition}\label{prop:costkernel}
+Let $R$ be a fixed code on $S^{d-1}$ at cosine $s$ and let
+$f=1+\sum_{j=1}^D f_j P_j^{(d)}$ have $f_j\ge0$ and $f\le0$
+on $[-1,s]$. Here $P_j^{(d)}$ is normalized at one.
+Choose real weights $w_{pj}$ for $p\in R$ and set
+\[
+\begin{aligned}
+ G_{pq}(z)&=\sum_{j=1}^D f_j w_{pj}w_{qj}P_j^{(d)}(z),\\
+ V(x)&=-\sum_{p\in R}\sum_{j=1}^D f_j w_{pj}P_j^{(d)}(p\cdot x).
+\end{aligned}
+\]
+If $u>0$ points can be added, the mean of $V$ over them is at most
+\begin{equation}\label{eq:energy}
+ \frac{u f(1)-u^2+\sum_{p,q\in R}G_{pq}(p\cdot q)}{2u}.
+\end{equation}
+In particular, a strict lower bound above this threshold on the
+region available for a single addition certifies impossibility.
+\end{proposition}
+\begin{proof}
+For each $j$ apply the addition formula with these weights on $R$
+and weight one on the additions. Sum with coefficients $f_j$.
+The cross terms give $-2\sum V(x)$, and the terms on the additions
+give at most $u f(1)-u^2$ by the sign of $f$.
+\end{proof}
+
+\begin{theorem}\label{thm:weighted}
+No 80-point code at cosine $3/7$ contains any of the following
+subsets of $C_7$ in any orientation.
+\begin{enumerate}
+\item any 48 signs and 13 signed axes,
+\item any 50 signs and 12 signed axes,
+\item any 53 signs and 11 signed axes.
+\end{enumerate}
+Consequently a repair to size 80 requires at least fifteen changes.
+\end{theorem}
+\begin{proof}
+Use the degree-nine polynomial at the beginning of this section
+divided by $16739727$. Put $g(z)=-f(z/7)$ and
+$K_j(z)=f_jP_j^{(7)}(z/7)$. Thus $g=-1-\sum_jK_j$.
+Write $m$ for the number of omitted signs and $a$ for the number
+of omitted axes. Thus $r=64-m$ signs and $b=14-a$ axes are required,
+with $u=80-r-b$ additions. If $t$ positions have neither axis
+required, $k=a-2t$ have just one required. Call these unpaired
+axes singletons.
+
+Give every sign weight one and every paired axis weight $w=13/10$
+in all degrees. For each singleton take weights $w_j$ according to the
+number $a$ of missing axes.
+\[
+\begin{array}{c|rrrrrr}
+ j&1&2&3&4&5&9\\\hline
+ a=1 &1.17&1.30&1.17&1.30&1.17&1.17\\
+ a=2,3 &1.30&1.30&1.15&1.45&1.10&1.00
+\end{array}
+\]
+Singletons contribute to the odd degrees, where the paired axes
+cancel. Subtract $r+wb$ from $V(x)$
+and call the resulting function $C(x)$. A required sign, a pair
+of axes, and a singleton contribute respectively
+\[
+ g(z),\qquad w\big(g(z)+g(-z)\big),\qquad
+ -w-\sum_j w_jK_j(z),
+\]
+with $z=7p\cdot x$ and $p$ the required direction (either one for
+a pair).
+
+\smallskip
+\noindent\emph{Upper bound on the mean.}
+Partition the last sum in \eqref{eq:energy} into sign--sign,
+axis--axis and cross terms. For the first use the upper bound
+\[
+ E_{SS}=-rg(7)-r^2-(64-2m)\big(35g(-1)+7g(-5)\big).
+\]
+The sign pairs at scaled products $-1,-5$ have valencies 35 and 7.
+Deleting $m$ vertices loses at most $2m$ times each valency in
+ordered pairs. Also $g(3)=0$.
+
+For the even degrees define
+\[
+ B_j=(b-k)w+kw_j,\qquad D_j=2(b-k)w^2+kw_j^2.
+\]
+These are the sum and sum of squares of the weights combined
+at each position. Distinct positions are orthogonal, and opposite
+directions have identical even harmonics. Thus the second term is
+\[
+ E_{AA}=\sum_{j\text{ even}}\big[(f_j-K_j(0))D_j+K_j(0)B_j^2\big]
+       + k\sum_{j\text{ odd}} f_jw_j^2 .
+\]
+Here and below sums run over the indicated nonconstant degrees.
+On each singleton the positive and negative products with all
+64 signs balance. Hence the difference of their counts among
+the retained signs is at most $m$ in absolute value. This gives
+the upper bound
+\[
+ E_{SA}=2r\sum_{j\text{ even}} B_j K_j(\sqrt7)
+        +2mk\left|\sum_{j\text{ odd}} w_j K_j(\sqrt7)\right|.
+\]
+Even terms are rational. In the absolute value factor out
+$\sqrt7$ and bound it above by the next multiple of $10^{-15}$.
+Denote the resulting upper bound by $E_{SA}^+$. We now have
+\begin{equation}\label{eq:weightedgoal}
+ \operatorname{mean} C\le
+ T=\frac{-ug(7)-u^2+E_{SS}+E_{AA}+E_{SA}^+}{2u}-r-wb .
+\end{equation}
+
+\smallskip
+\noindent\emph{Lower bound on every addition.}
+Here are exact instructions for the finite check, implemented in
+\texttt{retained.py}. Permute coordinates and make sign changes so
+that $y=\sqrt7\,x$ has decreasing nonnegative entries. Test both
+parities of the transformed sign set. The sphere has squared
+radius seven, $y_1\ge1$, and $y_i\le3/\sqrt7$ for $i>a-t$ since
+only $a-t$ positions can lack one or both axes.
+
+Use a mesh of $1/h$, $h=4096$, rounding interval endpoints outwards.
+Initially all entries are between zero and $\sqrt7$ subject to the
+above bounds. Tighten each box up to three times. Propagate lower
+bounds from right to left and upper bounds from left to right, then
+use $y_i^2=7-\sum_{j\ne i}y_j^2$ with all the other intervals as
+just obtained. Discard inconsistent boxes. For each remaining box,
+enclose the scaled products by interval addition for the signs and
+multiplication by $\pm\sqrt7$ for the axes. Intersect with $[-7,3]$
+for a sign and impose the upper endpoint three for every required
+axis. For paired axes we can use $z\ge0$. A choice with empty
+interval is forbidden.
+
+For any of the three polynomials $P(z)=\sum_i c_i z^i$ contributing
+to $C$, set
+\[
+ M=\sum_{i\ge2}i(i-1)|c_i|8^{i-2}.
+\]
+All intervals used are in $[-8,8]$. At every mesh point tabulate
+\[
+ \left\lfloor10^6\left(P(z)-\frac{M}{8h^2}\right)\right\rfloor .
+\]
+The least tabulated value on a closed mesh interval bounds
+$10^6P$ below throughout it. Indeed $|P''|\le M$, and linear
+interpolation on adjacent nodes has error at most $M/(8h^2)$.
+For sign costs we may increase negative lower bounds to zero.
+
+Choose the $r$ smallest allowed sign costs. At each coordinate
+the axis choices are both, either singleton, or neither. Minimize
+their total with precisely $t$ empty positions and $k$ singletons,
+keeping the least cost for each count after each coordinate. These
+separate minima give a valid lower bound without knowing which
+points were retained. Accept when the box admits no choices or
+the combined lower bound exceeds $\lfloor10^6 T\rfloor$. Otherwise
+bisect a longest interval at the lower mesh midpoint, breaking ties
+at the first index, and repeat on both closed children. No
+unresolved terminal box is allowed.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$&$a$&$t$&$\lfloor10^6 T\rfloor$&Empty&Accepted\\
+\midrule
+16&1&0&1956224&615&9081\\
+14&2&0&2141587&421&24974\\
+14&2&1&2514177&200&2682\\
+11&3&0&2690108&554&22744\\
+11&3&1&3218284&787&33457\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the empty count includes only boxes discarded when tightening.
+This proves that every admissible addition has $C(x)>T$,
+contradicting \eqref{eq:weightedgoal}.
+
+By Corollary~\ref{cor:movement}, at least eleven signs and one axis
+must be lost. If the number of lost axes is one, two or three,
+the three exclusions above require at least 17, 15 or 12 sign
+omissions, respectively. With four or more lost axes the total
+is already at least $11+4=15$.
+\end{proof}
