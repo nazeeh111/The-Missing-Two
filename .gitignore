@@ -1,0 +1,12 @@
+/work/
+/research-runs/
+/.stackplus-review/
+.env*
+*.log
+*.aux
+*.out
+*.synctex*
+*.pyc
+__pycache__/
+.DS_Store
+.venv/
