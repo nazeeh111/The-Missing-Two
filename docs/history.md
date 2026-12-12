@@ -59,8 +59,10 @@ attributed to the 2024 snapshot.
   seven-position support in the paper here, each carrying 64 signs of even
   parity. All have squared norm 7. The 59,904 contacts split into 10,752
   within blocks and 49,152 across pairs of blocks meeting in three positions.
-  Translations of the positions and the sign changes having even parity on
-  every block preserve the set. The 32 signed axes can be inserted at once.
+  The full orthogonal symmetry group consists of the 16 cyclic shifts.
+  The binary incidence matrix is invertible, so only the identity sign
+  change is even on every block. Changing individual block parities gives
+  equivalent configurations. The 32 signed axes can be inserted at once.
   This recovery of the public parent size does not test the separate book claim.
 
 ## Repair and independent search
@@ -69,7 +71,10 @@ An exact repair specifies which old directions survive. Releasing all rows to
 a numerical optimizer removes that guarantee. The signed-axis splits in seven
 dimensions require a weaker angle. The eight-dimensional splits preserve the
 angle. The three-layer example, its independent numerical starts and the
-Sobol starts have no dependency on downloaded coordinates. The strongest
-seven-dimensional candidate described separately was obtained by refining
-Vadim Borisov's public file, with explicit attribution. It is not a recovered
-historical code.
+Sobol starts have no dependency on downloaded coordinates. The 80-point algebraic
+construction grew out of a refinement of the initial public file credited
+to Vadim Borisov. Its rigid 68-point component led to a separate 81-point
+start by splitting a pole. After the core moved, the new 81-point geometry
+had three copies of the 24-cell and three triangles. Neither solution
+recovers the disputed entry. The [comparison](comparison.md) separates the
+two files returned for 80 points and records the independent controls.

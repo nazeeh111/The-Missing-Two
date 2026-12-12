@@ -150,8 +150,8 @@ we also permit $y\cdot y=7$ with equality in \eqref{eq:linear}.
 Strict convexity of squared norm proves the same alternative for the
 whole polytope. The all-plus point is an original sign.
 \end{enumerate}
-The script \texttt{hyperplanes.py} performs the intersection test.
-A second implementation, \texttt{erasures.py}, uses successive
+The code in \texttt{hyperplanes.py} reads the table and checks the
+intersections. A separate script, \texttt{erasures.py}, uses successive
 half-space cuts. Start with the simplex vertices. At each cut retain
 the vertices on the allowed side, including the boundary. Add
 intersections of the cut plane with segments between opposite sides

@@ -1,98 +1,125 @@
 # The Missing Two
 
 How many points can you add to a spherical code without losing its minimum
-angle? The answer changes when you allow some of the original points to move.
+angle? Which old points must move to make room?
 
-[Paper](output/pdf/paper.pdf) · [LaTeX](paper/main.tex) · [80 points in seven dimensions](data/orbit7-80.csv) · [Independent checker](exact80.py) · [Dated comparison](docs/comparison.md) · [Submission files](submission/README.md)
+[Paper](output/pdf/paper.pdf) · [LaTeX](paper/main.tex) · [Repair guide](docs/repairs.md) · [Independent checker](exact80.py) · [Dated comparison](docs/comparison.md) · [Submission files](submission/README.md)
 
-## The seven-dimensional problem
+## Two constructions in seven dimensions
+
+The smaller the maximum inner product, the larger the minimum angle.
+Both constructions improve the public coordinate files checked on
+**December 12, 2026**. Their active components are locally rigid. No
+claim of global optimality or priority follows from these comparisons.
+
+| Points | Submitted directions | Maximum cosine, rounded up | Minimum angle | Active points and contacts in the algebraic code |
+| ---: | --- | ---: | ---: | ---: |
+| 80 | [orbit7-80.csv](data/orbit7-80.csv) | 0.452543809122 | 63.09299039° | 68 and 586 |
+| 81 | [cells7-81.csv](data/cells7-81.csv) | 0.452920537141 | 63.06878245° | 78 and 627 |
+
+The 80-point search started from Vadim Borisov’s public coordinates.
+Seven symmetry orbits lead to [23 polynomial equations](src/algebraic.py).
+Keeping those 68 active points fixed, a thirteenth addition first fits
+at cosine 0.45460795668770… . The [witness at this threshold](data/orbit7-81.csv)
+suggested a way to improve the angle by moving the core as well.
+
+That change led to the 81-point solution. Its [13 equations](src/cells81.py)
+describe three copies of the 24-cell and three equilateral triangles.
+The last triangle can be added to the [78 active points](data/cells7-78.csv)
+without changing the angle. The two local optimality theorems concern
+the exact algebraic codes. The normalized decimal directions have separate
+integer certificates.
+
+## The original question
 
 The [public 78-point configuration](https://spherical-codes.org/data/7/78)
-has 64 even sign vectors and 14 signed coordinate axes. Its maximum inner
-product is exactly **3/7**, so the minimum angle is about **64.62306647°**.
-To grow at that angle, at least nine signs must change in one connected
-part of the contact graph. This remains true if all 14 axes can move.
-At least one axis must also move, even if every sign is allowed to change.
+has 64 even sign vectors and 14 signed coordinate axes. Its maximum
+inner product is exactly **3/7**, so the minimum angle is about
+**64.62306647°**. Neither new code attains that angle.
 
-| What stays fixed in dimension seven | Cosine needed for 80 points |
+To grow at 3/7, at least nine signs must be absent from one connected
+part of the original contact graph, including a tetrahedron or five
+neighbours of an odd sign. At least one axis must also move.
+
+| What stays fixed | Cosine needed for 80 points |
 | --- | --- |
-| All 78 public directions | $1/\sqrt{13-4\sqrt7}$ |
-| The 64 signs only | $\sqrt{13}/7$ |
-| The 14 signed axes only | Greater than 0.43183. The exact threshold is unknown. |
-| No restriction | A construction below 0.45255. The optimum is unknown. |
-
-**A separate 80-point construction** attains a maximum inner product of
-$0.4525438091213157486\ldots$ and improves the normalized coordinates
-attributed to Vadim Borisov in the live table checked on December 12, 2026.
-A numerical search starting from that file revealed seven symmetric sets
-of points. A system of 23 polynomials now specifies an exact 68-point
-component, to which twelve points can be added together. The code is locally
-optimal, with slack in those twelve positions. The [decimal directions](data/orbit7-80.csv)
-have a separate integer certificate. The local theorem concerns the exact
-algebraic code.
+| All 78 public directions | Exactly $1/\sqrt{13-4\sqrt7}$ |
+| The 64 signs | Exactly $\sqrt{13}/7$ |
+| The 14 signed axes | Greater than 0.43183. The threshold is unknown here. |
+| No restriction | An example below 0.45255. The optimum is unknown. |
 
 A [degree-nine linear programming bound](src/global_bound.py) gives
 $78\le A(7,3/7)\le87$ for unrestricted codes. Whether 80 points can
-attain that angle remains open in this work.
-The [source audit](docs/history.md) explains why neither public configuration
-is identified with a disputed entry in the 2001 book.
+attain that angle remains open in this work. The [historical audit](docs/history.md)
+explains why we cannot identify the public code, or its angle, with
+the disputed 80-point entry in Ericson and Zinoviev’s 2001 book.
 
-## Check it
+## Check the files
 
-Python 3.10 or later suffices for the mathematical checks. Run from a clean
-checkout. The first command verifies all 3,160 pairs by integer polarization.
+Python 3.10 or later with the standard library suffices. The first two
+commands independently use integer polarization to verify all 3,160
+and 3,240 pairs respectively.
 
 ```sh
 python3 exact80.py
+python3 exact80.py --size 81
 python3 check.py data/base7.csv 7 78 --equal 3/7
 python3 check.py data/orbit7-80.csv 7 80 --bound 0.452543809122 --unit-tolerance 1e-28
-python3 verify.py
+python3 check.py data/cells7-81.csv 7 81 --bound 0.452920537141 --unit-tolerance 1e-28
+python3 -Bu verify.py
+python3 package.py --check
 ```
 
-The last command also checks the two polytope enumerations, the algebraic
-root, local rigidity, the full set of eight-dimensional vacancies, the
-sixteen-dimensional constructions and the certificates for the thirteenth
-addition. It takes longer than the stand-alone angle check.
-[Reproduction instructions](docs/reproduce.md) cover the public comparison,
-searches and paper build.
+The longer audit checks all coordinate files, algebraic roots, rigidity
+bounds, cone covers, finite incidence calculations and archived solver
+endpoints. The [reproduction guide](docs/reproduce.md) explains how to
+check the external files and rebuild the paper from the archive.
 
 ## Try a repair
 
-The command reads comma-separated directions and writes a new file. Each
-output row is divided by its positive Euclidean length. A token `a:b`
-means $a+b\sqrt D$ for the reported $D$.
+The [repair guide](docs/repairs.md) covers a minimum-cost rule for
+obstructed signs and a [general search](edits.py) for rational directions.
+A cost counts old directions displaced. The general search reports a
+witness, a proved exclusion or an inconclusive result.
 
 ```sh
-# The new 78-row subcode has two certified openings at its own angle.
-python3 src/repair.py data/orbit7-78.csv 80 restored.csv
-python3 exact80.py restored.csv
+# Exactly four old neighbours must move to reach 78 at cosine 3/7.
+python3 src/repair.py data/blocked7-76.csv 78 repaired78.csv --move-neighbors
+python3 check.py repaired78.csv 7 78 --equal 3/7
 
-# At 60 degrees, two old points must move to gain two in this example.
-python3 src/repair.py data/base8.csv 146 repaired.csv --move-axes
+# The second 78-point component has three openings at its own angle.
+python3 edits.py data/cells7-78.csv 81 --pool data/cells7-81.csv --out repaired81.csv
+python3 check.py repaired81.csv 7 81 --bound 0.452920537141
+
+# The dimension-eight prediction needs two changes at 60 degrees.
+python3 src/repair.py data/base8.csv 146 repaired146.csv --move-axes
 
 # Restore all 32 axes of the known 16-dimensional parent.
 python3 src/repair.py data/core16.csv 1056 completed.csv
 python3 check.py completed.csv 16 1056 --equal 3/7
 ```
 
-For the original model, `python3 src/repair.py data/base7.csv 80 out.csv`
-returns the proved fixed-core obstruction. The generic [hole search](src/holes.py)
-is a numerical proposal method. A failed search alone proves nothing.
+Each output row is divided by its own length. A token `a:b` denotes
+$a+b\sqrt D$ for the reported $D$. The command
+`python3 src/repair.py data/base7.csv 80 out.csv` reports the fixed-core
+obstruction in dimension seven.
 
-## The completion thresholds
+## Other exact completion results
 
-| Retained set | Result | Supporting files |
-| --- | --- | --- |
-| 64 even signs in dimension seven | Maximum size 78 from $3/7$ up to but excluding $\sqrt{13}/7$, then 92 at equality | [Splits](src/build.py), [movement certificate](src/erasures.py) |
-| New 68-point component | Maximum size 80 from its own cosine up to but excluding $\sigma$, then 81 at $\sigma=0.45460795668770\ldots$ | [Algebraic model](src/orbit.py), [two covers](src/transition.py) |
-| 128 signs and any retained axes in dimension eight | With $r$ missing signed axes including $p$ opposite pairs, maximum size $144-r+\max(2r,\binom{r}{2}-p)$ at cosine $1/2$ | [Construction and audit](src/curve.py) |
-| 16 cyclic blocks of 64 signs in dimension sixteen | Maximum size 1,056 from $3/7$ up to but excluding $2/\sqrt{21}$, then 1,280 at equality | [Blocks](src/blocks.py), [incidence proof](src/incidence.py) |
+| Retained set | Result |
+| --- | --- |
+| All 64 signs in dimension seven | Capacity 78 from $3/7$ up to but excluding $\sqrt{13}/7$, then 92 at equality. |
+| New 78-point three-frame component | Capacity 81, then 82 and 83 at two [sharp thresholds](paper/fivecaps.tex). The formula extends to nearby parameters. |
+| 128 signs and any retained axes in dimension eight | With $r$ missing signed axes including $p$ opposite pairs, capacity $144-r+\max(2r,\binom{r}{2}-p)$ at cosine $1/2$. |
+| 16 cyclic sign blocks in dimension sixteen | Capacity 1,056 from $3/7$ up to but excluding $2/\sqrt{21}$, then 1,280 at equality. |
 
-These are completion bounds for specified subsets. The most direct positive
-repair at the original minimum angle in this study is the
-[144-to-146 construction](data/split8.csv) predicted in the [test protocol](docs/prediction.md).
+The [dimension-eight and dimension-sixteen predictions](docs/prediction.md)
+preceded the original unrestricted runs. The [81-point prediction](docs/polar-protocol.md)
+was a separate follow-up. The 1,024-row formula reproduces the public
+subcode of a known 1,056-point configuration. The distinct book claim
+remains unverified.
 
 The reference dataset is [Henry Cohn, *Table of spherical codes*, DSpace@MIT](https://dspace.mit.edu/handle/1721.1/153543).
-The paper cites the earlier constructions, the numerical methods and related
-rigidity work. No scans, privately obtained source materials or downloaded
-coordinate files are redistributed.
+The [comparison](docs/comparison.md) records two different versions
+served for 80 points. The repository excludes scans, downloaded coordinate
+files, third-party solver code and private material.

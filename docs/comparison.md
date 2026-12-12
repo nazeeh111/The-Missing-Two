@@ -1,41 +1,71 @@
 # Coordinate comparison, December 12, 2026
 
-Smaller maximum inner product means a larger minimum angle. The citable source
-is [Cohn's DSpace dataset](https://dspace.mit.edu/handle/1721.1/153543).
-Current entries and raw coordinates came from the [live table](https://spherical-codes.org/).
-We acquired the comparison files on December 11–12 in New York and checked
-the 79-, 80- and 81-point entries again on December 12. The [audit script](../src/references.py)
-pins the canonical SHA-256 digests. It stops if the public files change.
+Smaller maximum inner product means a larger minimum angle. The citable
+source is [Cohn’s DSpace dataset](https://dspace.mit.edu/handle/1721.1/153543).
+The comparison files came from the [live table](https://spherical-codes.org/).
+We obtained reference files on December 11–12 in New York and checked
+the 79-, 80- and 81-point entries again on December 12.
 
-## Direct numerical comparison
+## Direct comparison
 
-The candidate is the [32-place coordinate file](../data/orbit7-80.csv).
-The following bounds are for decimal tokens interpreted as rational directions
-and normalized **exactly**. Two different checks use dot products and squared
-distances respectively.
+The [80-point](../data/orbit7-80.csv) and [81-point](../data/cells7-81.csv)
+files are 32-place decimal directions. Take every decimal token as a rational
+number and normalize each vector **exactly**. The resulting enclosures
+are disjoint for each submitted file and every corresponding reference.
 
-| Seven-dimensional input | Maximum inner product, outward enclosure | One maximizing pair, 1-based |
+| Seven-dimensional input | Maximum inner product, outward enclosure | A maximizing pair, 1-based |
 | --- | --- | --- |
-| [Borisov, 80](https://spherical-codes.org/data/7/80) | [0.4526511531013477359859, 0.4526511531013477359860] | 58, 59 |
-| [New 80](../data/orbit7-80.csv) | [0.4525438091213157486003, 0.4525438091213157486004] | 17, 57 |
+| [Initial 80, credited to Vadim Borisov](https://spherical-codes.org/data/7/80) | [0.4526511531013477359859, 0.4526511531013477359860] | 58, 59 |
+| [Later 80, attribution unverified](https://spherical-codes.org/data/7/80) | [0.4526313466696964108069, 0.4526313466696964108070] | 35, 67 |
+| [New 80](../data/orbit7-80.csv) | **[0.4525438091213157486003, 0.4525438091213157486004]** | 17, 57 |
+| [81, credited to Antoine Jay](https://spherical-codes.org/data/7/81) | [0.4529374953062866657356, 0.4529374953062866657357] | 1, 77 |
+| [New 81](../data/cells7-81.csv) | **[0.4529205371400785762120, 0.4529205371400785762121]** | 29, 41 |
 
-The disjoint intervals prove an improvement of more than 0.00010734 against
-that coordinate file. The angle increases from about 63.08609317° to
-63.09299039°. The displayed reference value is 0.452651153102. The proposed
-upward rounding is **0.452543809122**. The comparison does not establish
-priority, acceptance by the table, or a global optimum. The old record may
-change. The algebraic code in the paper has a slightly smaller cosine than
-its normalized decimal approximation, by less than 4 × 10⁻³³.
+The same 80-point address returned two different files. A repeat of the
+initial download agreed with the initial hash. A later response had a
+smaller cosine, while the table page retrieved at the time still displayed
+0.452651153102 and Borisov’s credit. The cause of this discrepancy is
+unknown. No credit or publication order is inferred for the second file.
+The 81-point download was unchanged on rechecking. Its table value of
+0.452937495307 is rounded up to twelve places. Values labelled approximate
+below use nearest rounding.
+
+The [audit program](../src/references.py) identifies snapshots by SHA-256
+after stripping outer whitespace per row and adding one LF. For each
+comparison [the scalar witnesses](../results/reference-pairs.csv) record the
+digest, row numbers, scale for those two rows, two squared lengths and
+a dot product after clearing denominators. These give offline lower bounds
+conditional on the recorded inputs. Independent verification of provenance
+requires the matching files. The full audit on the matching files checked
+all pairs, including both versions at size 80.
+
+The [angle checker](../src/degrees.py) uses rational bounds for pi and
+alternating series for cosine. The respective gains in degrees are
+
+| Comparison | Strict lower bound | Strict upper bound |
+| --- | ---: | ---: |
+| New 80 against initial 80 | 0.006897223313528 | 0.006897223313530 |
+| New 80 against later 80 | 0.005624559624421 | 0.005624559624423 |
+| New 81 against public 81 | 0.001089826793835 | 0.001089826793837 |
+
+The ceilings at twelve decimal places are **0.452543809122** and
+**0.452920537141**. Neither priority nor a global optimum is claimed.
+Decimal rounding changes the maximizing pairs. Both submission files have
+32 maximizing pairs, and the independent checkers can choose different
+witnesses among ties. For 81 points, the distance checker finds 25 and 43.
+The exact algebraic configurations have 586 and 627 contacts.
+
+## Related cases
 
 | Public directions | Reference maximum, approximately | Result of the test |
 | --- | ---: | --- |
 | [6, 46](https://spherical-codes.org/data/6/46) | 0.434834721516 | Retaining all 32 signs forces at least √11/6 to reach 46. |
-| [7, 78](https://spherical-codes.org/data/7/78) | 3/7 exactly | Our formula gives the identical row set. |
-| [7, 79](https://spherical-codes.org/data/7/79) | 0.452257740480 | Adding one fixed-position neighbour requires a cosine above 0.47633418. |
-| [7, 81](https://spherical-codes.org/data/7/81) | 0.452937495306 | The new frozen 68-point component first reaches 81 at about 0.454607956688. |
-| [8, 144](https://spherical-codes.org/data/8/144) | 0.480459060257 | The model used in the prediction is the sign-and-axis example at 0.5. |
+| [7, 78](https://spherical-codes.org/data/7/78) | 3/7 exactly | The explicit formula gives the identical row set. |
+| [7, 79](https://spherical-codes.org/data/7/79) | 0.452257740480 | Keeping all points fixed requires a cosine above 0.47633418 for one insertion. |
+| [7, 81](https://spherical-codes.org/data/7/81) | 0.452937495306 | The 68-point component first reaches 81 near 0.454607956688. Releasing it yields the second improvement above. |
+| [8, 144](https://spherical-codes.org/data/8/144) | 0.480459060257 | The prediction used a different sign-and-axis example at 0.5. |
 | [8, 146](https://spherical-codes.org/data/8/146) | 0.481521356899 | The two-axis repair preserves 0.5. The public code is better. |
-| [16, 1024](https://spherical-codes.org/data/16/1024) | 3/7 exactly | Our formula reproduces this separate public example and permits 32 axes. |
+| [16, 1024](https://spherical-codes.org/data/16/1024) | 3/7 exactly | The formula reproduces this separate public example and permits 32 axes. |
 
 There is no assignment of 3/7 to the unavailable 2001 book entries.
 See [historical limits](history.md). The 1,056- and 1,280-point constructions
@@ -92,6 +122,9 @@ eight public starts improved the seven-dimensional input by more than
 10⁻¹⁰. None improved the eight-dimensional input at that scale.
 The size of this experiment does not support a general algorithm ranking.
 
+See also the [separate external solver comparison](external.md), using
+the published per-instance parameters.
+
 ## Outside the equal-budget comparison
 
 * A [three-layer formula](../src/layers.py) constructs 81 directions at
@@ -126,3 +159,51 @@ The size of this experiment does not support a general algorithm ranking.
   For the exact 68-point core, the two weighted covers further rule out
   **any** rearrangement of twelve fillers that would allow a thirteenth
   below the threshold proved in the paper.
+
+## Follow-up on 81 points
+
+After deriving the two-pole threshold we [recorded a target](polar-protocol.md)
+of less than 0.4530 from the new start. This was a separate test after
+the initial 80-point investigation. We knew the public 81-point value
+and had already tried a different insertion from a preliminary set of
+80 points, which gave about 0.45334105.
+
+The [deterministic comparison](../src/polar.py) allowed 60 tangent linear
+programs per start, stopping once the trust region was too small. These
+were local refinements, separate from annealing.
+
+| Start | Before | After | Linear programs | Search CPU, seconds |
+| --- | ---: | ---: | ---: | ---: |
+| [Polar split](../data/orbit7-81.csv) | 0.454607956688 | 0.452920537140 | 48 | 30.055 |
+| Public 81 | 0.452937495306 | 0.452937495306 | 14 | 9.406 |
+| Independent layers | 0.454545454545 | 0.454545454545 | 14 | 1.790 |
+
+The [polishing traces](../results/polish/) include the winning endpoint.
+A [symmetry-constrained run](../src/symmetric.py) used 40 coordinate
+variables and one common bound, 174 product inequalities, 12 norm equations
+and seven SLSQP iterations. The agreement suggested the new [three-frame
+formula](../src/cells81.py). The mathematical proof starts from that formula.
+
+As specified in the follow-up, we applied the original unrestricted
+solver to all three **unpolished** starts, with eight seeds and 20,000
+evaluations each. We separately repeated the 80-point warm start from
+the later download. [All 32 trials](../results/followup.csv) and
+[the histories](../results/followup-trace.csv) are included.
+
+| Size and start | Best | Median | Search CPU, seconds | Initialization CPU, seconds |
+| --- | ---: | ---: | ---: | ---: |
+| 81, polar split | 0.453027033871 | 0.453247153889 | 55.241 | 0.017 |
+| 81, independent layers | 0.452940857845 | 0.453027267737 | 56.855 | 0.006 |
+| 81, public | 0.452937495306 | 0.452937495306 | 57.120 | 0.018 |
+| 80, later download | 0.452544503410 | 0.452631346670 | 58.138 | 0.025 |
+
+None of the 81-point anneals improved the public input. Local relaxation
+of the polar split achieved the improvement. One trial from the later
+80-point file improved its start, reaching approximately 0.452544503410
+with seed 2.
+
+Across the initial 48 trials, 16 supplementary runs, [16 external
+controls](external.md) and these 32 follow-ups, the archived full-budget
+runs account for **2,240,000** objective and gradient evaluations.
+This count excludes short implementation checks, initialization outside
+the recorded budgets, local refinements and certification.

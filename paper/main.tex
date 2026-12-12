@@ -5,7 +5,7 @@
 \usepackage[letterpaper,margin=1.1in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Completion thresholds for spherical codes containing even sign vectors},pdfauthor={}}
+\hypersetup{pdftitle={Completion thresholds and repairs of spherical codes},pdfauthor={}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -13,28 +13,29 @@
 \numberwithin{equation}{section}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
-\title[Completion of spherical codes]{Completion thresholds for spherical codes\\
-containing even sign vectors}
+\title[Completion of spherical codes]{Completion thresholds and repairs\\ of spherical codes}
 \date{December 12, 2026}
 \subjclass[2020]{Primary 52C17, Secondary 94B75, 05B40}
 \keywords{spherical code, demihypercube, completion, covering radius}
 \begin{document}
 \begin{abstract}
-We determine how many unit vectors can be added to several fixed
-spherical codes. In dimension seven the 64 even sign vectors admit
-exactly 14 further vectors at maximum inner product $3/7$.
-This capacity persists until $\sqrt{13}/7$, where it doubles.
-A rational certificate shows that any enlargement at $3/7$ must
-displace a connected set of at least nine original signs. Conversely,
-even if every sign can move, retaining the 14 signed axes prevents
-an enlargement through cosine $0.43060$. In dimension eight we determine the completion size for every subset
-of the signed axes retained alongside the 128 signs at angle
-$60^\circ$. For a cyclic system of 1024 signs in dimension sixteen,
-the number of additions jumps from 32 to 256 at $2/\sqrt{21}$.
-We also construct an algebraic code of 80 points in dimension
-seven with maximum inner product $0.4525438091213157\ldots$.
-It improves a public coordinate set. We certify a local optimum
-and determine the completion threshold of its 68-point rigid component.
+We ask how many points can be added to a spherical code and how
+many old points must move to preserve the minimum angle. In
+dimension seven the 64 even signs admit exactly 14 additions
+at cosine $3/7$. This capacity doubles at $\sqrt{13}/7$.
+Any enlargement of the classical 78-point configuration at its
+original angle must displace a signed axis and at least nine
+connected signs. We give a minimum-cost rule for restoring missing
+signs. We also solve the signed-axis replacement problem in
+dimension eight and find a sharp capacity jump for a cyclic
+1024-point component in dimension sixteen. Finally, we construct
+locally optimal codes of 80 and 81 points in dimension seven
+with cosines $0.452543809121315\ldots$ and
+$0.452920537140078\ldots$. They
+improve specific public coordinate files. We isolate their
+algebraic parameters, determine the completion thresholds
+of their rigid components and give a general search procedure
+with finite exclusion certificates.
 \end{abstract}
 \maketitle
 
@@ -108,12 +109,18 @@ The second half of the paper combines a numerical search with two
 integer certificates. Sections~\ref{sec:rigidity} and
 \ref{sec:transition} identify a rigid 68-point subsystem of an
 80-point code and determine precisely when it can be completed to
-81 points.
+81 points. Relaxing that construction leads to a second code
+built from three 24-cells. Sections~\ref{sec:cells} and~\ref{sec:five}
+prove local optimality and two further sharp thresholds.
+Section~\ref{sec:repair} uses conflicts with existing
+points to find a least-cost repair. Its last part gives a search
+method and a finite stopping certificate in arbitrary dimension.
 
 The companion files include the small integer checker
 \texttt{exact80.py}. The coordinate lists have no headers.
-The remaining finite checks use only standard Python arithmetic
-once the candidate cones and rational centre have been supplied.
+All proof checks use standard Python arithmetic once the cone lists
+and rational centres have been supplied. The numerical searches
+are separate.
 
 \input{parity}
 \input{orthants}
@@ -123,6 +130,9 @@ once the candidate cones and rational centre have been supplied.
 \input{numerical}
 \input{rigidity}
 \input{transition}
+\input{cells}
+\input{fivecaps}
+\input{repairs}
 
 \section{The remaining gap}\label{sec:remaining}
 
@@ -138,9 +148,9 @@ Indeed take the degree-nine polynomial
  f(t)=(7t-3)(98t^2-210t+137)(1372t^3+1764t^2+637t+60)^2.
 \]
 The quadratic has negative discriminant, so $f$ is nonpositive
-on $[-1,3/7]$. In the basis of dimension-seven Gegenbauer
-polynomials $P_j$ with $P_j(1)=1$, the coefficients are zero for
-$j=6,7,8$ and positive otherwise through degree nine. In order
+on $[-1,3/7]$. Use dimension-seven Gegenbauer polynomials $P_j$
+with $P_j(1)=1$. Only degrees six through eight vanish among
+the first ten coefficients. In order
 $j=0,1,2,3,4,5,9$ the coefficients are
 \[
 \begin{gathered}
@@ -214,5 +224,9 @@ North-Holland Mathematical Library, vol.~63, North-Holland, Amsterdam,
 \bibitem{Vah}
 I. Vahteristo, \emph{New spherical codes by tuning an annealing solver},
 \href{https://arxiv.org/abs/2610.19988v1}{arXiv:2610.19988v1} (2026).
+\bibitem{VahSoftware}
+I. Vahteristo, \emph{Solver, parameters and certificates for
+New spherical codes by tuning an annealing solver}, 2026,
+\href{https://doi.org/10.5281/zenodo.23270597}{doi:10.5281/zenodo.23270597}.
 \end{thebibliography}
 \end{document}

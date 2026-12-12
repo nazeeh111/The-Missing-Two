@@ -86,7 +86,7 @@ $1\le b\|h_I\|\max_{u\in X}x\cdot u$, as required.
 A hull calculation supplies proposed index sets. We check determinants,
 all adjacencies and all linear solves over the integers. Testing
 $h_I/\|h_I\|$ from the weakest cone against every point gives an
-upper witness. In the 79-point case we used a small rational
+upper witness. For 79 points and the later 80 we used a small rational
 perturbation to separate nearly degenerate faces, then rounded the
 radii to high precision. For each row the chord between the original
 and surrogate unit vectors is bounded by outward rounding of
@@ -100,7 +100,8 @@ The following bounds include this allowance.
 Public input in $\mathbb R^7$ & Cones & Shared facets & Interval for $\rho$\\
 \midrule
 79 points & 10230 & 35805 & $[0.47633418,0.47633460]$\\
-80 points & 10068 & 35238 & $[0.47508855,0.47508856]$\\
+80 points, initial & 10068 & 35238 & $[0.47508855,0.47508856]$\\
+80 points, later & 10172 & 35602 & $[0.47057239,0.47057276]$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -167,3 +168,29 @@ in the next section. The independent three-layer start and the
 insertion from 79 both reached approximately $0.452680759674745$
 after polishing. Equal displayed digits alone do not establish
 congruence.
+
+\subsection{Additional controls}
+To check the strength of the unrestricted baseline, we also ran
+Vahteristo's published solver \cite{VahSoftware} with its per-instance
+parameters, deterministic Sobol start and eight perturbation seeds.
+An external monitor counted 20000 objective and gradient calls per
+trial, including the preliminary optimization, and retained the
+smallest maximum over every evaluated iterate. Monitoring made an
+extra Gram calculation at each call. The episode's other peak checks
+were also timed. Thus the comparison fixes gradient evaluations,
+without equating processor times or including historical fitting costs.
+We separately repeated the public-start arm of our solver with
+the later 80-row file.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+$(d,N)$ & Control & Best & Median & CPU seconds\\
+\midrule
+$(7,80)$ & Fitted & 0.453888012 & 0.457360048 & 88.16\\
+$(8,146)$ & Fitted & 0.488337203 & 0.489967311 & 171.27\\
+$(7,80)$ & Later input & 0.452544503 & 0.452631347 & 58.14\\
+\bottomrule
+\end{tabular}
+\end{center}
+These controls were chosen after the main comparison. They do not
+establish a general ordering of methods.

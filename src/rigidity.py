@@ -66,8 +66,10 @@ def stress(x,Z,edges):
     return Q(98,1000)*2/(26+(1+Q(t,M))*degree)
 
 
-def rigidity(Z,edges):
-    n=7*68
+def rigidity(Z,edges,hundredths=10):
+    n=7*len(Z)
+    require(n in (476,546) and hundredths in (7,10),'matrix size or shift')
+    shift=Q(hundredths,100)**2
     G=[[0]*n for _ in range(n)]
     def add(line):
         nonzero=[(i,v) for i,v in line if v]
@@ -85,7 +87,7 @@ def rigidity(Z,edges):
     for j,k in combinations(range(7),2):
         add([(7*i+j,row[k]) for i,row in enumerate(Z)]
             +[(7*i+k,-row[j]) for i,row in enumerate(Z)])
-    # Compute a lower triangular integer factor for G - .01 M^2 I,
+    # Compute a lower triangular integer factor for G - shift M^2 I,
     # bounding every entry of its exact symmetric residual as we go.
     factor=[]
     errors=[0]*n
@@ -100,14 +102,14 @@ def rigidity(Z,edges):
             residual=abs(z-v*pivot)
             errors[i]+=residual
             errors[j]+=residual
-        d=G[i][i]-M*M//100-sum(a*a for a in r)
+        d=G[i][i]-hundredths**2*M*M//10000-sum(a*a for a in r)
         require(d>0,'factorization pivot')
         v=isqrt(d)
         errors[i]+=d-v*v
         factor.append(r+[v])
     require(max(errors)*10**6<M*M,'factorization error')
-    print('476 columns, Gram residual infinity norm at most',Q(max(errors),M*M))
-    require((Q(99,1000)+Q(600,M))**2<Q(1,100)-Q(1,10**6),
+    print(n,'columns, Gram residual infinity norm at most',Q(max(errors),M*M))
+    require((Q(10*hundredths-1,1000)+Q(600,M))**2<shift-Q(1,10**6),
             'singular value margin')
 
 

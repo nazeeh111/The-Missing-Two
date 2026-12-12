@@ -47,13 +47,22 @@ upward square-root bound gives a common displacement epsilon. For every
 unit x the two support maxima differ by at most epsilon by Cauchy–Schwarz.
 The program subtracts this error from the lower endpoint and adds it to
 the upper endpoint. The reported exclusion concerns the original file.
-The public 80-row file is checked without perturbation. Both the numerical
-and the 32-place algebraic 80-row files use the same --nudge 7 option as
-the public 79. The two weighted lists used in the 68-point proof have a
-different scaling and perturbation, specified in src/transition.py.
+The initial public 80-row file is checked without perturbation. The
+later 80-row download, the numerical 80 and the 32-place algebraic 80
+use the same `--nudge 7` option as the public 79. The two weighted lists
+in the 68-point proof use the common index list `transition.gz` with the
+scalings and perturbation specified in `src/transition.py`.
+
+For the three-frame component the weighted list also includes five cap
+centres. Its 12,716 cones and 44,506 paired ridges certify an inradius
+greater than 1.0037 for the perturbed rows. The margin pays for the
+perturbation and variation over the parameter box. The [five-cap proof](../paper/fivecaps.tex)
+shows that each cap can contribute at most one point of a completion and
+establishes the different thresholds for the poles.
 
 The compressed files contain strictly increasing lists of 1-based row
 indices, one cone per line, in lexicographic order. All the project
-examples can be verified offline. Only the two public-file audits require
-the pinned external inputs.
-Only generating a new fan with --build requires SciPy.
+examples can be verified offline. The three public-file audits (79 and
+both versions of 80) require their corresponding pinned inputs. The arXiv
+archive uses the same index lists as uncompressed text in `anc/data/fans/`.
+Generating a new fan with `--build` requires SciPy.

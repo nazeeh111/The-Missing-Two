@@ -13,7 +13,7 @@ def peak(x):
     return float(a.max())
 
 
-def refine(x, steps=60):
+def refine(x, steps=60, trace=None):
     """Tangent linear programs and exact retractions, with a trust region."""
     n,d = x.shape
     p = n*d
@@ -51,6 +51,8 @@ def refine(x, steps=60):
                     radius *= .8
             else:
                 radius *= .32
+        if trace is not None:
+            trace.append((it+1,m,float(radius),peak(x),bool(lp.success)))
         if radius < 1e-10:
             break
     return x

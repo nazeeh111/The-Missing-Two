@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact completion for the parity families. All inputs are rational directions.
+"""Exact completion for parity codes and two specified templates. All inputs are rational directions.
 Leave the first N rows fixed whenever a direct completion exists in the family.
 """
 from argparse import ArgumentParser
@@ -53,17 +53,21 @@ def complete(old,d,n,mode='direct'):
     A=list(map(tuple,axes(d)))
     keep=set(old)
     if d==7 and not keep<=set(H+A):
-        # Use only the supplied 32-place orbit representatives for this path.
+        # Use only the supplied 32-place representatives for this path.
         # Taking a subset can improve the angle, so also require an active pair.
         import sys
         root=Path(__file__).resolve().parents[1]
         sys.path.insert(0,str(root))
         from check import inspect
-        source=root/'data/orbit7-80.csv'
-        tokens=source.read_text().splitlines()
-        directions=[vector(v) for v in tokens]
-        if keep<=set(directions) and n<=80:
-            key=inspect(source,7,80)[0]
+        for size,filename in ((80,'orbit7-80.csv'),(81,'cells7-81.csv')):
+            if n>size:
+                continue
+            source=root/'data'/filename
+            tokens=source.read_text().splitlines()
+            directions=[vector(v) for v in tokens]
+            if not keep<=set(directions):
+                continue
+            key=inspect(source,7,size)[0]
             norms=[sum(v*v for v in row) for row in old]
             if not any((p:=sum(a*b for a,b in zip(u,v)))>0 and
                        p*p*key.denominator==key.numerator*norms[i]*norms[j]
@@ -71,8 +75,14 @@ def complete(old,d,n,mode='direct'):
                 raise ValueError('input has a stricter angle than this completion')
             order=old+[u for u in directions if u not in keep][:n-len(old)]
             return [tokens[directions.index(row)].split(',') for row in order],1,0
+    if d==7 and (not keep<=set(H+A) or (n>78 and not set(H)<=keep)):
+        from blockers import solve
+        rows,moved=solve(old,n)
+        if moved and mode=='direct':
+            raise ValueError(f'{moved} changes required with retained signs fixed; try --move-neighbors')
+        return rows,1,moved
     if not keep<=set(H+A):
-        raise ValueError("outside these families; use holes.py for numerical proposals")
+        raise ValueError("outside these families; try edits.py for general inputs")
     if not target_is_active(old,d):
         raise ValueError("input separates more strongly than the family threshold")
     if n<=len(H)+len(A):
@@ -107,7 +117,7 @@ def main():
     p.add_argument('input',type=Path)
     p.add_argument('size',type=int)
     p.add_argument('output',type=Path)
-    p.add_argument('--move-axes',action='store_true')
+    p.add_argument('--move-axes','--move-neighbors',action='store_true')
     args=p.parse_args()
     try:
         old,d=parse(args.input)
@@ -116,7 +126,7 @@ def main():
             out.write(show(rows))
     except (ValueError, OSError) as exc:
         p.error(str(exc))
-    print(f'{len(rows)} directions, {moved} old axes moved, D={D}. '
+    print(f'{len(rows)} directions, {moved} old points replaced, D={D}. '
           'Normalize each row. Tokens a:b denote a+b*sqrt(D).')
 
 

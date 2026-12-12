@@ -1,0 +1,174 @@
+\section{Constructing a least-change repair}\label{sec:repair}
+
+In this section the \emph{cost} of a repair from $Z$ to $Y$ is
+$|Z\setminus Y|$. No restriction is imposed on how far the replaced
+points move. We first give an exact rule in the original dimension
+and then a procedure usable without symmetry.
+
+\subsection{Restoring obstructed signs}
+Suppose a code $Z$ with maximum product at most $3/7$ consists of
+$H_7\setminus R$ and a set $B$ of points outside $H_7$.
+For $p\in R$ let $B_p=\{x\in B:p\cdot x>3/7\}$. Here $p$ is a
+unit vector. The sets $B_p$ need not be disjoint.
+
+\begin{theorem}\label{thm:restore}
+Suppose $R$ contains neither a tetrahedron nor five members of a
+star. Put $m=|R|$ and $f=14-|B|$. Then $f\ge0$. For a gain
+$0\le g\le m+f$ put $j=\max(0,g-f)$. At cosine $3/7$ the minimum
+cost retaining all the original signs is
+\begin{equation}\label{eq:restore}
+ K=\min_{\substack{J\subseteq R\\ |J|=j}}
+          \left|\bigcup_{p\in J} B_p\right|.
+\end{equation}
+No greater gain than $m+f$ is possible with those signs fixed.
+If $m-j\le2$ and $m+K\le6$, the same minimum holds even if
+arbitrary old points can be replaced.
+\end{theorem}
+\begin{proof}
+As in the proof of Theorem~\ref{thm:erasures}, every candidate
+outside $H_7$ compatible with $H_7\setminus R$ has a signed
+axis label, at most one point per label in any code.
+In fact each such point is compatible with every axis other than
+its label. In the ordered chamber for $y=\sqrt7\,x$, neither $56$
+nor $37$ can belong to $D(y)$, since their respective upper
+closures contain a tetrahedron and five members of a star. Adding
+their two inequalities gives $y_1+y_2+y_4\le3$. As $y_1>9/4$,
+every nondominant coordinate of $x$ has magnitude less than
+$3/(4\sqrt7)<3/7$.
+
+Thus at least $j$ missing signs must be restored. For any choice
+of them all their conflicting points must be removed. Conversely,
+remove just those conflicts, restore the chosen signs and fill the
+required number of free labels with their actual axes. The other
+points remain compatible by the preceding paragraph. This proves
+\eqref{eq:restore} and the capacity bound. To compute $K$ it suffices
+to enumerate the at most $2^{14}$ subsets of $B$ in increasing
+order of cardinality, stopping when at least $j$ missing signs
+have all their conflicts in the subset.
+
+For the last assertion it suffices to consider $K>0$, so $j>0$.
+A cheaper repair would omit at most $q\le m+K-1\le5$ of the 64
+signs. When $q\le3$, there can be at most 14 nonsigns.
+For $q=4,5$ there can be at most 15. Indeed the count from
+Table~\ref{tab:caps} in addition to the axis charges is at most
+one. Two distinct tetrahedra have union of size at least six,
+and a five-element subset of a star contains no tetrahedron.
+The latter case has the single $F:1$ charge. Hence $q=4,5$ gives
+size at most $64-q+15\le75$, short of $78-(m-j)\ge76$.
+With $q\le3$, the target requires $q\le m-j$, so at least $j$
+of the original vacancies have been filled. Their conflicts
+alone cost at least $K$.
+\end{proof}
+
+\begin{corollary}\label{cor:seventysix}
+There is a 76-point code on $S^6$ of cosine $3/7$ requiring exactly
+two replacements to reach 77 points and exactly four to reach 78,
+with the same angle and no fixed-point assumption.
+\end{corollary}
+\begin{proof}
+Delete the signs $p=(1^7)$ and $q=(-1,-1,-1,-1,-1,-1,1)$
+from $C_7$, writing both without the normalizing factor.
+For $i=1,2$, replace $e_i$ by $p+12e_i$ and $-e_i$ by
+$q-12e_i$, then normalize. Each of the four new rows has squared
+length 175 before normalization. Its unscaled product with its
+own deleted sign is 19, and with every other even sign it is
+at most 15. Here $15/\sqrt{175\cdot7}=3/7$.
+Two new rows on different indices have product at most $31/175$,
+and on the same index the product is negative. All ten remaining
+axes are compatible. Each vacancy is blocked by two distinct
+points and the sets of blockers are disjoint. Apply
+Theorem~\ref{thm:restore} with $m=2$, $f=0$. Untouched sign
+contacts give equality in the angle bound at every stage.
+\end{proof}
+
+\subsection{A general search with a stopping certificate}
+Let $Z$ now be any finite spherical code in $\mathbb R^d$ with
+$\mu(Z)\le s<1$, $d\ge2$. Specify a gain $g>0$, a maximum cost
+$k$ and an optional subset of $Z$ that must remain. For a finite
+list of proposed unit directions, join two if their product is at
+most $s$. Give each proposal the set of old points with product
+greater than $s$ against it. For a clique $Q$ let $D_Q$ be the
+union of these conflict sets. Use the conditions
+\begin{equation}\label{eq:balance}
+ |D_Q|\le k,\qquad |Q|\ge g+|D_Q|,\qquad
+ D_Q\text{ contains no required point}.
+\end{equation}
+They produce a repair by deleting $D_Q$ and using any $g+|D_Q|$
+of the proposed points in $Q$. No point used in the clique can
+coincide with a retained point, since coincidence is a conflict.
+
+Cover the sphere by finitely many cells with unit representatives
+at chord distance at most $r$ from every point in their cells.
+For a second graph, use a rational upper bound $\bar s\ge s$,
+join representatives at product at most $\bar s+2r$, and charge
+only old points having product above $\bar s+r$.
+
+\begin{theorem}\label{thm:mesh}
+If $4r^2<2-2\bar s$ and the second graph has no clique satisfying
+\eqref{eq:balance}, no real repair of the requested size and cost
+exists. Along covers with $r\to0$ and $\bar s\to s$, this exclusion
+eventually holds for every infeasible input. If some repair has
+strict slack in all pairs involving new points, the first graph
+on the representatives eventually produces a repair.
+\end{theorem}
+\begin{proof}
+In a repair of cost $l$ there are $g+l$ new points. They lie in
+distinct cells since each cell has diameter at most $2r$. Changing
+a unit vector to its representative changes a product by at most
+$r$ per endpoint. Thus these cells form a clique in the second
+graph, and its conflicts are among the $l$ deleted points.
+
+Conversely, if such cliques persist along increasingly fine covers,
+pass to a subsequence on which $D_Q$ is constant. In each clique
+select $g+|D_Q|$ representatives and use compactness to pass to
+a convergent subsequence of the resulting tuples. In the limit
+all products with $Z\setminus D_Q$ and between chosen points are
+at most $s$. Since $s<1$ this gives a repair with distinct points.
+The strict-slack assertion follows by approximating the new points
+of the given repair by representatives. For sufficiently small
+$r$ neither a new conflict with a retained point nor a forbidden
+pair among the representatives can arise.
+\end{proof}
+
+For rational input directions the program \texttt{edits.py} uses
+the boundaries of $[-1,1]^d$, subdividing each face into cubes of
+side $2^{1-h}$ at level $h$ and projecting radially. Use the
+normalized centres. Normalization is nonexpanding between vectors
+of lengths at least one, since
+\[
+ \|x-y\|^2=(\|x\|-\|y\|)^2+
+ \|x\|\|y\|\left\|x/\|x\|-y/\|y\|\right\|^2 .
+\]
+Hence a rational upper rounding of $\sqrt{d-1}\,2^{-h}$ suffices
+for $r$. A cell forcing too many deletions or the loss of a required
+point can be discarded with all descendants. The program explores
+cliques by extending a list in index order and intersecting the
+available neighbours. It prunes as soon as the cost is too high or
+even using every remaining vertex cannot pay for the current
+deletions and the gain. The search can be expensive. A work limit
+or a feasible instance with only boundary solutions may leave
+the outcome undecided.
+
+\subsection{Two checks without symmetry assumptions}
+Take the five planar directions, in cyclic order,
+\[
+ (1,0),\quad (3,4),\quad (-5,6),\quad (-2,-1),\quad (1,-4).
+\]
+Their minimum angle is $\theta=\arccos(3/5)$, and each gap is at
+most $\alpha=\arccos(1/5)$ by direct comparison.
+To reach six points at this angle requires two replacements.
+No unchanged gap can hold an insertion since $\alpha<2\theta$.
+Deleting one point merges two gaps to at most $2\alpha<3\theta$,
+too short for two insertions. The latter inequality follows from
+$-23/25>-117/125$ by the double and triple angle formulas.
+Keep rows 1, 2 and 5 and add $(-7,-8),(-3,8),(-8,1)$.
+
+Now embed the five points in the equator of $S^2$ and add both
+poles. Direct insertion is impossible. A new point would have
+horizontal length at least $4/5$ and therefore product at least
+$(4/5)\cos(\alpha/2)=(4/5)\sqrt{3/5}>3/5$ with some old point.
+Deleting just the fourth equatorial point permits the three new
+directions $(-8,-1,-1),(-5,-8,-7),(-7,-8,7)$, giving nine points.
+In both examples the program found the witnesses at level three
+and excluded the next lower cost at levels six and seven, respectively.
+All directions in these lists are normalized before comparison.

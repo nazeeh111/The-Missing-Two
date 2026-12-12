@@ -23,19 +23,23 @@ def inspect(path, d, n, unit_tolerance=None):
     if len(rows) != n or n < 2:
         raise ValueError(f"expected {n} points, found {len(rows)}")
     # Directions mean z/sqrt(q), exactly. Preserve signs before squaring.
-    best, contacts, witness = None, 0, None
+    # Compare fractions by cross multiplication. Form the reduced fraction
+    # only once, even when there are millions of input pairs.
+    top, bottom, contacts, witness = 0, 1, 0, None
     for i, (u, a) in enumerate(rows):
         for j in range(i):
             v, b = rows[j]
             dot = sum(x*y for x, y in zip(u, v))
             if dot > 0 and dot*dot == a*b:
                 raise ValueError(f"duplicate directions {j+1} and {i+1}")
-            key = Fraction(dot * abs(dot), a*b)
-            if best is None or key > best:
-                best, contacts, witness = key, 1, (j+1, i+1)
-            elif key == best:
+            u_num, u_den = dot*abs(dot), a*b
+            delta = u_num*bottom - top*u_den
+            if witness is None or delta>0:
+                top, bottom = u_num, u_den
+                contacts, witness = 1, (j+1, i+1)
+            elif delta==0:
                 contacts += 1
-    return best, contacts, witness
+    return Fraction(top,bottom), contacts, witness
 
 
 def enclosure(key, places=22):

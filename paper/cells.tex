@@ -1,0 +1,222 @@
+\section{A polar split and a second algebraic code}\label{sec:cells}
+
+The construction at the jump in Theorem~\ref{thm:thirteen} suggests
+a way to make 81 points with a better angle. The two poles are
+constrained by large families of contacts with the original component.
+If the component also moves, these constraints can share the change
+in angle. We predicted a cosine below $0.4530$ for local relaxation
+of this particular start, after the investigation of the 80-point
+code. We already knew the public 81-point value.
+
+Unrestricted tangent linear programs on this start reached
+$0.452920537140079$ after rounding. Separately, minimizing within
+the order-32 symmetry agreed to fourteen decimal places after rounding. In
+suitable coordinates the active set has a larger symmetry group.
+We use this observation to give an exact construction.
+
+\begin{theorem}\label{thm:eightyone}
+There is a locally optimal 81-point code in $\mathbb R^7$ with
+algebraic maximum product $t_1$ satisfying
+\[
+  0.45292053714007857621<t_1<0.45292053714007857622 .
+\]
+Exactly 78 points are incident to the 627 maximizing pairs. This
+component has orthogonal symmetry group of order 96 and admits no
+noncongruent deformation with maximum product at most $t_1$ within
+Frobenius distance $1/9000$ after alignment. The other three points
+form an equilateral triangle with strict slack against the component.
+\end{theorem}
+
+\subsection{The three frames}
+Use coordinates in $\mathbb R^4\oplus\mathbb R^2\oplus\mathbb R$.
+In the first space put
+\[
+ F_0=\{\pm e_i:1\le i\le4\},\qquad
+ F_j=\{z/2:z\in\{\pm1\}^4,\ \textstyle\prod z_i=j\}
+ \quad (j=1,-1).
+\]
+These are three orthonormal bases with both signs, forming the
+regular 24-cell. Set $u_0=(0,-1)$ and $u_j=(-j\sqrt3/2,1/2)$
+for $j=\pm1$. Let $L(x,y)$ be block diagonal with two identical
+blocks
+\[
+ \begin{pmatrix}x+y&x-y\\y-x&x+y\end{pmatrix}.
+\]
+For each parameter choice take all $j=0,\pm1$ in the following
+two formulas:
+\[
+\begin{aligned}
+ S(x,y,p,b)&=\{(L(x,y)v,\,2p\,u_j/\sqrt3,\, b):v\in F_j\},\\
+ T(r,d)&=\{(0^4,-2r\,u_j/\sqrt3,\,d)\}.
+\end{aligned}
+\]
+The 78-point component $Y$ consists of
+\begin{equation}\label{eq:frames}
+ S(h,h,h,a),\quad S(x,y,p,b),\quad S(u,v,-w,c),\quad
+ T(2h,a),\quad T(r,d).
+\end{equation}
+Complete it by the three directions $(0^4,u_j,0)$.
+Thus this second 78-point example admits three direct insertions
+at its own minimum angle. It differs both from $C_7$ and from
+the subcode of Theorem~\ref{thm:thirteen}.
+
+\subsection{Equations and certification}
+Use the thirteen variables, in order,
+\[
+ (t,h,a,x,y,p,b,u,v,w,c,r,d).
+\]
+Impose the four norm equations
+\[
+\begin{aligned}
+ 16h^2+3a^2&=3, &6(x^2+y^2)+4p^2+3b^2&=3,\\
+ 4r^2+3d^2&=3, &6(u^2+v^2)+4w^2+3c^2&=3.
+\end{aligned}
+\]
+Set the following nine expressions equal to $3t$:
+\[
+\begin{array}{ll}
+ 4h^2+3a^2, &6h(x+y)+4hp+3ab,\\
+ 6hu+2hw+3ac, &8hr+3ad,\\
+ 3(x^2+y^2)-2p^2+3b^2, &6(xu+yv)-4pw+3bc,\\
+ 2pr+3bd, &3(xu+yv+xv-yu)+2pw+3bc,\\
+ 4wr+3cd. &
+\end{array}
+\]
+The selected zero has approximately
+\[
+\begin{gathered}
+ (h,a,x,y,p,b)=(0.369824,0.520155,0.431839,0.298759,0.368333,-0.517325),\\
+ (u,v,w,c,r,d)=(0.501844,0.347642,0.434908,-0.049012,0.736616,-0.525860).
+\end{gathered}
+\]
+
+\begin{proof}[Existence in Theorem~\ref{thm:eightyone}]
+Apply the contraction test of Lemma~\ref{lem:root} with the same
+three bounds and box radius $10^{-42}$, now using
+\texttt{parameters81.txt}. In \texttt{cells81.py} each sixth
+coordinate is stored multiplied by $\sqrt3$. The scalar product
+multiplied by three is computed with diagonal weights
+$(3,3,3,3,3,1,3)$. The thirteen polynomials have degree at most
+two and coefficient sum in absolute value below 100. The integer
+checks give the same three norm and residual bounds as before.
+They imply an isolated algebraic solution with first coordinate
+$t_1$ in the stated interval.
+
+The norm identities hold for every row. After multiplying by
+three, each of the 627 contacts has one of the nine displayed
+expressions as its product. All other component products are
+below $t_1-10^{-4}$ by the rational centre test and the same
+variation estimate as in Lemma~\ref{lem:root}. Equivalently one
+may use the stronger centre margin $0.0003$ for the unscaled
+products. The respective degrees in the five sets of
+\eqref{eq:frames} are $21,16,10,17,25$. The remaining triangle
+has mutual products $-1/2$, and products with $Y$ are below
+$0.431$ by direct substitution.
+\end{proof}
+
+\begin{proof}[Symmetry in Theorem~\ref{thm:eightyone}]
+The five degrees distinguish the sets. Their centroids fix the
+last coordinate direction, and the triangle $T(2h,a)$ determines
+the middle plane. Its three vertices induce a permutation of the
+indices $j$. Write $R$ for the action in the first four coordinates.
+From the first two shells, $R$ permutes the frames, and
+$RL(x,y)v=L(x,y)v'$ for some $v'$ in the frame containing $Rv$.
+The orthogonal part of $L(x,y)$ moves each unit vector a distance
+less than $1/4$, since its rotation cosine is
+$(x+y)/\sqrt{2(x^2+y^2)}>31/32$. Hence $\|Rv-v'\|<1/2$ and the
+two must be equal. Thus $R$ commutes with the common quarter turn
+on the two coordinate planes. If $F_0$ is fixed setwise then $R$
+is a signed permutation commuting with that quarter turn, giving
+at most $4^2\cdot2=32$ choices. The action on the frames determines
+the middle plane action.
+
+All 32 such choices occur, using quarter turns and plane exchange
+as in Section~\ref{sec:rigidity}. In complex coordinates on
+$\mathbb R^4$ the additional transformation
+\[
+ (z_1,z_2)\longmapsto
+   \tfrac{1+\mathrm i}{2}(z_1+z_2,z_1-z_2)
+\]
+exchanges $F_0$ and $F_1$ and preserves $F_{-1}$. Combine it with
+the plane reflection exchanging $u_0$ and $u_1$. This realizes
+all three possible images of $F_0$, proving the order.
+\end{proof}
+
+\begin{proof}[Local optimality in Theorem~\ref{thm:eightyone}]
+Repeat the argument of Lemma~\ref{lem:stress}. There are now
+$78+627+21=726$ rows and 546 columns. With the same scale $M$
+subtract $0.07^2M^2I$ from the integer Gram matrix. The integer
+factor has positive pivots and the maximum absolute residual row
+sum is less than $10^{-6}M^2$. The exact matrix has smallest
+singular value greater than $0.069$, allowing $600/M$ in Frobenius
+norm for the coordinate rounding. In fact each of the fewer than
+$15000$ nonzero positions changes by at most $1/M$.
+
+The twelve edge orbits have sizes $3$, four times $24$, three
+times $48$ and four times $96$. The file \texttt{symmetry81.py}
+generates the group on the symbolic rows and assigns weights
+in units of $10^{-10}$, all at least one. For indexing, take the
+shells in \eqref{eq:frames} in order, signs in lexicographic order
+with $+1$ first and then axes by coordinate with positive first.
+Order the triangles by $j=1,-1,0$. The largest weighted degree
+is below 790. With $\tau$ given by rounding the first parameter
+as before, the stress residual has norm below $10^{-6}$, now
+using $24>\sqrt{546}$ in the transfer. The two exact calculations
+are included in the ancillary files.
+
+The maximum degree is still 25. The displacement argument of
+Theorem~\ref{thm:algebraic} with $0.069$ and residual allowance
+$0.001$ gives
+\[
+ D\ge \frac{0.136}{26+1.453\cdot790}>\frac1{9000}
+\]
+for any nonzero displacement after alignment. Again the full
+code is locally optimal with slack outside this component.
+\end{proof}
+
+\subsection{The 81-row file}
+The decimal directions in \texttt{cells7-81.csv} are rounded to
+32 places before normalization. The integer checks of
+Proposition~\ref{prop:numeric} give the two enclosures
+\[
+\begin{array}{ll}
+\text{New 81}&[0.4529205371400785762120,0.4529205371400785762121],\\
+\text{Reference 81}&[0.4529374953062866657356,0.4529374953062866657357].
+\end{array}
+\]
+The maximizing pairs include rows 29 and 41, and rows 1 and 77,
+respectively, numbered from one. The latter file was credited to
+A.~Jay in the live table. The disjoint bounds prove a strict
+improvement against this input. The largest product of the normalized decimal directions exceeds
+$t_1$ by less than $5\cdot10^{-33}$. The local theorem concerns
+the algebraic code.
+
+\subsection{Comparison for 81 points}
+From the threshold start in Theorem~\ref{thm:thirteen}, tangent
+refinement used 48 linear programs. From the public 81-point file
+and the independent layers at $5/11$, the same refinement with
+a cap of 60 linear programs stopped after 14 in each case with
+no decrease. The respective processor times were 30.06, 9.41
+and 1.79 seconds. Separately, \texttt{symmetric.py} used 40
+coordinate variables and one common upper bound on 174 product
+constraints, one per pair orbit. These two exploratory procedures
+led to the algebraic construction. Their costs are outside the
+annealing comparison.
+
+We also ran eight unrestricted trials per start, each with
+the 20000-evaluation budget of Section~\ref{sec:num}. The start
+called polar here is the \emph{unrelaxed} witness at $\sigma$.
+Each trial can contain several annealing cycles.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Start & Best cosine & Median cosine & CPU seconds\\
+\midrule
+Polar & 0.453027034 & 0.453247154 & 55.24\\
+Three layers & 0.452940858 & 0.453027268 & 56.86\\
+Public & 0.452937495 & 0.452937495 & 57.12\\
+\bottomrule
+\end{tabular}
+\end{center}
+None of these trials beat the public 81-point input. The gain came
+from allowing small coordinated displacements at the polar split.

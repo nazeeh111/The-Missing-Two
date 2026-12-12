@@ -10,13 +10,21 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'src'))
 from check import inspect, enclosure, decimal
 from algebraic import require
-import curve, erasures, exact80, fan, global_bound, hyperplanes, incidence
+import block_group, cells81, completion81, controls, followup, symmetry81
+import curve, degrees, erasures, exact80, fan, global_bound, hyperplanes, incidence
 import materialize, orthants, printed, quadratic, references, rigidity, transition, trials
 
 
 def verify_coordinates():
     data=ROOT/'data'
     fixed={
+        'belt2':(2,5,Q(9,25),1),
+        'belt2-repaired':(2,6,Q(9,25),1),
+        'belt3':(3,7,Q(9,25),1),
+        'belt3-repaired':(3,9,Q(9,25),1),
+        'blocked7-76':(7,76,Q(9,49),690),
+        'repair7-77':(7,77,Q(9,49),681),
+        'repair7-78':(7,78,Q(9,49),672),
         'base6':(6,44,Q(1,6),192),
         'base7':(7,78,Q(9,49),672),
         'base8':(8,144,Q(1,4),1792),
@@ -32,7 +40,11 @@ def verify_coordinates():
     for name,params in quadratic.CASES.items():
         edges=quadratic.check(data/(name+'.csv'),*params)
         print(name,params[0],'distinct, exact bound attained on',len(edges),'pairs')
-    decimals={'candidate7-80':(80,'0.452543809122'),
+    decimals={'cells7-78':(78,'0.452920537141'),
+              'cells7-81':(81,'0.452920537141'),
+              'cells7-82':(82,'0.520154511840'),
+              'cells7-83':(83,'0.525790697868'),
+              'candidate7-80':(80,'0.452543809122'),
               'insert7-80':(80,'0.452680759675'),
               'released7-80':(80,'0.453887992064'),
               'layer-search7-80':(80,'0.452680759675'),
@@ -41,8 +53,15 @@ def verify_coordinates():
         decimals[f'orbit7-{n}']=(n,'0.452543809122')
     for name,(n,upper) in decimals.items():
         file=data/(name+'.csv')
-        q,count,pair=inspect(file,7,n,Q('1e-28' if name.startswith('orbit') else '1e-14'))
+        q,count,pair=inspect(file,7,n,Q('1e-28' if name.startswith(('orbit','cells')) else '1e-14'))
         require((Q(upper)-Q('1e-12'))**2<q<Q(upper)**2,name)
+        if name in ('cells7-78','cells7-81'):
+            require(Q('0.45292053714007857621203894912663764236')**2<q
+                    <(Q('0.45292053714007857621203894912663764235')+Q('5e-33'))**2,
+                    'three-frame transfer')
+            require(count==32 and pair==(29,41) and
+                    Q('0.4529205371400785762120')**2 < q <
+                    Q('0.4529205371400785762121')**2,'three-frame maximum')
         if name in ('orbit7-68','orbit7-78','orbit7-80'):
             require(count==32 and pair==(17,57),'decimal maxima')
             require(Q('0.45254380912131574860034674650064571754')**2<q
@@ -52,6 +71,7 @@ def verify_coordinates():
     require({f.stem for f in data.glob('*.csv')}==
             set(fixed)|set(decimals)|set(quadratic.CASES),'unchecked coordinate list')
     exact80.check(data/'orbit7-80.csv')
+    exact80.check(data/'cells7-81.csv',81)
 
 
 def run_fan(file,name,nudge,counts,interval):
@@ -72,8 +92,16 @@ def main():
     if not unittest.TextTestRunner(verbosity=1).run(suite).wasSuccessful():
         raise SystemExit("adversarial controls failed")
     verify_coordinates()
+    trial_angles = degrees.run()
+    require(trial_angles['base7']==(Q('64.623066474847697'),Q('64.623066474847698'))
+            and trial_angles['orbit7-80']==(Q('63.092990390267759'),Q('63.092990390267760'))
+            and trial_angles['cells7-81']==(Q('63.068782450857115'),Q('63.068782450857116')),
+            'angle enclosures')
     trials.run()
+    controls.verify()
+    followup.verify()
     orthants.run()
+    block_group.run()
     incidence.run()
     printed.verify()
     curve.audit()
@@ -88,17 +116,25 @@ def main():
     v,w=transition.geometry(x)
     transition.insertion(Z,v,w)
     transition.analyze(Z,v,w,False,ROOT/'data/fans')
-    print('Certified the algebraic code, local bound and sharp transition.',flush=True)
+    centre,Y,links=cells81.check()
+    symmetry81.verify(centre,Y,links)
+    completion81.files()
+    completion81.audit(centre,Y)
+    print('Both algebraic codes, local bounds and completion thresholds verified.',flush=True)
     run_fan(ROOT/'data/orbit7-80.csv','orbit7-80',7,(10206,35721),
             ('0.47787155','0.47787197'))
     run_fan(ROOT/'data/candidate7-80.csv','candidate7-80',7,(10144,35504),
             ('0.47787322','0.47787363'))
     if a.references:
-        references.verify(a.references)
-        run_fan(a.references/'live-7-79.csv','live-7-79',7,(10230,35805),
+        seen=references.verify(a.references)
+        run_fan(seen['live-7-79'],'live-7-79',7,(10230,35805),
                 ('0.47633418','0.47633460'))
-        run_fan(a.references/'live-7-80.csv','live-7-80',0,(10068,35238),
-                ('0.47508855','0.47508856'))
+        if 'live-7-80' in seen:
+            run_fan(seen['live-7-80'],'live-7-80',0,(10068,35238),
+                    ('0.47508855','0.47508856'))
+        if 'late-7-80' in seen:
+            run_fan(seen['late-7-80'],'late-7-80',7,(10172,35602),
+                    ('0.47057239','0.47057276'))
     print('PASS')
 
 

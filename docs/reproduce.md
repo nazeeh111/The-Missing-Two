@@ -9,8 +9,11 @@ by its own positive length. No tolerance enters the angular comparisons.
 ```sh
 python3 -B check.py data/base7.csv 7 78 --equal 3/7
 python3 -B exact80.py
+python3 -B exact80.py --size 81
+python3 -B check.py data/cells7-81.csv 7 81 --bound 0.452920537141 --unit-tolerance 1e-28
 python3 -B check.py data/orbit7-80.csv 7 80 --bound 0.452543809122 --unit-tolerance 1e-28
 python3 -B quadratic.py
+python3 -B src/degrees.py
 python3 -B verify.py
 python3 -B package.py --check
 ```
@@ -21,18 +24,23 @@ python3 -B package.py --check
   before normalization.
 * `exact80.py` uses its own decimal parser, integer scaling and squared
   distances. It imports no project code. Its first argument may also be a
-  text file extracted from the table ZIP.
+  text file extracted from the table ZIP. Supply `--size 81` for the second file.
 * `quadratic.py` uses pairs of integers for a real quadratic field.
   Its `CASES` dictionary specifies file, size, dimension, radicand and
   exact squared maximum. A token `a:b` means a + b times the positive
   square root of that radicand. In `split8.csv`, for example, it is 3.
+* `src/degrees.py` uses rational enclosures for pi and cosine to
+  certify the angles in degrees. By default it checks the three stored
+  reference pairs. Pass `work/private` to check matching source files too.
 * `verify.py` also runs negative controls, recounts every coordinate
-  file, checks the finite geometric certificates and re-scores the 35
-  distinct exported optimization endpoints. The complete run performs
+  file and checks the finite geometric certificates. It audits 112 trials,
+  re-scores 35 original endpoints, 16 external solver outputs and 17
+  follow-up endpoints, and checks the polar refinement. Unchanged public
+  starts have hashes and scores only. The complete run performs
   millions of exact integer comparisons. Use `python3 -Bu verify.py` to
   follow progress. A successful run ends with `PASS`.
 * `package.py --check` compares the contents of the release archives with
-  the allowed inputs, audits the table file inside its ZIP and verifies
+  the allowed inputs, audits both table files inside the ZIP and verifies
   the release digests. It creates an isolated extraction under `work/`.
 
 ## Public comparison
@@ -50,7 +58,7 @@ python3 -Bu verify.py --references work/private
 The second command uses the same local files for two independent comparison
 tasks. It matches the 7-dimensional and 16-dimensional sign models to the
 public rows up to permutation, and compares normalized maxima for the new
-80 points and the specified reference. It also verifies the insertion
+80 and 81 against the available references. It also verifies the insertion
 bounds for the 79- and 80-point reference sets. See [the audit](history.md)
 and [comparison](comparison.md) for attribution and dates.
 
@@ -58,9 +66,18 @@ For a mirror of the raw inputs, use names of the form `live-7-80.csv`
 and set `--references` to its path. Canonical hashing trims outer whitespace
 per nonblank line, preserves all coordinate tokens and writes one LF per
 row. The table's 2024 archive identifies the dataset. The live files may
-differ from that snapshot.
+differ from that snapshot. The downloader recognizes two 80-point hashes
+and stores them as `live-7-80.csv` (initial) and `late-7-80.csv` (later).
+One is enough for an audit against that version. To verify both comparisons
+place both files in the same directory. A new download may supply just one.
+Both submitted codes and the stored scalar comparisons can be checked
+offline. Confirming that the witness rows belong to the original files
+requires those files.
 
 ## Construction, repair and proof
+
+See [repair examples](repairs.md) for the 76-to-78 rule and the
+arbitrary-dimensional search with required rows and certified exclusions.
 
 [The repair driver](../src/repair.py) accepts rational rows aligned with
 the specified coordinate frames. It removes positive scaling but preserves
@@ -72,6 +89,8 @@ that a case is undecided is a limitation of this routine.
 mkdir -p work
 python3 -B src/repair.py data/orbit7-78.csv 80 work/restored.csv
 cmp work/restored.csv data/orbit7-80.csv
+python3 -B src/repair.py data/cells7-78.csv 81 work/three-frames.csv
+cmp work/three-frames.csv data/cells7-81.csv
 python3 -B src/repair.py data/base8.csv 146 work/repaired.csv --move-axes
 python3 -B src/repair.py data/core16.csv 1056 work/completed.csv
 python3 -B check.py work/completed.csv 16 1056 --equal 3/7
@@ -91,9 +110,11 @@ python3 -B -c "from quadratic import check; print(len(check('work/repaired.csv',
 | --- | --- |
 | Fixed axes and binary neighbourhoods | `orthants.py` |
 | Missing signs | `erasures.py` uses clipping, `hyperplanes.py` reads the printed table and solves by direct intersection |
-| Sixteen-dimensional blocks | `incidence.py` checks the incidence argument, `printed.py` reads the printed lists |
+| Sixteen-dimensional blocks | `incidence.py` checks the incidence argument, `printed.py` reads the printed lists, `block_group.py` reproduces the symmetry calculation |
 | Algebraic core and twelve additions | `orbit.py`, `algebraic.py` |
-| Positive weights and local optimality | `rigidity.py` |
+| Three frames and a triangle | `cells81.py`, `data/parameters81.txt` at the project root |
+| Positive weights, symmetry and local optimality | `rigidity.py`, `symmetry81.py` |
+| Five caps for the 78-point component | `completion81.py` |
 | Thirteenth addition | `transition.py` uses the same cone indices with two different lists of vectors |
 | Fixed decimal input | `fan.py` verifies both orientation and integer normal equations |
 | Elementary global upper bound | `global_bound.py` |
@@ -103,17 +124,21 @@ Use them on a clean checkout to compare the regenerated formulas.
 
 ```sh
 python3 -B src/build.py
+python3 -B src/blockers.py
 python3 -B src/blocks.py
+python3 -B src/block_group.py
 python3 -B src/layers.py
 python3 -B src/algebraic.py --write
 python3 -B src/materialize.py --write
+python3 -B src/cells81.py --write
+python3 -B src/completion81.py --write
 git diff --exit-code -- data
 ```
 
 The algebraic solver uses a floating-point proposal converted to rationals
 before any proof step. It checks the residual exactly. The 32-place
 coordinate files are numerical presentations and are separately certified
-as rational directions. The paper's local bound concerns the exact core.
+as rational directions. The local bounds apply to the exact algebraic cores.
 
 ## Optional numerical experiments
 
@@ -133,7 +158,9 @@ python3 src/archive_runs.py --out work/rebuilt-results
 ```
 
 The first command checks its gradient and runs all 48 matched trials.
-It uses public files in `work/private/`. Without public files one can
+It uses public files in `work/private/`. The original 80-point control
+needs the initial Borisov file as `live-7-80.csv`. Do not silently substitute
+the later version for it. Without public files one can
 run `python3 src/benchmark.py --arms sobol split` or just the independent
 layer search. The two supplementary groups have their own score table.
 To reproduce the subsequent polishing and insertion experiments, run
@@ -142,6 +169,25 @@ To reproduce the subsequent polishing and insertion experiments, run
 python3 src/polish.py work/runs/7-public-7.csv work/runs/7-split-0.csv work/layer-runs/80-7.csv --out work/polished
 python3 src/holes.py work/private/live-7-79.csv --out work/from79.csv
 ```
+
+See [the external comparison](external.md) for the 16 runs of the
+published solver. To repeat the 81-point refinement and its 24 anneals,
+then the eight runs from the second 80-point reference, use
+
+```sh
+python3 src/polar.py
+python3 src/symmetric.py
+python3 src/polar_trials.py
+mkdir -p work/updated
+cp work/private/late-7-80.csv work/updated/live-7-80.csv
+python3 src/benchmark.py --arms public --dimensions 7 --public work/updated --out work/updated-runs
+python3 src/followup.py --work work --out work/rebuilt-followup
+```
+
+The last command expects the reported pattern of exported trials, including
+the improvement at seed 2 of the second 80-point reference. Other numerical
+trajectories can fail this regression check. To verify only the stored
+follow-up evidence, use `python3 src/followup.py`.
 
 Polishing, selecting cone indices and solving the polynomial system all
 occur outside the matched budget. For example, to regenerate and immediately

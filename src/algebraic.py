@@ -113,10 +113,11 @@ def inverse_proposal(j):
     return [[round(D*x) for x in r[n:]] for r in a]
 
 
-def isolate(f,rebuild=False):
-    x=[int(Q(v.strip())*S) for v in START.split(',')]
-    require(len(x)==N,'parameter count')
-    deriv=[[p.derivative(j) for j in range(N)] for p in f]
+def isolate(f,rebuild=False,seed=START,filename='parameters.txt'):
+    size=len(f)
+    x=[int(Q(v.strip())*S) for v in seed.split(',')]
+    require(len(x)==size,'parameter count')
+    deriv=[[p.derivative(j) for j in range(size)] for p in f]
     def jac(z):
         return [[p.value(z,3) for p in row] for row in deriv]
     B=inverse_proposal(jac(x))
@@ -125,9 +126,9 @@ def isolate(f,rebuild=False):
             y=[p.value(x) for p in f]
             x=[a-round(Q(inner(u,y),D*S**3)) for a,u in zip(x,B)]
     else:
-        path=Path(__file__).resolve().parents[1]/'data/parameters.txt'
+        path=Path(__file__).resolve().parents[1]/'data'/filename
         digits=[Q(v)*S for v in path.read_text().splitlines()]
-        require(len(digits)==N and all(v.denominator==1 for v in digits),'rational center')
+        require(len(digits)==size and all(v.denominator==1 for v in digits),'rational center')
         x=[int(v) for v in digits]
     require(max(map(abs,x))<S,'unit box')
     require(max(p.weight() for p in f)<=100,'coefficient sum')

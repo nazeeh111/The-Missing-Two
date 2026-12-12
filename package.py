@@ -21,18 +21,25 @@ TABLE = DEST/'table-upload.zip'
 PDF = ROOT/'output/pdf/paper.pdf'
 DIGESTS = DEST/'SHA256SUMS'
 EPOCH = 1797076800
-TITLE = 'Completion thresholds for spherical codes containing even sign vectors'
 
 # Keep this explicit. Do not traverse work directories or user-provided downloads.
-TEX = 'main parity orthants erasures curve blocks numerical witness scores rigidity transition'
-PROGRAMS = ('algebraic archive_runs benchmark blocks build curve erasures explore fan '
-            'global_bound holes hyperplanes incidence layers materialize orbit orthants '
-            'polish printed references repair rigidity score transition trials')
-DATA = ('axes16 base6 base7 base8 candidate7-80 core16 cycle6 cycle7 cycle8 fixed7 '
+TEX = 'main parity orthants erasures curve blocks numerical witness scores rigidity transition cells fivecaps repairs'
+PROGRAMS = ('algebraic archive_runs benchmark block_group blockers blocks build cells81 completion81 controls curve degrees erasures explore fan '
+            'followup global_bound holes hyperplanes incidence layers materialize orbit orthants '
+            'polar polar_trials polish printed references repair rigidity score symmetric symmetry81 transition trials tuned')
+DATA = ('cells7-78 cells7-81 cells7-82 cells7-83 '
+        'belt2 belt3 belt2-repaired belt3-repaired blocked7-76 repair7-77 repair7-78 '
+        'axes16 base6 base7 base8 candidate7-80 core16 cycle6 cycle7 cycle8 fixed7 '
         'insert7-80 layer-search7-80 layers80 layers81 orbit7-68 orbit7-78 orbit7-80 '
         'orbit7-81 released7-80 roots8 split6 split7 split8 triples16')
-FANS = 'candidate7-80 live-7-79 live-7-80 orbit7-80 transition'
-RESULTS = 'trials supplementary history 7-80-public 7-80-sobol 7-80-split 8-146-sobol'
+FANS = 'cells late-7-80 candidate7-80 live-7-79 live-7-80 orbit7-80 transition'
+RESULTS = ('trials supplementary history 7-80-public 7-80-sobol 7-80-split 8-146-sobol '
+           'reference-pairs followup followup-trace tuned tuned-trace '
+           'polish/layers polish/public polish/polar polish/endpoint')
+ENTRIES = {
+    80: ('data/orbit7-80.csv',4525438091213157486003,(17,57)),
+    81: ('data/cells7-81.csv',4529205371400785762120,(25,43)),
+}
 
 
 def raw(rel):
@@ -45,8 +52,11 @@ def raw(rel):
 def payload():
     contents = {n+'.tex':raw(f'paper/{n}.tex') for n in TEX.split()}
     contents['anc/README.txt'] = raw('submission/ancillary.txt')
-    fixed = ['check.py','quadratic.py','exact80.py','verify.py',
-             'tests/test_checks.py','data/parameters.txt']
+    fixed = ['check.py','edits.py','quadratic.py','exact80.py','verify.py',
+             'tests/test_checks.py','data/parameters.txt','data/parameters81.txt']
+    fixed.extend(f'results/tuned/{d}-{i}.csv' for d in (7,8) for i in range(8))
+    fixed.extend(f'results/followup/{a}-{i}.csv' for a in ('layers','polar') for i in range(8))
+    fixed.append('results/followup/refresh-2.csv')
     for group, prefix, suffix in ((PROGRAMS,'src/','.py'),(DATA,'data/','.csv'),
                                    (RESULTS,'results/','.csv')):
         fixed.extend(prefix+n+suffix for n in group.split())
@@ -80,17 +90,19 @@ def source(files):
 
 
 def coordinates():
-    rows = raw('data/orbit7-80.csv')
-    lines = rows.decode('ascii').splitlines()
-    if len(lines)!=80 or any(len(line.split(','))!=7 or
-            not all(re.fullmatch(r'-?\d\.\d{32}',v) for v in line.split(',')) for line in lines):
-        raise ValueError('table input')
     out = BytesIO()
     with zipfile.ZipFile(out,'w') as z:
-        info = zipfile.ZipInfo('7-80.txt',(2026,12,12,12,0,0))
-        info.external_attr = 0o100644 << 16
-        info.create_system = 3
-        z.writestr(info,rows,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+        for size,(source_name,_,_) in ENTRIES.items():
+            rows=raw(source_name)
+            lines=rows.decode('ascii').splitlines()
+            if len(lines)!=size or any(len(line.split(','))!=7 or
+                    not all(re.fullmatch(r'-?\d\.\d{32}',v) for v in line.split(','))
+                    for line in lines):
+                raise ValueError('table input')
+            info=zipfile.ZipInfo(f'7-{size}.txt',(2026,12,12,12,0,0))
+            info.external_attr=0o100644 << 16
+            info.create_system=3
+            z.writestr(info,rows,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
     return out.getvalue()
 
 
@@ -106,16 +118,17 @@ def unpack(files, directory):
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(tar.extractfile(entry).read())
     with zipfile.ZipFile(TABLE) as z:
-        if z.namelist()!=['7-80.txt']:
+        if z.namelist()!=[f'7-{n}.txt' for n in ENTRIES]:
             raise ValueError('table archive inventory')
-        data = z.read('7-80.txt')
-        if data!=files['anc/data/orbit7-80.csv']:
-            raise ValueError('coordinate mismatch')
-        path=directory/'7-80.txt'
-        path.write_bytes(data)
-        lo,hi,pair = verify_table(path)
-        if (lo,hi,pair)!=(4525438091213157486003,4525438091213157486004,(17,57)):
-            raise ValueError('uploaded score')
+        for size,(source_name,lower,pair) in ENTRIES.items():
+            filename=f'7-{size}.txt'
+            data=z.read(filename)
+            if data!=files['anc/'+source_name]:
+                raise ValueError('coordinate mismatch')
+            path=directory/filename
+            path.write_bytes(data)
+            if verify_table(path,size)!=(lower,lower+1,pair):
+                raise ValueError('uploaded score')
 
 
 def compile_paper(directory):
@@ -160,7 +173,7 @@ def main():
         else:
             PDF.parent.mkdir(parents=True,exist_ok=True)
             PDF.write_bytes(data)
-    targets=[PDF,ARCHIVE,TABLE,DEST/'reference.txt',ROOT/'data/orbit7-80.csv']
+    targets=[PDF,ARCHIVE,TABLE,DEST/'reference.txt']+[ROOT/v[0] for v in ENTRIES.values()]
     manifest=''.join(sha256(f.read_bytes()).hexdigest()+'  '+str(f.relative_to(ROOT))+'\n'
                      for f in targets)
     if not args.check:

@@ -23,6 +23,65 @@ affinely independent. In a nontrivial affine dependence, moving
 negative terms to the other side would give two positive sums with a
 negative mutual product representing the same vector. Thus $m\le16$.
 
+\subsection{Recovering the supports from the code}
+There is an intrinsic way to recognize the coordinate axes, even
+when only the sign blocks are given. It also distinguishes choices
+of parity that merely reorient the coordinates.
+
+\begin{proposition}\label{prop:moment}
+Suppose $3\le k\le n$ is odd, the supports cover all pairs of coordinates
+and two different supports intersect in at most $k-3$ coordinates.
+Put either full parity class on each support. Any orthogonal
+equivalence between two such codes of the same parameters is a
+signed coordinate permutation taking one support system to the other.
+\end{proposition}
+\begin{proof}
+For the resulting code $X$, form its moment polynomial
+\[
+ F(z)=\sum_{x\in X}(x\cdot z)^k
+ =\frac{2^{k-1}k!}{k^{k/2}}
+   \sum_B\epsilon_B\prod_{j\in B}z_j ,
+\]
+where $\epsilon_B=\pm1$ is the prescribed product of signs.
+Indeed changing any pair of signs cancels monomials whose two
+exponents differ in parity. All exponents must be odd because the
+degree is odd, so all are one. The second directional derivative
+$D_y^2 F$ vanishes identically exactly when $y_i y_j=0$ for every
+pair on a common support. The monomials left by deleting two
+indices are distinct even across blocks, by the intersection
+hypothesis. Pair coverage now recovers the union of the coordinate
+lines. Orthogonal equivalence preserves this intrinsic set.
+\end{proof}
+
+For our cyclic system every pair occurs on two or three supports.
+The 16 by 16 incidence matrix is invertible over $\mathbb F_2$.
+Indeed its circulant symbol $\sum_{j\in S}X^j$ is nonzero at one,
+and $X^{16}-1=(X+1)^{16}$ in that field. Thus any parity choices
+are equivalent by a unique set of coordinate sign changes, and no
+nontrivial sign change alone preserves the original code.
+
+The remaining symmetries are exactly the sixteen cyclic shifts.
+Here is a short enumeration, implemented in \texttt{block\_group.py}.
+Join blocks meeting in two positions. The two components, indexed
+by the parity of the shifts, are 8-cycles with opposite vertices
+joined. On this graph a cycle edge lies in one 4-cycle and an
+opposite edge in two, by listing the four successive vertices.
+Hence an automorphism acts on each cycle by a rotation or reflection
+and may exchange the two components. Of the $2\cdot16^2=512$
+permutations, exactly the shifts preserve the column set
+$\{j-S:j\in\mathbb Z/16\}$. To reproduce this last test, send
+$2i+r$ to $2(\epsilon_r i+b_r)+(r+f\bmod 2)$ modulo 16 for
+$r=0,1$, taking both signs independently, $b_r=0,\ldots,7$ and
+$f=0,1$. Compare the 16 image sets with the original column set.
+Since the columns are distinct this also determines the action on
+coordinates.
+
+The active pairs of $K$ at $3/7$ number
+$16\cdot672+96\cdot512=59904$. Indeed a pair of supports meeting
+in three positions gives $64\cdot8$ pairs agreeing there. All
+axis insertions have strict slack at this parameter.
+
+\subsection{The completion curve}
 \begin{theorem}\label{thm:cyclic}
 The completion capacity of $K$ satisfies
 \[

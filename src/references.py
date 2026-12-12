@@ -1,6 +1,7 @@
 """Recover and check the public coordinate snapshot without redistributing it."""
 from argparse import ArgumentParser
 from fractions import Fraction
+import csv
 from hashlib import sha256
 from pathlib import Path
 from urllib.request import urlopen
@@ -27,37 +28,104 @@ def normalize(data):
     return b''.join(row.strip()+b'\n' for row in data.splitlines() if row.strip())
 
 
+LATER = '10aa230cc564b09f98ca1b0e5ec68955c843d8b031f2b98dc51ea7c511263862'
+WITNESSES = {
+    'live-7-80': (80,FILES[7,80],(58,59),'0.4526511531013477359859'),
+    'late-7-80': (80,LATER,(35,67),'0.4526313466696964108069'),
+    'live-7-81': (81,FILES[7,81],(1,77),'0.4529374953062866657356')}
+CANDIDATES = {80:'orbit7-80',81:'cells7-81'}
+
+
+def scalar_checks():
+    """Check the reported lower witnesses. Only a full audit ties them to a download."""
+    with (ROOT/'results/reference-pairs.csv').open(encoding='ascii') as f:
+        rows=list(csv.DictReader(f))
+    if [r['input'] for r in rows]!=list(WITNESSES):
+        raise ValueError('witness inventory')
+    found={}
+    for r in rows:
+        name=r['input']
+        n,sha,pair,lower=WITNESSES[name]
+        a,b,dot,scale=[int(r[k]) for k in ('norm_i_squared','norm_j_squared','dot','scale')]
+        if (dot<=0 or scale<=0 or r['sha256']!=sha or (int(r['i']),int(r['j']))!=pair or
+                max(abs(a-scale**2),abs(b-scale**2))*10**14>scale**2):
+            raise ValueError('reference scalar data')
+        key=Fraction(dot*dot,a*b)
+        core=inspect(ROOT/'data'/(CANDIDATES[n]+'.csv'),7,n,Fraction(1,10**28))[0]
+        if not (decimal(enclosure(key)[0])==lower and core<key):
+            raise ValueError('comparison')
+        found[name]=key
+    print('All three reported reference-pair lower bounds exceed the submitted maxima.')
+    return found
+
+
+def match_witness(name,raw):
+    with (ROOT/'results/reference-pairs.csv').open(encoding='ascii') as f:
+        row=next(r for r in csv.DictReader(f) if r['input']==name)
+    # Each witness has a scale common to its two rows, not necessarily to the file.
+    scale=int(row['scale'])
+    lines=raw.decode('ascii').splitlines()
+    u,v=([Fraction(t)*scale for t in lines[int(row[k])-1].split(',')] for k in ('i','j'))
+    if not all(t.denominator==1 for t in u+v):
+        raise ValueError('witness scale')
+    for a,b,field in ((u,u,'norm_i_squared'),(v,v,'norm_j_squared'),(u,v,'dot')):
+        if sum(x*y for x,y in zip(a,b))!=int(row[field]):
+            raise ValueError('witness mismatch in '+field)
+
+
+def local_files(folder,d,n):
+    f=folder/f'live-{d}-{n}.csv'
+    if (d,n)==(7,80):
+        paths=[path for path in (f,folder/'late-7-80.csv') if path.is_file()]
+        if paths:
+            return paths
+    return [f]
+
+
 def verify(folder,fetch=False,only80=False):
+    keys=scalar_checks()
+    verified={}
     for (d,n),sha in FILES.items():
         if only80 and (d,n)!=(7,80):
             continue
-        f=folder/f'live-{d}-{n}.csv'
         url=f'https://spherical-codes.org/data/{d}/{n}'
+        names={sha:f'live-{d}-{n}'}
+        if (d,n)==(7,80):
+            names[LATER]='late-7-80'
         if fetch:
-            with urlopen(url, timeout=90) as stream:
+            with urlopen(url,timeout=90) as stream:
                 raw=normalize(stream.read(2000000))
-        else:
-            raw=normalize(f.read_bytes())
-        if sha256(raw).hexdigest()!=sha:
-            raise SystemExit(f'{url} changed or unavailable. Keep the pinned version separate.')
-        if fetch:
+            name=names.get(sha256(raw).hexdigest())
+            if not name:
+                raise SystemExit(f'{url} changed or unavailable. No new file accepted.')
             folder.mkdir(exist_ok=True,parents=True)
+            f=folder/(name+'.csv')
             if not f.exists():
                 f.write_bytes(raw)
             elif normalize(f.read_bytes())!=raw:
                 raise SystemExit(f'will not overwrite a different file at {f}')
-        exact={(7,78):'base7',(16,1024):'core16'}.get((d,n))
-        key,hits,pair=inspect(f,d,n,None if exact else Fraction(1,10**14))
-        if exact:
-            generated=ROOT/'data'/(exact+'.csv')
-            if sorted(raw.splitlines())!=sorted(generated.read_bytes().splitlines()) or key!=Fraction(9,49):
-                raise ArithmeticError('formula and public file differ')
-        print(d,n,*(decimal(q) for q in enclosure(key)),hits,pair,flush=True)
-        if (d,n)==(7,80):
-            candidate=inspect(ROOT/'data/orbit7-80.csv',7,80,Fraction(1,10**14))[0]
-            if not candidate<key:
-                raise ArithmeticError('no strict improvement')
-            print('strict improvement confirmed against',sha,flush=True)
+        for f in local_files(folder,d,n):
+            raw=normalize(f.read_bytes())
+            digest=sha256(raw).hexdigest()
+            name=names.get(digest)
+            if not name:
+                raise SystemExit(f'{f} is not one of the pinned downloads for {url}')
+            exact={(7,78):'base7',(16,1024):'core16'}.get((d,n))
+            key,hits,pair=inspect(f,d,n,None if exact else Fraction(1,10**14))
+            if exact:
+                generated=ROOT/'data'/(exact+'.csv')
+                if sorted(raw.splitlines())!=sorted(generated.read_bytes().splitlines()) or key!=Fraction(9,49):
+                    raise ArithmeticError('formula and public file differ')
+            print(name,*(decimal(q) for q in enclosure(key)),hits,pair,flush=True)
+            if name in keys:
+                match_witness(name,raw)
+                if key!=keys[name] or pair!=WITNESSES[name][2]:
+                    raise ArithmeticError('download and stored witness differ')
+                print('strict improvement confirmed against',digest,flush=True)
+            verified[name]=f
+    if (7,80) in FILES and not {'live-7-80','late-7-80'}<=set(verified):
+        print('Only the available 80-point snapshot was audited in full.')
+    return verified
 
 
 if __name__=='__main__':

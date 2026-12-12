@@ -1,0 +1,140 @@
+\section{Two completion thresholds for the three frames}
+\label{sec:five}
+
+The 78 active rows in the second construction have an exact
+completion curve on an interval. The same formula works for nearby
+choices of the parameters, without the nine contact equations.
+In this section $Y$ denotes just the five sets in \eqref{eq:frames}.
+
+\begin{theorem}\label{thm:fivecaps}
+Vary the twelve parameters other than $t$ by at most $10^{-4}$
+each from the zero in Theorem~\ref{thm:eightyone}, subject to
+the four norm equations. Set
+\[
+ \lambda=\sqrt{x^2+y^2},\qquad
+ z_0=\frac{\lambda}{\sqrt{\lambda^2+(b-d)^2}},\qquad
+ \beta=-d z_0 .
+\]
+Then
+\[
+ M_Y(s)=
+ \begin{cases}
+  81,&\mu(Y)\le s<a,\\
+  82,&a\le s<\beta,\\
+  83,&\beta\le s\le0.54.
+ \end{cases}
+\]
+At the selected algebraic zero the thresholds are
+$a=0.5201545118392913\ldots$ and
+$\beta=0.5257906978676450\ldots$.
+\end{theorem}
+
+\begin{proof}[Attainment]
+The norm equations keep all vectors on the sphere. From the formulas
+each point of $Y$ changes by at most $4\cdot10^{-4}$ in Euclidean
+norm. For example, the two entries in a nonzero axis block of
+$L(x,y)v$ each change by at most $2\cdot10^{-4}$, and the
+middle two coordinates of any shell by at most $2\cdot10^{-4}/\sqrt3$
+in norm. Hence $0.452<\mu(Y)<0.454$, and the three directions
+$(0^4,u_j,0)$ still fit. Indeed the lower bound uses the contact
+$4h^2/3+a^2$ and its variation at most
+$(8\cdot0.370/3+2\cdot0.521)10^{-4}$.
+At $a$ insert $e_7$, which has this maximum product against $Y$.
+
+Write $q_0=\sqrt{1-z_0^2}$. The root box and parameter tolerances give
+\[
+ \begin{gathered}
+ 0.520<a<0.521,\quad 0.517<-b<0.518,\quad
+ 0.525<-d<0.526,\quad |c|<0.05,\\
+ 0.52<\lambda<0.53,\quad 0.368<p<0.369,\quad
+ 0.736<r<0.737,\quad z_0>0.9998,\quad q_0<0.02 .
+ \end{gathered}
+\]
+In particular $a<\beta<0.54$. At $\beta$ also insert
+\[
+ \big(q_0 L(x,y)(e_1+e_2)/(2\lambda),\,0^2,\,-z_0\big).
+\]
+The orthogonal part of $L(x,y)$ sends $(e_1+e_2)/\sqrt2$ to the horizontal
+unit direction used. The maximum product of
+$(e_1+e_2)/\sqrt2$ with the three frames together is $1/\sqrt2$.
+The largest product with the second shell is thus
+$-b z_0+\lambda q_0=-d z_0$. The triangle $T(r,d)$ also gives $\beta$.
+The other three sets give at most $q_0+0.05$, and all four
+previous additions are compatible.
+\end{proof}
+
+\subsection{A uniform cover}
+A unit candidate has the form $(\xi,\eta,z)$ in the three coordinate spaces.
+We claim that if its products against $Y$ are at most $0.54$,
+it satisfies at least one of
+\begin{equation}\label{eq:caps}
+ u_j\cdot\eta>0.878\quad(j=0,\pm1),\qquad z>0.92,\qquad -z>0.95 .
+\end{equation}
+Each cap contains at most one member of any feasible completion, since
+$2(0.878)^2-1>0.54$.
+
+To prove the claim, take the following 83 rationally approximated
+vectors, where $Y^*$ is the original algebraic component:
+\[
+ Y_i^*/0.5405,\qquad (0^4,u_j,0)/0.8781,\qquad
+ e_7/0.9201,\qquad -e_7/0.9501.
+\]
+Use the rows rounded to twelve places before division, then round
+again and perturb by at most $10^{-8}$ per coordinate as specified
+in \texttt{completion81.py}. The error in each scaled vector
+is below $10^{-6}$. If no cap in \eqref{eq:caps} applied, every
+product with these approximations would be below one, since the
+products with $Y^*$ are at most $0.5404$. Yet the cone certificate
+\texttt{cells} has 12716 nonsingular cones and 44506 paired facets.
+For the unnormalized rows, solving as in \eqref{eq:polar} gives
+$1/\|z_I\|>1.0037$ for every cone. This proves the claim.
+
+\begin{proof}[Upper bounds in Theorem~\ref{thm:fivecaps}]
+We determine when the two caps at the poles become available.
+For the positive pole, project the first shell and $T(2h,a)$ onto
+the first six coordinates. Their 27 projections have common norm
+$R=\sqrt{1-a^2}$, mean zero and mean outer product $(R^2/6)I$.
+Indeed each frame consists of a signed orthonormal basis, the
+three $u_j$ sum to zero with $\sum_j u_j u_j^{\mathsf T}=(3/2)I$,
+and the sums of the outer products in both blocks are $24h^2 I$.
+For a unit direction in this space let $H$ be the largest of the
+27 scalar products. Each product $q$ lies in $[-R,H]$. Averaging
+$(H-q)(q+R)\ge0$ gives $H\ge R/6$. A candidate with $z>0.92$
+therefore has a product at least
+\[
+ az+\tfrac16 R\sqrt{1-z^2}\ge a,
+\]
+with equality only at $z=1$. The last step uses
+$R^2(1+z)>36a^2(1-z)$.
+
+For the negative pole use $z$ for the positive magnitude of the
+last coordinate, so the candidate is $(\xi,\eta,-z)$ with $z>0.95$.
+Put $V=\|\xi\|$, $P=\|\eta\|$. The triangle $T(r,d)$ forces a product
+at least $-dz+rP/\sqrt3$, since one of three equilateral
+directions makes angle at most $60^\circ$ with any nonzero $\eta$.
+If every product is at most $\beta$, this gives
+\[
+ z\le z_0,\qquad P\le\frac54(z_0-z).
+\]
+The second shell forces a product at least
+\[
+ -bz+\lambda V-2pP/\sqrt3 .
+\]
+Indeed for any unit vector $f$ in the first four coordinates,
+the largest projection on the three frames is
+$\max(\|f\|_\infty,\|f\|_1/2)\ge1/\sqrt2$, using
+$\|f\|_\infty\|f\|_1\ge1$. Rotate $f$ by the inverse of the
+orthogonal part of the shell matrix to apply the same estimate.
+
+If $z<z_0$, then
+\[
+ V-q_0=\frac{(z_0-z)(z_0+z)-P^2}{V+q_0}>5(z_0-z).
+\]
+For this use $V\le\sqrt{1-0.95^2}$, $q_0<0.02$ and
+$P^2\le(5/4)^2(0.05)(z_0-z)$. The second-shell bound would
+exceed $-bz_0+\lambda q_0=\beta$ because
+$5(0.52)>0.518+(5/4)(0.43)$ and $2p/\sqrt3<0.43$.
+Thus only $z=z_0$, $P=0$ is possible at or below $\beta$ in
+this cap, and the triangle already forces $\beta$. The five
+cap bounds now match all the constructions.
+\end{proof}

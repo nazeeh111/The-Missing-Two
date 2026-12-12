@@ -1,42 +1,54 @@
-Verification files for Completion thresholds for spherical codes
-containing even sign vectors
+Verification files for Completion thresholds and repairs of spherical codes
 
-Use Python 3.10 or later. Run these commands in the directory containing
-this file, keeping the TeX files in the parent directory.
+Use Python 3.10 or later in the directory containing this file. Keep the
+TeX files in the parent directory for checking the printed tables.
 
     python3 exact80.py
+    python3 exact80.py --size 81
     python3 check.py data/base7.csv 7 78 --equal 3/7
     python3 check.py data/orbit7-80.csv 7 80 --bound 0.452543809122 --unit-tolerance 1e-28
+    python3 check.py data/cells7-81.csv 7 81 --bound 0.452920537141 --unit-tolerance 1e-28
+    python3 src/degrees.py
     python3 verify.py
 
-No package installation, network access, floating-point optimizer or
-external convex hull calculation is required for these checks.
+No package installation, network connection, external hull program or
+numerical optimizer is required for these checks. The complete audit
+can take a few minutes.
 
-The coordinates have one vector per line. Each vector is divided by
-its own positive length. Files containing a colon use a:b for a+b sqrt(D).
-The integer D and the target squared cosine for each such file are in
-quadratic.py. Decimal tokens are exact rational numbers. The decimal
-directions are distinct from the exact root in the paper. Their bound
-is verified independently by exact80.py.
+Each listed vector is divided by its own positive length. A token a:b
+denotes a+b sqrt(D). The integer D and exact squared maximum for each
+file with such tokens appear in quadratic.py. Decimal tokens are exact
+rational numbers. The two submissions are the files orbit7-80.csv and
+cells7-81.csv. The file orbit7-81.csv is the earlier witness with the
+68-point component fixed. The existence and local optimality theorems
+use the algebraic roots specified in parameters.txt and parameters81.txt.
 
-The data directory contains the coordinates and the rational centre of
-the root box. Its fans directory contains plain text cone lists in
-one-based indexing. The same transition list is tested separately against
-both weighted systems. The src directory has the proof computations,
-formula generators and optional search programs. Only numerical search
-and generation of new cone indices require NumPy and SciPy.
+The data directory contains the coordinates and the cone lists. The
+lists in data/fans use one-based indices. One transition list is checked
+with two sets of scaled vectors. The src directory contains the proof
+computations, formula generators and optional search programs.
 
-The results directory contains scores, performance observations and
-the 35 distinct releasable solver endpoints. An endpoint marked reference
-is a re-normalized public start. Its unmodified input is identified by URL
-and digest in src/references.py. The original downloads are excluded.
-The history lists each anneal's incumbent and cumulative evaluation count.
-The file and digest fields refer to the final saved endpoint for that run.
+Run edits.py with --help for arbitrary rational inputs. To restore
+two obstructed vacancies at the original seven-dimensional angle, use
 
-To audit the comparison while the original files remain available, run
+    python3 src/repair.py data/blocked7-76.csv 78 fixed.csv --move-neighbors
+    python3 check.py fixed.csv 7 78 --equal 3/7
+
+The results directory contains the initial and supplementary trials,
+the published-solver control, the follow-up comparisons and their
+exported endpoints. The endpoint field 'reference' means a float64
+normalization of an existing public input, omitted from this distribution.
+The initial, tuned and follow-up runs have separate tables. Numerical
+experiments require NumPy and SciPy. The optional published-solver control
+also needs the external checkout identified in src/tuned.py.
+
+The file results/reference-pairs.csv records derived scalar witnesses
+for the three dated comparisons. For a full audit against the sources,
+while the individual snapshots remain available, run
 
     python3 src/references.py --fetch
     python3 verify.py --references work/private
 
-If the upstream files change, the digest test stops. The existence proof,
-local optimality bound and sharp threshold are independent of these files.
+The checker accepts either pinned 80-point file and can audit both
+together. It rejects unknown downloads. Missing old files do not affect
+the independent existence or completion proofs.
