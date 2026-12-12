@@ -22,11 +22,13 @@
 We ask how many points can be added to a spherical code and how
 many old points must move to preserve the minimum angle. In
 dimension seven the 64 even signs admit exactly 14 additions
-at cosine $3/7$. This capacity doubles at $\sqrt{13}/7$.
+at cosine $3/7$. Exactly 28 additions fit at $\sqrt{13}/7$.
 Any enlargement of the classical 78-point configuration at its
 original angle must displace a signed axis and at least eleven
-signs, ten in a connected set. Reaching 80 requires at least
-fifteen changes. If all missing signs agree on two coordinates,
+signs, ten in a connected set. Reaching 79 or 80 points costs
+at least 14 or 16 changes, respectively. In the latter case
+at least 13 old directions have no representative within chord
+distance $1/14336$. If all missing signs agree on two coordinates,
 every 78-point completion restores all of them.
 With the axes retained we reduce real completions of
 arbitrary sign subsets to bipartite matching. We also give a minimum-cost
@@ -121,6 +123,8 @@ prove local optimality and two further sharp thresholds.
 Section~\ref{sec:repair} uses conflicts with existing
 points to find a least-cost repair. Its last part gives a search
 method and a finite stopping certificate in arbitrary dimension.
+Section~\ref{sec:remaining} gives unrestricted bounds and returns
+to the cost question using weighted harmonic sums.
 
 The companion files include the small integer checker
 \texttt{exact80.py}. The coordinate lists have no headers.
@@ -134,6 +138,7 @@ are separate.
 \input{erasures}
 \input{ten}
 \input{face16}
+\input{displacement}
 \input{curve}
 \input{blocks}
 \input{numerical}
@@ -143,7 +148,7 @@ are separate.
 \input{fivecaps}
 \input{repairs}
 
-\section{The remaining gap}\label{sec:remaining}
+\section{Global bounds and the cost of repair}\label{sec:remaining}
 
 A simple global bound illustrates the distinction between completion
 and unrestricted packing. Let $A(7,s)$ denote the maximum number of
@@ -180,16 +185,17 @@ $N\le1469188900/16739727<88$.
 \input{retained}
 
 \subsection{What remains open}
-An enlargement at the original angle must break a connected part
-of the contact graph described in Theorem~\ref{thm:erasures}.
-At least eleven signs and one axis must move, by
-Theorems~\ref{thm:ten} and~\ref{thm:axesfixed}. At size 80 at
-least fifteen changes are necessary by Theorem~\ref{thm:weighted}.
-We have no proof of sufficiency at either count. The missing signs cannot all
-agree in two positions, by Theorem~\ref{thm:face16}. Both intervals
-in Theorem~\ref{thm:sizebounds} contain $3/7$.
-Larger connected replacements can change all
-coordinates, as can codes with no embedded copy of the sign set.
+Theorems~\ref{thm:global} and~\ref{thm:sizebounds} leave open
+whether 79 or 80 points can attain $3/7$. Theorem~\ref{thm:weighted}
+gives necessary costs of 14 and 16 for these two targets.
+For an 80-point repair with exactly 16 losses, the only possible
+counts of missing signed axes and signs are $(3,13)$, $(4,12)$
+and $(5,11)$. None is proved feasible. At least ten of the
+missing signs must be connected by Theorem~\ref{thm:erasures},
+and the omissions cannot all agree in two positions by
+Theorem~\ref{thm:face16}. The replacements may otherwise use
+all seven coordinates. Codes retaining no part of $C_7$ are also
+possible search targets.
 The hypotheses of the sixteen-dimensional theorem likewise fix the
 block supports and a full parity class on each. Different supports,
 partial blocks and collective deformations remain outside that theorem.

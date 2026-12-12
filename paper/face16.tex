@@ -100,7 +100,7 @@ Since $S^2=14-2\|z\|^2-D^2$, this gives
 The last line excludes $8/5\le D\le3$, since $5S+3D>2\sqrt{85}$
 at both ends using this lower bound, and its square root is concave.
 By the same concavity on each interval, $S\ge L(D)$, where $L$ is
-the polygonal line through the following points $(D,S)$:
+the polygonal line through the points $(D,S)$ given by
 \begin{equation}\label{eq:svertices}
  (0,2),\qquad (1.2,2.70),\qquad(1.4,2.63),\qquad(1.6,2.74).
 \end{equation}
@@ -118,7 +118,7 @@ every other remaining point. Indeed
 \]
 For $W>0$ write $v=z/\|z\|$. Call a point exceptional if $D\ge1.2$,
 and distinguish its two possible types according to the sign of
-$a-b$. We claim the following bounds on $u=v\cdot v'$:
+$a-b$. The table gives upper bounds on $u=v\cdot v'$.
 \begin{center}
 \begin{tabular}{@{}lr@{}}
 \toprule
@@ -143,8 +143,8 @@ strictly above. On substituting $S=L(D)$ and $S'=L(D')$ use
 separate concavity again on each segment, now in $D,D'$. For
 clarity the entries below bound
 $(6-SS'+DD')/\sqrt{WW'}$ at the four vertices
-of \eqref{eq:svertices} in order, by squaring when the numerator
-is positive:
+of \eqref{eq:svertices} in order. For positive numerators
+one can compare squares.
 \[
  \begin{pmatrix}
  0.200 &0.083&0.104&0.083\\
@@ -198,8 +198,9 @@ minimum number of other points to displace to reach 78, with
 these 48 words fixed, equals the number of points outside $H_7$
 incompatible with some sign in $F$.
 
-In particular retain the 48 words outside the $(+,+)$ face and the
-normalization of $(L,1,1,1,1,1,1)$ for $L\ge30$. The capacity is
+For example, keep the 48 words outside the $(+,+)$ face and add
+the unit vector parallel to $(L,1,1,1,1,1,1)$, $L\ge30$, with
+positive first coordinate. The capacity is
 77 for $30\le L<21+6\sqrt{15}$ and 78 for $L\ge21+6\sqrt{15}$.
 In the first interval reaching 78 costs exactly one change, even
 when every point is free to move.
@@ -254,3 +255,19 @@ uniqueness. Projection of any one recognized rational sign row
 onto the seven axes gives a common rational scale for the frame.
 The repair in this frame can then be transported back to the
 original coordinates.
+
+For an arbitrary set of 48 signs, four occurrences in the
+difference test suffice to recover the true axes among the
+candidates. Pad the omissions to 16 if necessary and fix $i$.
+For each $j\ne i$ the two root lines through $i,j$ correspond to
+the two values of the relative sign $p_i p_j$. If fewer than
+four of the original 16 pairs survive on one line, at least
+13 omissions have that relative sign. Were this to happen for
+every $j$, the 16 relative six-bit strings would have total
+Hamming distance at most $6\cdot3=18$ from their majority
+word. They are distinct, since on seven coordinates a word and
+its negative have different parities. Their total distance
+must be at least $6+9\cdot2=24$. Thus for some $j$ both root
+lines survive at least four times. For any third index at
+least one of its two lines with $i$ survives at least eight
+times, giving the same rational bisector construction.

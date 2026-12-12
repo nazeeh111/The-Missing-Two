@@ -113,7 +113,7 @@ def needed(old,pinned,parity):
     return max(11-len(universe-old),min(lower)) if lower else None
 
 
-def partial(rows):
+def partial(rows,roots=False):
     """Recognize six axis lines using the 48 or more visible signs."""
     if len(rows)<48:
         return None
@@ -122,6 +122,9 @@ def partial(rows):
     for u,q in zip(rows,norms):
         if sum(7*dot(u,x)**2==q*v for x,v in zip(rows,norms))>=48:
             candidates.add(max(u,opposite(u)))
+    if roots:
+        from face16 import possible_axes
+        candidates.update(possible_axes(rows,4))
     def extend(frame,remaining):
         if len(frame)==6:
             # Project a standard basis vector onto the remaining line.
@@ -146,6 +149,12 @@ def partial(rows):
     return extend((),sorted(candidates,reverse=True))
 
 
+def sign_floor(a,size,exact=True):
+    """Necessary omissions of each parity for a missing-axis count a."""
+    table={1:17,2:15,3:13,4:12} if size>=80 else {1:14,2:12}
+    return table.get(a,11 if exact else 8)
+
+
 def losses(present,protected,axes,pinned,size):
     """Minimize a necessary loss count over the number of absent axes."""
     costs=[needed(present,protected,k) for k in (0,1)]
@@ -154,7 +163,7 @@ def losses(present,protected,axes,pinned,size):
     parities=[{p for p in range(128) if p.bit_count()%2==k} for k in (0,1)]
     values=[]
     for a in range(1,15-pinned):
-        minimum={1:17,2:15,3:12}.get(a,11) if size>=80 else 11
+        minimum=sign_floor(a,size)
         if any(len(U-protected)<minimum for U in parities):
             continue
         value=max(0,axes-14+a)
@@ -162,6 +171,62 @@ def losses(present,protected,axes,pinned,size):
             value+=max(c,minimum-len(U-present))
         values.append(value)
     return min(values,default=None)
+
+
+def near_counts(old,fixed,basis,den,words=None):
+    """Count disjoint balls of radius 1/den about signed axes and both parities."""
+    norm=dot(basis[0],basis[0])
+    if any(dot(u,u)!=norm for u in basis):
+        raise ValueError('expected a common scale')
+    seen=[0,0,0]
+    pinned=[0,0,0]
+    # All balls are disjoint at the radii used. With input cosine <= 3/7,
+    # no two rows can be in the same ball either.
+    scale=2*den*den
+    for x in old:
+        p=[dot(x,u) for u in basis]
+        q=dot(x,x)*norm*(scale-1)**2
+        w=[abs(i) for i in p]
+        if (scale*max(w))**2>=q:
+            index=2
+        elif (scale*sum(w))**2>=7*q:
+            index=sum(i<0 for i in p)%2
+            if words is not None and x in fixed:
+                words.add(tuple(1 if i>0 else -1 for i in p))
+        else:
+            continue
+        seen[index]+=1
+        pinned[index]+=int(x in fixed)
+    return seen,pinned
+
+
+def nearby(old,fixed,size,moves,basis):
+    """A necessary count for approximate input points, with no identity assumptions."""
+    if len(old)<41:
+        return None
+    for den,minimum in ((50,4),(200,6),(2500,8),(14336,8)):
+        words=set() if den==2500 else None
+        seen,pinned=near_counts(old,fixed,basis,den,words)
+        if words is not None and len(words)>=48:
+            from face16 import family
+            if family(words) is not None:
+                return 'Pinned points represent 48 signs outside one face within 1/2500.'
+        if den<14336:
+            if max(pinned[:2])>64-minimum:
+                return f'Pinned points represent too many signs within 1/{den}.'
+            cost=sum(max(0,n-64+minimum) for n in seen[:2])
+        else:
+            possible=[]
+            for a in range(1,15-pinned[2]):
+                h=sign_floor(a,size,False)
+                if max(pinned[:2])<=64-h:
+                    possible.append(max(0,a+seen[2]-14)+sum(max(0,n-64+h) for n in seen[:2]))
+            if not possible:
+                return 'Pinned points violate the weighted bound at radius 1/14336.'
+            cost=min(possible)
+        if cost>moves:
+            return f'At least {cost} losses required by the displacement bound at radius 1/{den}.'
+    return None
 
 
 def exclusion(old,key,size,moves,pins):
@@ -182,6 +247,12 @@ def exclusion(old,key,size,moves,pins):
     basis=find(old)
     if basis is None and size>78 and key<=Q(9,49):
         basis=partial(old)
+    if basis is None and size>78 and key<=Q(9,49):
+        from face16 import STANDARD
+        reason=nearby(old,fixed,size,moves,STANDARD)
+        if reason:
+            return reason
+        basis=partial(old,roots=True)
     if basis is None:
         return None
     frame=directions(basis)
@@ -209,6 +280,11 @@ def exclusion(old,key,size,moves,pins):
         if required>moves:
             return (f'At least {required} losses required by the sign and frame bounds '
                     f'for a target of {size}.')
+        if len({dot(u,u) for u in basis})==1:
+            return nearby(old,fixed,size,moves,basis)
+        if present:
+            x=next(x for x in rest if word(x,basis) is not None)
+            return nearby(old,fixed,size,moves,scaled(basis,x))
         return None
     if frame<=fixed:
         if size>=73:

@@ -1,20 +1,35 @@
-"""A weighted two-point obstruction for repairs retaining signs and axes.
+"""Rational harmonic weights for pointwise tests of spherical-code completions.
 
-Box coordinates are sorted absolute values of sqrt(7) times a unit vector.
-All geometry, polynomial evaluations and thresholds use integers or fractions.
+S,B,C,D are the weights of the required signs, paired axes, singletons and
+two auxiliary directions at each empty position. All signs have one parity.
 """
 from fractions import Fraction as Q
-from functools import cache
+from pathlib import Path
 from math import isqrt, lcm
+from functools import cache
+from argparse import ArgumentParser
+import subprocess
+from io import StringIO
+import sys
 
-H=4096
+DATA=Path(__file__).resolve().parents[1]/'data/weights7.txt'
+GRID=2048
 SCALE=10**6
-N=80
-W=Q(13,10)
 DEG=(1,2,3,4,5,9)
-WEIGHT=dict(zip(DEG,map(Q,('1.30','1.30','1.15','1.45','1.10','1.00'))))
-ONE_AXIS={j:W*(Q(9,10) if j%2 else 1) for j in DEG}
 MASKS=tuple(tuple(j for j in range(128) if j.bit_count()%2==o) for o in (0,1))
+EXPECTED={
+    (79, 13, 1, 0): (20418661, 1189, 30532),
+    (79, 11, 2, 0): (20944755, 4909, 244816),
+    (79, 11, 2, 1): (21203725, 9232, 430794),
+    (80, 16, 1, 0): (18856224, 617, 9506),
+    (80, 14, 2, 0): (17741587, 419, 25382),
+    (80, 14, 2, 1): (18114177, 190, 2801),
+    (80, 12, 3, 0): (19782814, 3024, 145806),
+    (80, 12, 3, 1): (19793480, 2682, 122710),
+    (80, 11, 4, 0): (18486751, 4020, 216859),
+    (80, 11, 4, 1): (18056428, 5977, 417277),
+    (80, 11, 4, 2): (18493919, 3354, 115912),
+}
 
 
 def g(z):
@@ -39,33 +54,6 @@ def kernels():
 
 
 K=kernels()
-
-
-def threshold(m,a,t):
-    """Upper bound on the mean of the adjusted cost per unknown point."""
-    if not (0<=m<=32 and 0<=t<=a//2 and a-t<=7):
-        raise ValueError('invalid counts')
-    r,b,u=64-m,14-a,N-78+m+a
-    k=a-2*t
-    # The weights of signs and new points are all one.
-    ss=-r*g(7)-r*r-(64-2*m)*(35*g(-1)+7*g(-5))
-    aa=even=odd=Q(0)
-    for j,p in K.items():
-        d=sum(x*7**i for i,x in enumerate(p))  # coefficient of P_j
-        w=(ONE_AXIS if a==1 else WEIGHT)[j]
-        # K_j(sqrt(7)) is v for even degrees and v*sqrt(7) for odd ones.
-        v=sum(x*7**(i//2) for i,x in enumerate(p))
-        if j%2:
-            aa+=k*w*w*d
-            odd+=w*v
-        else:
-            B=(b-k)*W+k*w
-            D=2*(b-k)*W*W+k*w*w
-            aa+=(d-p[0])*D+p[0]*B*B
-            even+=B*v
-    upper=Q(isqrt(7*10**30)+1,10**15)
-    sa=2*r*even+2*m*k*abs(odd)*upper
-    return (-u*g(7)-u*u+ss+sa+aa)/(2*u)-r-b*W
 
 
 def ceilroot(n):
@@ -105,15 +93,6 @@ class Lower:
         return min(a[lo+self.offset],a[hi+self.offset-(1<<j)+1])
 
 
-@cache
-def costs(h,one_axis=False):
-    weight=ONE_AXIS if one_axis else WEIGHT
-    sign=[-sum(v[i] for v in K.values())-int(i==0) for i in range(10)]
-    pair=[W*(1+(-1)**i)*x for i,x in enumerate(sign)]
-    single=[-sum(weight[j]*K[j][i] for j in DEG)-W*int(i==0) for i in range(10)]
-    return Lower(sign,h),Lower(pair,h),Lower(single,h)
-
-
 def tighten(lo,hi,h):
     """Widened square roots, three rounds. Inconsistent boxes are empty."""
     n=7*h*h
@@ -145,83 +124,187 @@ def tighten(lo,hi,h):
     return True
 
 
-def verify(m,a,t,h=H):
-    goal=(SCALE*threshold(m,a,t))//1
-    sign,pair,single=costs(h,a==1)
+def read(path=DATA):
+    for line in path.read_text().splitlines():
+        n,m,a,t,*coeff=map(int,line.split())
+        if len(coeff)!=16 or not (79<=n<=80 and 0<=m<=32 and 0<=t<=a//2 and a-t<=7):
+            raise ValueError('field parameters')
+        weights=[Q(i,100000) for i in coeff]
+        yield (n,m,a,t),tuple(dict(zip(indices,weights[start:]))
+                             for indices,start in ((DEG,0),((2,4),6),(DEG,8),((2,4),14)))
+
+
+def evalpoly(p,z):
+    return sum(a*z**j for j,a in enumerate(p))
+
+
+def threshold(case,F):
+    n,m,a,t=case
+    r,u=64-m,n-78+m+a
+    b,k=7-a+t,a-2*t
+    S,B,C,D=F
+    # Deleting m signs leaves exactly (64-2m)*d_i + c_i ordered
+    # pairs of type i, where c_i counts that type within the m deletions.
+    ss=[sum(S[j]**2*evalpoly(K[j],z) for j in DEG) for z in (7,3,-1,-5)]
+    SS=r*ss[0]+(64-2*m)*sum(x*d for x,d in zip(ss[1:],(21,35,7)))
+    SS+=m*(m-1)*max(ss[1:])
+    AA=even=odd=0
+    for j,p in K.items():
+        v=sum(x*7**(i//2) for i,x in enumerate(p))
+        d=evalpoly(p,7)
+        if j%2:
+            AA+=k*d*C[j]**2
+            odd+=S[j]*C[j]*v
+        else:
+            L=2*b*B[j]+k*C[j]+2*t*D[j]
+            J=4*b*B[j]**2+k*C[j]**2+4*t*D[j]**2
+            AA+=(d-p[0])*J+p[0]*L**2
+            even+=S[j]*L*v
+    q=Q(isqrt(7*10**30)+1,10**15)
+    SA=2*r*even+2*m*k*abs(odd)*q
+    return (-u*g(7)-u*u+SS+AA+SA)/(2*u)-r
+
+
+def polynomials(F):
+    # The full sign sum has only one surviving nonconstant degree (four).
+    # Distribute it over all seven coordinates, even the empty positions.
+    S,B,C,D=F
+    def combine(weights,shift=0):
+        return [sum(weights[j]*K[j][i] for j in weights) + Q(shift)*K[4][i]
+                for i in range(10)]
+    def neg(weights,scale=1):
+        return combine({j:-scale*w for j,w in weights.items()},Q(128,49)*(S[4]-1))
+    keep=combine({j:Q(-1) for j in DEG})
+    keep[0]-=1
+    drop=combine({j:S[j]-1 for j in DEG})
+    return keep,drop,neg(B,2),neg(C),neg(D,2)
+
+
+def arrays(F,h):
+    return [Lower(p,h) for p in polynomials(F)]
+
+
+def export(cases,h,stream):
+    print(len(cases),h,file=stream)
+    for case,F in cases:
+        print(*case,(SCALE*threshold(case,F))//1,file=stream)
+        for p in arrays(F,h):
+            print(' '.join(map(str,p.table[0])),file=stream)
+
+
+def verify(case,F,h=GRID):
+    n,m,a,t=case
+    k=a-2*t
+    goal=(SCALE*threshold(case,F))//1
+    stay,lost,pair,one,empty=arrays(F,h)
 
     @cache
-    def axes(x,y):
-        low=isqrt(7*x*x)
-        high=ceilroot(7*y*y)
-        # The negative orientation is always admissible for an isolated axis.
-        one=single(-high,-low)
-        if low>3*h:
-            return None,one
-        top=min(high,3*h)
-        return pair(low,top),min(one,single(low,top))
+    def axis(x,y):
+        z=isqrt(7*x*x)
+        w=ceilroot(7*y*y)
+        single=one(-w,-z)
+        free=empty(z,w)
+        if z>3*h+1:
+            return None,single,free
+        top=min(w,3*h+1)
+        return pair(z,top),min(single,one(z,top)),free
 
-    def adequate(lo,hi,parity):
-        # Enumerate by counts of empty positions and singletons.
+    def accept(lo,hi,parity):
         d={(0,0):0}
         for x,y in zip(lo,hi):
-            both,one=axes(x,y)
+            p,q,u=axis(x,y)
             new={}
-            for (p,q),v in d.items():
-                for key,w in (((p,q),both),((p+1,q),0),((p,q+1),one)):
-                    if w is None or key[0]>t or key[1]>a-2*t:
+            for (i,j),value in d.items():
+                for key,extra in (((i,j),p),((i+1,j),u),((i,j+1),q)):
+                    if key[0]>t or key[1]>k or extra is None:
                         continue
-                    if key not in new or new[key]>v+w:
-                        new[key]=v+w
+                    if key not in new or value+extra<new[key]:
+                        new[key]=value+extra
             d=new
-        if (t,a-2*t) not in d:
+        if (t,k) not in d:
             return True
-        total=d[t,a-2*t]
-        # Sign costs are nonnegative on the feasible domain.
-        if total>goal:
-            return True
+        total=d[t,k]
         lower,upper=[0],[0]
         for l,r in zip(lo,hi):
-            lower=[z+l for z in lower]+[z-r for z in lower]
-            upper=[z+r for z in upper]+[z-l for z in upper]
-        penalties=sorted(max(0,sign(max(-7*h,lower[j]),min(upper[j],3*h)))
-                         for j in MASKS[parity] if lower[j]<=3*h and upper[j]>=-7*h)
-        return len(penalties)<64-m or total+sum(penalties[:64-m])>goal
+            lower=[x+l for x in lower]+[x-r for x in lower]
+            upper=[x+r for x in upper]+[x-l for x in upper]
+        # First count every sign as omitted. Keep exactly the 64-m
+        # cheapest available differences. A negative cost is allowed.
+        diff=[]
+        for j in MASKS[parity]:
+            low=max(-7*h,lower[j])
+            high=min(7*h,upper[j])
+            if low>high:
+                return True
+            v=lost(low,high)
+            total+=v
+            if low<=3*h+1:
+                diff.append(stay(low,min(3*h+1,high))-v)
+        return len(diff)<64-m or total+sum(sorted(diff)[:64-m])>goal
 
-    count=[0,0]
+    counts=[0,0]
     def visit(lo,hi,parity):
         if not tighten(lo,hi,h):
-            count[0]+=1
+            counts[0]+=1
             return
-        if adequate(lo,hi,parity):
-            count[1]+=1
+        if accept(lo,hi,parity):
+            counts[1]+=1
             return
-        j=max(range(7),key=lambda i:hi[i]-lo[i])
-        if hi[j]-lo[j]<=1:
-            raise ArithmeticError(('unresolved',m,a,t,parity,lo,hi))
-        mid=(lo[j]+hi[j])//2
-        left,right=hi.copy(),lo.copy()
-        left[j]=right[j]=mid
-        visit(lo.copy(),left,parity)
-        visit(right,hi.copy(),parity)
-    for parity in range(2):
-        lo=[h]+[0]*6
-        hi=[ceilroot(7*h*h)]*(a-t)+[ceilroot((9*h*h+6)//7)]*(7-a+t)
-        visit(lo,hi,parity)
-    print('retained signs and axes',64-m,14-a,'empty positions',t,
-          'goal',goal,'empty and accepted boxes',count,flush=True)
-    return goal,*count
+        i=max(range(7),key=lambda i:hi[i]-lo[i])
+        if hi[i]-lo[i]<=1:
+            raise ArithmeticError(('unresolved',case,parity,lo,hi))
+        l,r=hi.copy(),lo.copy()
+        l[i]=r[i]=(lo[i]+hi[i])//2
+        visit(lo.copy(),l,parity)
+        visit(r,hi.copy(),parity)
+    for o in range(2):
+        visit([h]+[0]*6,[ceilroot(7*h*h)]*(a-t)+[ceilroot(((3*h+1)**2+6)//7)]*(7-a+t),o)
+    print(*case,goal,*counts,flush=True)
+    return (goal,*counts)
 
 
-def run():
-    counts={(16,1,0):(1956224,615,9081),
-            (14,2,0):(2141587,421,24974),
-            (14,2,1):(2514177,200,2682),
-            (11,3,0):(2690108,554,22744),
-            (11,3,1):(3218284,787,33457)}
-    for spec,expected in counts.items():
-        if verify(*spec)!=expected:
-            raise ArithmeticError(('weighted tree',spec))
+def cases():
+    inputs=list(read())
+    if [c for c,_ in inputs]!=list(EXPECTED):
+        raise ArithmeticError('case list')
+    return inputs
+
+
+def run(executable=None,rows=None):
+    inputs=cases()
+    if rows is not None:
+        if any(i<1 or i>len(inputs) for i in rows):
+            raise ValueError('row index')
+        inputs=[inputs[i-1] for i in rows]
+    if executable is None:
+        for case,F in inputs:
+            if verify(case,F)!=EXPECTED[case]:
+                raise ArithmeticError(('weighted tree',case))
+    else:
+        # Only an explicitly named executable is launched. Python computes
+        # the rational polynomials, the thresholds and every endpoint.
+        stream=StringIO()
+        export(inputs,GRID,stream)
+        done=subprocess.run([str(Path(executable).resolve())],input=stream.getvalue(),
+                            stdout=subprocess.PIPE,text=True,check=True)
+        actual=[tuple(map(int,line.split())) for line in done.stdout.splitlines()]
+        if actual!=[c+EXPECTED[c] for c,F in inputs]:
+            raise ArithmeticError('external tree mismatch')
+        print(done.stdout,end='')
+    print('Harmonic tests passed for',len(inputs),'cases,',
+          sum(sum(EXPECTED[c][1:]) for c,F in inputs),'terminal boxes.',flush=True)
 
 
 if __name__=='__main__':
-    run()
+    parser=ArgumentParser(description=__doc__)
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--export',action='store_true',help='emit the integer grid tables')
+    mode.add_argument('--box-checker',type=Path,help='use a compiled copy of boxes.cpp')
+    parser.add_argument('--row',type=int,nargs='+',help='one-based parameter rows')
+    cli=parser.parse_args()
+    if cli.export:
+        if cli.row:
+            parser.error('export writes the full set')
+        export(cases(),GRID,sys.stdout)
+    else:
+        run(cli.box_checker,cli.row)

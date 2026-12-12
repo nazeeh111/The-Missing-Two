@@ -37,16 +37,17 @@ has 64 even sign vectors and 14 signed coordinate axes. Its maximum
 inner product is exactly **3/7**, so the minimum angle is about
 **64.62306647°**. Neither new code attains that angle.
 
-To grow at 3/7, at least eleven signs must be absent. At least ten
-must lie in one connected component of the omitted signs, containing
-a tetrahedron or five neighbours of an odd sign. One signed axis
-must also move. This gives a minimum loss of twelve for any enlargement.
+**At least 14 original directions must change to reach 79 points.
+At least 16 must change to reach 80.** These are necessary costs.
+It remains open whether either size can attain $3/7$.
 
-**Reaching 80 costs at least fifteen changes.** A [weighted bound](paper/retained.tex)
-uses the distances between the surviving points. With exactly one,
-two or three signed axes missing, at least 17, 15 or 12 signs must be
-absent, respectively. No construction here attains fifteen changes.
-Whether any 80 points can attain this angle remains open.
+Any enlargement loses a signed axis and at least eleven signs. At
+least ten of the omissions lie in one connected set in the sign graph,
+containing a tetrahedron or five neighbours of an odd sign. A
+[weighted bound](paper/retained.tex) strengthens this count and
+allows small movements. For 80 points, at least 13 of the 78
+directions have no point within chord distance $1/14336$, in every
+orientation. The [repair guide](docs/repairs.md) gives the full tradeoff.
 
 Even 16 sign omissions can be insufficient. Fix two coordinates and
 prescribe a sign in each. Retain just the 48 signs outside that face.
@@ -84,15 +85,16 @@ python3 check.py data/orbit7-80.csv 7 80 --bound 0.452543809122 --unit-tolerance
 python3 check.py data/cells7-81.csv 7 81 --bound 0.452920537141 --unit-tolerance 1e-28
 python3 src/threepoint.py
 python3 src/thresholds.py
-python3 src/retained.py
-python3 -Bu verify.py
+python3 src/retained.py --row 6
 python3 package.py --check
 ```
 
-The longer audit checks all coordinate files, algebraic roots, rigidity
-bounds, cone covers, finite incidence calculations and archived solver
-endpoints. The [reproduction guide](docs/reproduce.md) explains how to
-check the external files and rebuild the paper from the archive.
+For a complete audit run `python3 -Bu verify.py`. It checks all coordinate
+files, algebraic roots, rigidity bounds, cone covers, finite incidence
+calculations and archived solver endpoints. The full harmonic calculation
+visits 1,798,008 terminal boxes and can be slow in Python. The
+[reproduction guide](docs/reproduce.md) explains how to accelerate this
+step with C++17, check the external files and rebuild the paper.
 
 ## Try a repair
 
@@ -105,7 +107,10 @@ witness, a proved exclusion or an inconclusive result.
 
 ```sh
 # This request is excluded even when all directions are free to move.
-python3 edits.py data/base7.csv 80 --moves 14
+python3 edits.py data/base7.csv 80 --moves 15
+
+# A small relative rotation of 50 signs also leaves too little room.
+python3 edits.py data/near7-62.csv 80
 
 # A 50-edge matching certifies this extension is as large as possible.
 python3 src/repair.py data/cube7-18.csv 68 matched68.csv

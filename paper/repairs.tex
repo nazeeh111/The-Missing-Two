@@ -47,19 +47,41 @@ At least $10-h(K)$ omissions there must be new. The three sets
 of losses are disjoint.
 \end{proof}
 
-For targets of size at least 80,
-Theorem~\ref{thm:weighted} strengthens the count. Enumerate the
-possible numbers $a$ of absent signed axes, taking account of the
-required ones. Replace 11 in the count by $17,15,12$ for
-$a=1,2,3$ respectively, or leave it at 11 for $a\ge4$.
-If fewer signs of a parity are available to omit, discard that
-case. If $b$ axes were present in the input, the contribution of
-axis losses is at least $\max(0,b-14+a)$. Minimize over the
-remaining cases. The program also tries this test on a partial
-frame. With at least 48 sign words present, each visible axis line
-has at least 48 absolute projections $1/\sqrt7$. Test orthogonal
-sixes of these lines and take their orthogonal complement for the
-seventh, checking the actual signs in the resulting frame.
+Theorem~\ref{thm:weighted} strengthens the count for both target
+sizes. Enumerate the possible numbers $a$ of absent signed axes,
+taking account of the required ones. For target 79 replace 11 in
+the count by 14 or 12 when $a=1$ or $2$, respectively.
+For targets of at least 80 replace it by $17,15,13,12$ for
+$a=1,2,3,4$ respectively. Leave it at 11 in the other cases.
+Discard a case if too few signs are available to omit or if all
+available omissions lie in a face as in Theorem~\ref{thm:face16}.
+If $b$ axes were present in the input, their contribution to the
+loss is at least $\max(0,b-14+a)$. Minimize over the remaining cases.
+
+The program also tests partial frames. With at least 48 sign
+words present, every axis line gives at least 48 absolute unit
+projections $1/\sqrt7$. Test orthogonal sixes of such lines and
+take their orthogonal complement for the seventh, checking the
+actual signs. The difference test in Section~\ref{sec:recognize}
+also supplies candidate lines if too few axes are visible.
+
+For approximate directions the balls at radius $1/14336$ about
+the signs of both parities and the signed axes are disjoint.
+Each ball contains at most one input point. We can count losses
+among represented directions in exactly this way, using 8 in
+place of 11 as the default by Theorem~\ref{thm:movefar}, without
+the connected-component condition. The larger radii in that
+theorem and Lemma~\ref{lem:robustface} give additional tests.
+
+For example, order $H_7$ as in \texttt{build.py}, indexing from
+zero, and retain the 50 rows with indices $29j\bmod64$ for
+$0\le j<50$. Rotate the first two coordinates by an angle with
+cosine $(d^2-1)/(d^2+1)$ and sine $2d/(d^2+1)$, $d=20000$.
+Keep the twelve axes in positions 2 through 7 unrotated.
+The resulting code has maximum product $3/7$ and 405 contacts.
+The rotated signs are within $2\sqrt{2/7}/d<1/14336$ of their
+original positions, so the 62 points cannot be extended to 80.
+This example uses different frames for the two parts.
 
 \subsection{Restoring obstructed signs}
 Suppose a code $Z$ with maximum product at most $3/7$ consists of

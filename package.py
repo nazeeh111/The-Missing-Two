@@ -23,12 +23,12 @@ DIGESTS = DEST/'SHA256SUMS'
 EPOCH = 1797076800
 
 # Keep this explicit. Do not traverse work directories or user-provided downloads.
-TEX = 'main parity orthants rounding erasures ten face16 curve blocks numerical witness scores rigidity transition cells fivecaps repairs threepoint anglebounds retained'
+TEX = 'main parity orthants rounding erasures ten face16 displacement curve blocks numerical witness scores rigidity transition cells fivecaps repairs threepoint anglebounds retained'
 PROGRAMS = ('algebraic archive_runs benchmark block_group blockers blocks build cells81 completion81 controls cube curve degrees erasures explore face16 fan find_bound '
-            'followup frames global_bound gridcheck holes hyperplanes incidence layers materialize orbit orthants '
-            'polar polar_trials polish prefix printed references repair retained rigidity score symmetric symmetry81 ten threepoint thresholds transition trials tuned')
+            'followup frames global_bound gridcheck holes hyperplanes incidence layers materialize near_example orbit orthants '
+            'polar polar_trials polish prefix printed references repair retained rigidity robust score symmetric symmetry81 ten threepoint thresholds transition trials tuned')
 DATA = ('cube7-18 cube7-68 stars7-36 stars7-61 zero7-72 '
-        'cells7-78 cells7-81 cells7-82 cells7-83 face7-49 face7-77 face7-safe49 face7-78 '
+        'cells7-78 cells7-81 cells7-82 cells7-83 face7-49 face7-77 face7-safe49 face7-78 near7-62 '
         'belt2 belt3 belt2-repaired belt3-repaired blocked7-76 repair7-77 repair7-78 '
         'axes16 base6 base7 base8 candidate7-80 core16 cycle6 cycle7 cycle8 fixed7 '
         'insert7-80 layer-search7-80 layers80 layers81 orbit7-68 orbit7-78 orbit7-80 '
@@ -54,7 +54,7 @@ def payload():
     contents = {n+'.tex':raw(f'paper/{n}.tex') for n in TEX.split()}
     contents['anc/README.txt'] = raw('submission/ancillary.txt')
     fixed = ['check.py','edits.py','quadratic.py','exact80.py','verify.py',
-             'data/upper7-85.txt','results/upper-support85.txt',
+             'data/upper7-85.txt','results/upper-support85.txt','data/weights7.txt','src/boxes.cpp',
              'data/upper7-80.txt','results/upper-support80.txt',
              'data/upper7-81.txt','results/upper-support81.txt',
              'data/upper7.txt','results/upper-support.txt','tests/test_bound.py',

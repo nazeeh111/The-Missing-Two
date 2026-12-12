@@ -4,46 +4,78 @@ A repair of cost $k$ retains all but $k$ of the old **directions**. A different
 row order or a positive change of scale has zero cost. In every example
 below the target bound is the maximum inner product of the starting code.
 
-## What an 80-point repair must change
+## What reaching 79 or 80 must change
 
-The following commands request a repair from the public 78 at the same
-angle. They let any original directions move within the stated count.
+The first three commands let any original directions move within the
+stated count. The last keeps all 62 input directions.
 
 ~~~sh
-python3 edits.py data/base7.csv 80 --moves 14
-python3 edits.py data/base7.csv 80 --moves 15 --budget 50
-python3 edits.py data/base7.csv 79 --moves 11
+python3 edits.py data/base7.csv 80 --moves 15
+python3 edits.py data/base7.csv 80 --moves 16 --budget 50
+python3 edits.py data/base7.csv 79 --moves 13
+python3 edits.py data/near7-62.csv 80
 ~~~
 
-The commands return **excluded**, **undecided** and **excluded**.
-The [component proof](../paper/erasures.tex) requires at least ten
-connected omissions in the sign graph. The [ten-omission proof](../paper/ten.tex)
-rules out losing just those ten even with all axes free. The
-[bound with the axes fixed](../paper/orthants.tex) requires losing
-one signed axis as well. This gives twelve necessary losses for any
-enlargement.
+The commands return **excluded**, **undecided**, **excluded** and
+**excluded**. The [component proof](../paper/erasures.tex) requires at
+least ten connected omissions in the sign graph. The
+[ten-omission proof](../paper/ten.tex) rules out losing just those ten
+even with all axes free. The [fixed-axis proof](../paper/orthants.tex)
+requires losing one signed axis as well.
 
-At size 80 we can prove more. The [weighted two-point test](../paper/retained.tex)
-applies to arbitrary old point sets. Given a set to retain, the test
-bounds the mean of a polynomial over all additions. If even its minimum
-over the region for one new point exceeds that mean, the proposed
-size is impossible. We exploit the surviving axis pairs and give the
-unpaired axes a separate weight in each harmonic degree.
+The [weighted two-point test](../paper/retained.tex) bounds the mean of a
+polynomial over the additions. If its minimum over all possible individual
+additions exceeds that bound, the target size is impossible. We use
+different weights for signs, pairs of axes, single axes and auxiliary
+directions in the empty positions. These weights can vary by harmonic
+degree.
 
-| Signed axes absent | Necessary sign omissions for size 80 | Necessary total losses |
-| ---: | ---: | ---: |
-| 0 | Impossible | Impossible |
-| 1 | 17 | 18 |
-| 2 | 15 | 17 |
-| 3 | 12 | 15 |
-| 4 or more | 11 | 15 or more |
+| Absent signed axes | Minimum signs absent for 79 | Total at least | Minimum signs absent for 80 | Total at least |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | Impossible | — | Impossible | — |
+| 1 | 14 | 15 | 17 | 18 |
+| 2 | 12 | 14 | 15 | 17 |
+| 3 | 11 | 14 | 13 | 16 |
+| 4 | 11 | 15 | 12 | 16 |
+| 5 or more | 11 | 16 | 11 | 16 |
 
-The [checker](../src/retained.py) covers all directions in the ordered
-chamber with closed boxes, tries both parities and allows every choice
-of the surviving directions of the specified kinds. It checks every
-cost comparison with integers or fractions. The bound is necessary.
-Fifteen losses would require either three axes and twelve signs or
-four axes and eleven signs. Neither case has a known witness here.
+The [checker](../src/retained.py) covers the ordered chamber by closed
+boxes, tries both parities and allows every choice of the surviving
+directions of the specified kinds. All bounds use integers or fractions.
+For 80 points, exactly 16 losses could only be three axes and thirteen
+signs, four and twelve, or five and eleven. At size 79 the combinations
+for 14 losses are two and twelve or three and eleven. None has a known
+witness here.
+
+### Allowing small movements
+
+A direction is represented if any target point lies within the stated
+Euclidean distance on the unit sphere. All counts hold after any common
+rotation of the frame. The [displacement proof](../paper/displacement.tex)
+gives the following requirements for growth beyond 78.
+
+| Chord radius | Signs with no representative, at least |
+| ---: | ---: |
+| 1/50 | 4 |
+| 1/200 | 6 |
+| 1/2500 | 8 |
+
+At radius 1/14336 the stronger sign counts in the first two rows with
+missing axes for 79 and the first four for 80 still hold. Use eight as
+the default in the other rows. This gives at least **11** and **13**
+unrepresented directions in total for the two sizes. Representing
+all 48 signs outside a two-coordinate face at radius 1/2500 already
+precludes growth past 78.
+
+The [62-point input](../data/near7-62.csv) contains twelve signed axes
+and fifty even signs rotated together in the first two coordinates.
+The [generator](../src/near_example.py) uses a rational rotation so that
+each rotated sign is within 1/14336 of its old position. The twelve
+axes stay fixed. The maximum product is exactly 3/7 with 405 contacts.
+An 80-point extension would have representatives for at least 50 signs
+and 12 axes, violating the second weighted test for 80.
+
+### Recognizing the frame
 
 The ten-omission calculation uses the same chamber of ordered absolute
 coordinates. In the eight exceptional patterns the checker pulls back
@@ -56,8 +88,12 @@ in a single connected component.
 The [frame test](../src/frames.py) identifies seven orthogonal antipodal
 pairs even after a rational change of orientation, row permutation and
 positive rescaling. With 48 or more sign words it can also recover a
-frame from six visible axis lines. The last line is the orthogonal
+frame from six visible axis lines or from differences occurring at
+least four times among the contact pairs. The last line is the orthogonal
 complement. Every proposed frame is checked by exact inner products.
+The numerical proximity tests use squared integer comparisons in the
+standard frame or a recovered frame with equal scales. The program can
+miss a useful orientation. Such a miss is never an exclusion.
 The procedure applies the sign bounds to both parities.
 Required rows split the available graph into components. A component that
 cannot contain a tetrahedron or five neighbours of an opposite-parity

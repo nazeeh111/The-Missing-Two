@@ -48,9 +48,9 @@ def family(rows):
     return None
 
 
-def possible_axes(rows):
+def possible_axes(rows,minimum=8):
     # Every pair at 3/7 gives the difference of two unit vectors, up to
-    # a common scale. Suppress directions occurring fewer than eight times.
+    # a common scale. Require repeated differences before taking bisectors.
     norms=[dot(x,x) for x in rows]
     freq=Counter()
     for i,u in enumerate(rows):
@@ -58,7 +58,7 @@ def possible_axes(rows):
             p=dot(u,v)
             if p>0 and 49*p*p==9*norms[i]*norms[j]:
                 freq[ray([7*p*x-3*norms[i]*y for x,y in zip(u,v)])]+=1
-    roots=[z for z in freq if freq[z]>=8]
+    roots=[z for z in freq if freq[z]>=minimum]
     seen=set()
     for u,v in combinations(roots,2):
         if dot(u,v):

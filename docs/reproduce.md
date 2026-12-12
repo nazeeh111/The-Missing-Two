@@ -17,8 +17,8 @@ python3 -B src/degrees.py
 python3 -B src/gridcheck.py
 python3 -B src/threepoint.py
 python3 -B src/thresholds.py
-python3 -B src/retained.py
-python3 -B verify.py
+python3 -B src/retained.py --row 6
+python3 -Bu verify.py
 python3 -B package.py --check
 ```
 
@@ -47,6 +47,33 @@ python3 -B package.py --check
   the allowed inputs, audits both table files inside the ZIP and verifies
   the release digests. It creates an isolated extraction under `work/`.
 
+## Checking the movement bounds
+
+The full run includes all eleven rows of [weights7.txt](../data/weights7.txt).
+Row 6 alone uses 2,991 terminal boxes. The eleven rows use 1,798,008.
+The standard-library checker can take a long time. To accelerate the
+subdivision, compile the included C++17 implementation and name that
+executable explicitly. Run either the standalone test or the full audit.
+
+~~~sh
+mkdir -p work
+c++ -std=c++17 -O3 src/boxes.cpp -o work/boxes
+python3 -Bu src/retained.py --box-checker work/boxes
+python3 -Bu verify.py --box-checker work/boxes
+~~~
+
+Python still computes all polynomial coefficients, the upper bounds on
+the means and the lower endpoint tables with integer or rational arithmetic.
+The C++ program uses the same subdivision rules. Each square root is
+checked between adjacent integer squares. Both paths must reproduce the
+printed thresholds and counts for each row. To inspect the input passed
+to the executable use `python3 src/retained.py --export`. No executable
+is bundled. Use only a binary you trust.
+
+To rerun the unit tests use `python3 -B -m unittest discover -s tests`.
+The tests include a rotated 62-point case, incompatible pins and examples
+where the correct result is undecided.
+
 ## Public comparison
 
 The public files are excluded from the repository. The following download
@@ -59,7 +86,8 @@ python3 -B src/references.py --fetch
 python3 -Bu verify.py --references work/private
 ```
 
-The second command uses the same local files for two independent comparison
+Add `--box-checker work/boxes` to the second command to use the compiled
+checker. The second command uses the same local files for two independent comparison
 tasks. It matches the 7-dimensional and 16-dimensional sign models to the
 public rows up to permutation, and compares normalized maxima for the new
 80 and 81 against the available references. It also verifies the insertion
@@ -125,6 +153,9 @@ python3 -B -c "from quadratic import check; print(len(check('work/repaired.csv',
 | Thirteenth addition | `transition.py` uses the same cone indices with two different lists of vectors |
 | Fixed decimal input | `fan.py` verifies both orientation and integer normal equations |
 | [Ten sign omissions](../paper/ten.tex) | `ten.py` checks the incidences and eight separate covers |
+| Sixteen vacancies in a face and a tilted direction | `face16.py` |
+| Movement and missing representatives | `robust.py`, `retained.py`, optional `boxes.cpp` |
+| Fixed-size bounds at 80 and 81 | `thresholds.py` |
 | Elementary two-point upper bound of 87 | `global_bound.py` |
 | [Three-point upper bound of 84](global.md) | `threepoint.py`, `gridcheck.py` |
 
@@ -138,6 +169,8 @@ python3 -B src/blockers.py
 python3 -B src/blocks.py
 python3 -B src/block_group.py
 python3 -B src/layers.py
+python3 -B src/near_example.py
+python3 -B src/face16.py --write
 python3 -B src/algebraic.py --write
 python3 -B src/materialize.py --write
 python3 -B src/cells81.py --write

@@ -12,12 +12,21 @@ TeX files in the parent directory for checking the printed tables.
     python3 src/gridcheck.py
     python3 src/threepoint.py
     python3 src/thresholds.py
-    python3 src/retained.py
-    python3 verify.py
+    python3 src/retained.py --row 6
+    python3 -Bu verify.py
 
 No package installation, network connection, external hull program or
 numerical optimizer is required for these checks. The complete audit
-can take a few minutes.
+includes 1,798,008 terminal boxes in the weighted calculation and can
+be slow in pure Python. The command for row 6 checks just 2,991 boxes.
+To accelerate the full audit with a C++17 compiler, run
+
+    mkdir -p work
+    c++ -std=c++17 -O3 src/boxes.cpp -o work/boxes
+    python3 -Bu verify.py --box-checker work/boxes
+
+Use only your own compiled executable. Python supplies all rational
+polynomial bounds. Both versions check the same eleven trees.
 
 Each listed vector is divided by its own positive length. A token a:b
 denotes a+b sqrt(D). The integer D and exact squared maximum for each
@@ -45,10 +54,12 @@ with two sets of scaled vectors. The src directory contains the proof
 computations, formula generators and optional search programs.
 
 Run edits.py with --help for arbitrary rational inputs. The command
-python3 edits.py data/base7.csv 80 --moves 14 reports a proved exclusion.
-The retained.py test uses weighted two-point sums and closed intervals
-to prove the loss bound at size 80. The cost of reaching 79 is at least
-twelve. Neither lower bound is known to be sufficient here.
+python3 edits.py data/base7.csv 80 --moves 15 reports a proved exclusion.
+The weighted calculation and the sign and axis bounds require at least
+14 changes to reach 79 points and 16 to reach 80. At least 11 or 13
+old directions respectively have no representative even within chord
+distance 1/14336. Sufficiency remains open. The command
+python3 edits.py data/near7-62.csv 80 checks the tilted sign example.
 The matching example can be checked with
 
     python3 src/repair.py data/cube7-18.csv 68 matched.csv
