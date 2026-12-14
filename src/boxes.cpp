@@ -55,14 +55,15 @@ struct Range {
 
 struct Test {
     int h,n,m,a,t,k;
-    I target,empty=0,accepted=0,failed=0;
+    I charge,target,empty=0,accepted=0,failed=0;
     Range stay,lost,pair,single,bare;
     std::array<std::vector<int>,2> words;
     void read(int grid) {
         h=grid;
-        std::cin>>n>>m>>a>>t>>target;
-        check(std::cin.good() && (n==79 || n==80) && m>0 && m<32 && a>=1 && a<=7
-              && t>=0 && 2*t<=a && -INF<target && target<INF);
+        std::cin>>n>>m>>a>>t>>target>>charge;
+        check(std::cin.good() && (n==79 || n==80) && m>=11 && m<32 && a>=1 && a<7
+              && t>=0 && 2*t<=a && -INF<target && target<INF
+              && charge>=0 && charge<=100000000);
         k=a-2*t;
         for (int i=0;i<128;i++) {
             int parity=0;
@@ -134,6 +135,8 @@ struct Test {
         if(count<64-m) return true;
         if(count>64-m) std::nth_element(diff,diff+64-m,diff+count);
         for(int i=0;i<64-m;i++) total+=diff[i];
+        // Only add the cap charge if the entire box is inside the open cap.
+        if (I(l[0])*l[0]>I(5)*h*h) total+=charge;
         return total>target;
     }
 

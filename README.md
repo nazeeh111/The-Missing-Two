@@ -9,7 +9,9 @@ angle? Which old points must move to make room?
 
 The smaller the maximum inner product, the larger the minimum angle.
 Both constructions improve the public coordinate files checked on
-**December 12, 2026**. Their active components are locally rigid. No
+**December 12, 2026**. On December 14, [Cohn’s table](https://spherical-codes.org/)
+listed both constructions and linked this repository. The listed coordinates
+match the release at double precision. Their active components are locally rigid. No
 claim of global optimality or priority follows from these comparisons.
 
 | Points | Certified directions | Maximum cosine, rounded up | Minimum angle | Active points and contacts in the algebraic code |
@@ -38,14 +40,14 @@ inner product is exactly **3/7**, so the minimum angle is about
 **64.62306647°**. Neither new code attains that angle.
 
 **At least 14 original directions must change to reach 79 points.
-At least 16 must change to reach 80.** These are necessary costs.
+At least 17 must change to reach 80.** These are necessary costs.
 It remains open whether either size can attain $3/7$.
 
 Any enlargement loses a signed axis and at least eleven signs. At
 least ten of the omissions lie in one connected set in the sign graph,
 containing a tetrahedron or five neighbours of an odd sign. A
 [weighted bound](paper/retained.tex) strengthens this count and
-allows small movements. For 80 points, at least 13 of the 78
+allows small movements. For 80 points, at least 14 of the 78
 directions have no point within chord distance $1/14336$, in every
 orientation. The [repair guide](docs/repairs.md) gives the full tradeoff.
 
@@ -92,7 +94,7 @@ python3 package.py --check
 For a complete audit run `python3 -Bu verify.py`. It checks all coordinate
 files, algebraic roots, rigidity bounds, cone covers, finite incidence
 calculations and archived solver endpoints. The full harmonic calculation
-visits 1,798,008 terminal boxes and can be slow in Python. The
+visits 5,172,562 terminal boxes and can be slow in Python. The
 [reproduction guide](docs/reproduce.md) explains how to accelerate this
 step with C++17, check the external files and rebuild the paper.
 
@@ -107,7 +109,7 @@ witness, a proved exclusion or an inconclusive result.
 
 ```sh
 # This request is excluded even when all directions are free to move.
-python3 edits.py data/base7.csv 80 --moves 15
+python3 edits.py data/base7.csv 80 --moves 16
 
 # A small relative rotation of 50 signs also leaves too little room.
 python3 edits.py data/near7-62.csv 80

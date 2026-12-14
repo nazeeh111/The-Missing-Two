@@ -114,17 +114,17 @@ def needed(old,pinned,parity):
 
 
 def partial(rows,roots=False):
-    """Recognize six axis lines using the 48 or more visible signs."""
-    if len(rows)<48:
+    """Recognize six axis lines using the 44 or more visible signs."""
+    if len(rows)<44:
         return None
     norms=[dot(x,x) for x in rows]
     candidates=set()
     for u,q in zip(rows,norms):
-        if sum(7*dot(u,x)**2==q*v for x,v in zip(rows,norms))>=48:
+        if sum(7*dot(u,x)**2==q*v for x,v in zip(rows,norms))>=44:
             candidates.add(max(u,opposite(u)))
     if roots:
         from face16 import possible_axes
-        candidates.update(possible_axes(rows,4))
+        candidates.update(possible_axes(rows,4,visible=44))
     def extend(frame,remaining):
         if len(frame)==6:
             # Project a standard basis vector onto the remaining line.
@@ -135,7 +135,7 @@ def partial(rows,roots=False):
                 g=gcd(*z)
                 if g:
                     basis=frame+(tuple(x//g for x in z),)
-                    if sum(word(x,basis) is not None for x in rows)>=48:
+                    if sum(word(x,basis) is not None for x in rows)>=44:
                         return basis
                     return None
             raise ArithmeticError('six independent directions')
@@ -151,7 +151,7 @@ def partial(rows,roots=False):
 
 def sign_floor(a,size,exact=True):
     """Necessary omissions of each parity for a missing-axis count a."""
-    table={1:17,2:15,3:13,4:12} if size>=80 else {1:14,2:12}
+    table={1:21,2:18,3:15,4:13,5:12} if size>=80 else {1:16,2:13}
     return table.get(a,11 if exact else 8)
 
 

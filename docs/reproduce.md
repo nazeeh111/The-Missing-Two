@@ -49,8 +49,8 @@ python3 -B package.py --check
 
 ## Checking the movement bounds
 
-The full run includes all eleven rows of [weights7.txt](../data/weights7.txt).
-Row 6 alone uses 2,991 terminal boxes. The eleven rows use 1,798,008.
+The full run includes all fourteen rows of [weights7.txt](../data/weights7.txt).
+Row 6 alone uses 54,242 terminal boxes. The fourteen rows use 5,172,562.
 The standard-library checker can take a long time. To accelerate the
 subdivision, compile the included C++17 implementation and name that
 executable explicitly. Run either the standalone test or the full audit.
@@ -77,7 +77,8 @@ where the correct result is undecided.
 ## Public comparison
 
 The public files are excluded from the repository. The following download
-checks the pinned content hashes before saving. For the 80-point comparison
+checks the historical hashes or identifies a double-precision copy of
+the release before saving. For the 80-point comparison
 alone add `--only80` to the first command. A changed, inaccessible or
 rate-limited reference does not falsify a standalone certificate.
 
@@ -101,7 +102,11 @@ row. The table's 2024 archive identifies the dataset. The live files may
 differ from that snapshot. The downloader recognizes three 80-point hashes
 and stores them as `live-7-80.csv` (initial), `late-7-80.csv` (second)
 and `dec12-7-80.csv` (third). Each file suffices for its own comparison.
-Place all three in the same directory to verify every comparison. A new download may supply just one.
+Place all three in the same directory to verify every comparison. The December 14 downloads match the release after conversion to double precision.
+The downloader stores those separately as `table-7-80.csv` and `table-7-81.csv`,
+checks the exact normalized bounds on their decimal tokens, and excludes them
+from the historical improvement count. The benchmark requires the original
+input files.
 Both submitted codes and the stored scalar comparisons can be checked
 offline. Confirming that the witness rows belong to the original files
 requires those files.

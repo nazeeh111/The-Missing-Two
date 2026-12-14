@@ -1,4 +1,4 @@
-# Coordinate comparison, December 12, 2026
+# Coordinate comparison, December 14, 2026
 
 Smaller maximum inner product means a larger minimum angle. The citable
 source is [Cohn’s DSpace dataset](https://dspace.mit.edu/handle/1721.1/153543).
@@ -6,7 +6,25 @@ The comparison files came from the [live table](https://spherical-codes.org/).
 We obtained reference files on December 11–12 in New York and checked
 the 79-, 80- and 81-point entries again on December 12.
 
-## Direct comparison
+## December 14 update
+
+[Cohn’s table](https://spherical-codes.org/) now credits Nazeeh Abdul-Hadi
+and links this repository for both entries. All 560 coordinates for
+[80 points](https://spherical-codes.org/data/7/80) and 567 for
+[81 points](https://spherical-codes.org/data/7/81) match the corresponding
+release values in row order after conversion to binary64. Treating the
+displayed decimals as exact rationals and normalizing each row gives
+the following intervals.
+
+| Size | Pairs checked | Maximum inner product | Witness |
+| ---: | ---: | --- | --- |
+| 80 | 3,160 | [0.4525438091213157972738, 0.4525438091213157972739] | 49, 65 |
+| 81 | 3,240 | [0.4529205371400786264898, 0.4529205371400786264899] | 41, 65 |
+
+These files are rounded copies of the constructions. The improvements
+below refer only to the earlier files. The public URLs can change.
+
+## Direct comparison, December 11–12
 
 The [80-point](../data/orbit7-80.csv) and [81-point](../data/cells7-81.csv)
 files are 32-place decimal directions. Take every decimal token as a rational

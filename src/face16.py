@@ -48,7 +48,7 @@ def family(rows):
     return None
 
 
-def possible_axes(rows,minimum=8):
+def possible_axes(rows,minimum=8,visible=48):
     # Every pair at 3/7 gives the difference of two unit vectors, up to
     # a common scale. Require repeated differences before taking bisectors.
     norms=[dot(x,x) for x in rows]
@@ -73,7 +73,7 @@ def possible_axes(rows,minimum=8):
                 continue
             seen.add(w)
             q=dot(w,w)
-            if sum(7*dot(w,x)**2==q*p for x,p in zip(rows,norms))>=48:
+            if sum(7*dot(w,x)**2==q*p for x,p in zip(rows,norms))>=visible:
                 yield w
 
 

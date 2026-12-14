@@ -25,6 +25,17 @@ def read(s,d=2,n=2,tol=None):
 
 
 class Check(unittest.TestCase):
+    def test_table_rendering(self):
+        from references import CANDIDATES,table_copy
+        for n,name in CANDIDATES.items():
+            data=(ROOT/'data'/(name+'.csv')).read_text()
+            rows=[','.join(str(float(x)) for x in line.split(','))
+                  for line in data.splitlines()]
+            raw='\n'.join(rows).encode('ascii')
+            self.assertTrue(table_copy(n,raw))
+            self.assertFalse(table_copy(n,b'0,'+raw.split(b',',1)[1]))
+            self.assertFalse(table_copy(n,b'not coordinates'))
+
     def test_antipodes(self):
         self.assertEqual(read('1,0\n-7,0\n')[0],-1)
         self.assertEqual(enclosure(-1),(Q(-1),Q(-1)))

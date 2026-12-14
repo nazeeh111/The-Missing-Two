@@ -23,14 +23,56 @@ def rotated(points):
 
 class Retained(unittest.TestCase):
     def test_polynomial(self):
-        for i in range(-70,71):
-            t=Q(i,70)
-            val=(7*t-3)*(98*t*t-210*t+137)*(1372*t**3+1764*t*t+637*t+60)**2
-            self.assertEqual(r.g(7*t),-val/16739727)
-            self.assertEqual(1+sum(z*(7*t)**j for row in r.K.values()
-                                   for j,z in enumerate(row)),-r.g(7*t))
-            if i<=30:
-                self.assertGreaterEqual(r.g(7*t),0)
+        for line,(case,F) in zip(r.DATA.read_text().splitlines(),r.cases(),strict=True):
+            a,b=(Q(int(z),10**6) for z in line.split()[4:6])
+            K=F[0]
+            def value(z):
+                return 1+sum(r.evalpoly(p,z) for p in K.values())
+            def raw(z):
+                return (z-3)*(z-a)**2*(z-b)**2
+            scale=value(7)/raw(7)
+            self.assertGreater(scale,0)
+            for z in (-7,-4,-2,0,2,3,a,b):
+                self.assertEqual(value(z),scale*raw(z))
+                self.assertLessEqual(value(z),0)
+
+    def test_counts(self):
+        from math import comb
+        # Independently sum actual singleton coordinates, for both parities.
+        for (_,m,a,t),F in r.cases():
+            k=a-2*t
+            for parity in (1,-1):
+                scores=sorted(parity*sum(x[:k]) for x in SIGNS)
+                self.assertEqual(r.imbalance(m,k),sum(scores[-m:]))
+            self.assertEqual(r.four_pairs(m),2*((15*comb(m,2)+54)//55))
+        # Check all integer branches of the eleven-word argument.
+        for d in (8,9,10):
+            for degree in range(1,8):
+                disjoint=max((degree-2)*(d-degree),comb(d,2)-d*(degree-1))
+                if (d,degree)==(9,4):
+                    disjoint=max(disjoint,comb(9,2)-4*comb(4,2)-1)
+                self.assertGreaterEqual(disjoint+(10-d)*(1+max(3,degree-3)),15)
+            if d<10:
+                for z in range(3):
+                    for p in range(7):
+                        q=d-z-p
+                        if 0<=q<=6:
+                            pairs=p*q+(1+z)*(max(0,p-3)+max(0,q-3))
+                            self.assertGreaterEqual(pairs+(10-d)*(1+z),15)
+
+    def test_case_coverage(self):
+        cases=[case for case,F in r.cases()]
+        expected=[]
+        for n in (79,80):
+            for a in range(1,15):
+                m=frames.sign_floor(a,n,False)-1
+                if m>=11:
+                    expected.extend((n,m,a,t) for t in range(a//2+1))
+        self.assertEqual(cases,expected)
+        for n,exact,near in ((79,14,11),(80,17,14)):
+            for strict,minimum in ((True,exact),(False,near)):
+                self.assertEqual(min(a+frames.sign_floor(a,n,strict)
+                                     for a in range(1,15)),minimum)
 
     def test_interval_and_interior(self):
         # A minimum halfway between successive nodes. Endpoint sampling
@@ -63,7 +105,7 @@ class Retained(unittest.TestCase):
         for case,F in r.cases():
             goal,total,count=r.EXPECTED[case]
             self.assertEqual((r.threshold(case,F)*10**6)//1,goal)
-        self.assertEqual(sum(a+b for _,a,b in r.EXPECTED.values()),1798008)
+        self.assertEqual(sum(a+b for _,a,b in r.EXPECTED.values()),5172562)
 
     def test_orbit_identity(self):
         # Direct products against the full parity class, evaluated at
@@ -71,11 +113,11 @@ class Retained(unittest.TestCase):
         for y in (SIGNS[0],(2,1,1,1,0,0,0),(-2,1,-1,0,0,1,0)):
             for signs in (SIGNS,[tuple(-z for z in p) for p in SIGNS]):
                 for j in r.DEG:
-                    lhs=sum(r.evalpoly(r.K[j],frames.dot(p,y)) for p in signs)
+                    lhs=sum(r.evalpoly(r.P[j],frames.dot(p,y)) for p in signs)
                     rhs=Q(0)
                     if j==4:
-                        # K_4(sqrt(7)y_i) has even powers only.
-                        rhs=-Q(128,49)*sum(sum(r.K[4][2*i]*7**i*t**(2*i)
+                        # P_4(sqrt(7)y_i) has even powers only.
+                        rhs=-Q(128,49)*sum(sum(r.P[4][2*i]*7**i*t**(2*i)
                                                for i in range(3)) for t in y)
                     self.assertEqual(lhs,rhs)
 
@@ -92,14 +134,14 @@ class Retained(unittest.TestCase):
         q=Search(ROOT/'data/near7-62.csv',80,0,1)
         self.assertEqual(q.solve(),('excluded',None))
         self.assertIn('1/14336',q.certificate)
-        for size,cost in ((79,0),(80,1)):
+        for size,cost in ((79,0),(80,2)):
             q=Search(ROOT/'data/near7-62.csv',size,cost,1)
             self.assertEqual(q.solve(),('undecided',None))
 
     def test_pinned_costs(self):
         signs={x for x in range(128) if x.bit_count()%2==0}
-        for fixed,n,expected in ((0,79,14),(0,80,16),(10,80,16),(11,80,16),
-                                 (12,80,17),(13,80,18),(14,80,None)):
+        for fixed,n,expected in ((0,79,14),(0,80,17),(10,80,17),(11,80,18),
+                                 (12,80,20),(13,80,22),(14,80,None)):
             self.assertEqual(frames.losses(signs,set(),14,fixed,n),expected)
         self.assertIsNone(frames.losses(signs,signs,14,0,80))
 
@@ -107,7 +149,7 @@ class Retained(unittest.TestCase):
         # Pin only the axes. Losing one of the visible signs still leaves a
         # forbidden subset, while two losses clear this particular bound.
         signs=tuple(SIGNS[29*j%64] for j in range(64))
-        for n,b in ((49,13),(51,12),(53,11)):
+        for n,b in ((45,13),(48,12),(51,11),(53,10),(54,9)):
             old=list(rotated(signs[:n]+AXES[-b:]))
             pins=((1<<b)-1)<<n
             reason=frames.exclusion(old,Q(9,49),80,1,pins)
@@ -139,7 +181,7 @@ class Retained(unittest.TestCase):
     def test_six_lines_suffice(self):
         # Vacancies spread over many faces.
         signs=tuple(SIGNS[29*j%64] for j in range(64))
-        for n,b in ((48,13),(50,12),(52,11)):
+        for n,b in ((44,13),(47,12),(50,11)):
             old=list(rotated(signs[:n]+AXES[-b:]))
             self.assertIsNone(frames.find(old))
             basis=frames.partial(old)

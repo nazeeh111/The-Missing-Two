@@ -17,8 +17,8 @@ TeX files in the parent directory for checking the printed tables.
 
 No package installation, network connection, external hull program or
 numerical optimizer is required for these checks. The complete audit
-includes 1,798,008 terminal boxes in the weighted calculation and can
-be slow in pure Python. The command for row 6 checks just 2,991 boxes.
+includes 5,172,562 terminal boxes in the weighted calculation and can
+be slow in pure Python. The command for row 6 checks just 54,242 boxes.
 To accelerate the full audit with a C++17 compiler, run
 
     mkdir -p work
@@ -26,7 +26,7 @@ To accelerate the full audit with a C++17 compiler, run
     python3 -Bu verify.py --box-checker work/boxes
 
 Use only your own compiled executable. Python supplies all rational
-polynomial bounds. Both versions check the same eleven trees.
+polynomial bounds. Both versions check the same fourteen trees.
 
 Each listed vector is divided by its own positive length. A token a:b
 denotes a+b sqrt(D). The integer D and exact squared maximum for each
@@ -54,9 +54,9 @@ with two sets of scaled vectors. The src directory contains the proof
 computations, formula generators and optional search programs.
 
 Run edits.py with --help for arbitrary rational inputs. The command
-python3 edits.py data/base7.csv 80 --moves 15 reports a proved exclusion.
+python3 edits.py data/base7.csv 80 --moves 16 reports a proved exclusion.
 The weighted calculation and the sign and axis bounds require at least
-14 changes to reach 79 points and 16 to reach 80. At least 11 or 13
+14 changes to reach 79 points and 17 to reach 80. At least 11 or 14
 old directions respectively have no representative even within chord
 distance 1/14336. Sufficiency remains open. The command
 python3 edits.py data/near7-62.csv 80 checks the tilted sign example.

@@ -5,7 +5,7 @@ two auxiliary directions at each empty position. All signs have one parity.
 """
 from fractions import Fraction as Q
 from pathlib import Path
-from math import isqrt, lcm
+from math import comb, isqrt, lcm
 from functools import cache
 from argparse import ArgumentParser
 import subprocess
@@ -15,45 +15,67 @@ import sys
 DATA=Path(__file__).resolve().parents[1]/'data/weights7.txt'
 GRID=2048
 SCALE=10**6
-DEG=(1,2,3,4,5,9)
+DEG=(1,2,3,4,5)
 MASKS=tuple(tuple(j for j in range(128) if j.bit_count()%2==o) for o in (0,1))
 EXPECTED={
-    (79, 13, 1, 0): (20418661, 1189, 30532),
-    (79, 11, 2, 0): (20944755, 4909, 244816),
-    (79, 11, 2, 1): (21203725, 9232, 430794),
-    (80, 16, 1, 0): (18856224, 617, 9506),
-    (80, 14, 2, 0): (17741587, 419, 25382),
-    (80, 14, 2, 1): (18114177, 190, 2801),
-    (80, 12, 3, 0): (19782814, 3024, 145806),
-    (80, 12, 3, 1): (19793480, 2682, 122710),
-    (80, 11, 4, 0): (18486751, 4020, 216859),
-    (80, 11, 4, 1): (18056428, 5977, 417277),
-    (80, 11, 4, 2): (18493919, 3354, 115912),
+    (79, 15, 1, 0): (25628879, 7230, 141342),
+    (79, 12, 2, 0): (25491841, 6855, 441034),
+    (79, 12, 2, 1): (24948116, 6122, 183020),
+    (80, 20, 1, 0): (24715249, 5716, 120439),
+    (80, 17, 2, 0): (24987437, 12535, 474907),
+    (80, 17, 2, 1): (24279489, 2081, 52161),
+    (80, 14, 3, 0): (25446496, 14188, 574590),
+    (80, 14, 3, 1): (26489674, 4503, 206676),
+    (80, 12, 4, 0): (21409464, 5138, 234427),
+    (80, 12, 4, 1): (23126178, 5121, 203963),
+    (80, 12, 4, 2): (22093163, 2700, 139511),
+    (80, 11, 5, 0): (22648807, 23244, 886964),
+    (80, 11, 5, 1): (23696375, 13973, 760416),
+    (80, 11, 5, 2): (20982650, 9745, 633961),
 }
 
 
-def g(z):
-    """Negative of the normalized degree-nine polynomial at z/7."""
-    return Q((3-z)*((2*z-30)*z+137)*(((4*z+36)*z+91)*z+60)**2,16739727)
-
-
-def kernels():
-    # P_j for dimension 7 at z/7, scaled by its coefficient in f.
-    p=[[Q(1)]+[Q(0)]*9,[Q(0),Q(1,7)]+[Q(0)]*8]
-    for j in range(1,9):
+def basis():
+    # P_j of dimension seven evaluated at z/7.
+    p=[[Q(1)]+[Q(0)]*5,[Q(0),Q(1,7)]+[Q(0)]*4]
+    for j in range(1,5):
         prev=p[j-1]
         shifted=[Q(0)]+p[j][:-1]
         p.append([((2*j+5)*u/7-j*v)/(j+5) for u,v in zip(shifted,prev)])
-    coeff=(Q(3216722173,33),Q(2799639990,11),Q(273537831770,663),
-           Q(4259105088,11),Q(618358303584,2717),Q(23612624896,323))
-    out={j:[a*t/16739727 for t in p[j]] for a,j in zip(coeff,DEG)}
-    if any(1+g(z)+sum(sum(v[i]*z**i for i in range(10)) for v in out.values())
-           for z in range(-2,8)):
-        raise ArithmeticError('polynomial identity')
-    return out
+    return p
 
 
-K=kernels()
+P=basis()
+
+
+def kernels(a,b):
+    # The numerator (z-3)(z-a)^2(z-b)^2 has the required sign
+    # on [-7,3]. Solve for its harmonic coefficients by degree.
+    g=[Q(-3),Q(1)]
+    for z in (a,a,b,b):
+        g=[x-z*y for x,y in zip([0]+g,g+[0])]
+    q=g.copy()
+    c={}
+    for j in reversed(DEG):
+        c[j]=q[j]/P[j][j]
+        q=[x-c[j]*v for x,v in zip(q,P[j])]
+    if min([q[0],*c.values()])<=0 or any(q[1:]):
+        raise ArithmeticError('nonpositive harmonic coefficient or division error')
+    return {j:[t*c[j]/q[0] for t in P[j]] for j in DEG}
+
+
+def imbalance(m,k):
+    # One sum of k prescribed signs for each word, in decreasing order.
+    # At least one coordinate lies outside these k positions.
+    if not 0<=k<7:
+        raise ValueError('singleton count')
+    return sum([k-2*i for i in range(k+1)
+                for _ in range(comb(k,i)*2**(6-k))][:m])
+
+
+def four_pairs(m):
+    # Ordered pairs at distance four. Average over eleven-subsets.
+    return 2*((3*m*(m-1)+21)//22)
 
 
 def ceilroot(n):
@@ -126,12 +148,15 @@ def tighten(lo,hi,h):
 
 def read(path=DATA):
     for line in path.read_text().splitlines():
-        n,m,a,t,*coeff=map(int,line.split())
-        if len(coeff)!=16 or not (79<=n<=80 and 0<=m<=32 and 0<=t<=a//2 and a-t<=7):
+        n,m,a,t,z1,z2,charge,*coeff=map(int,line.split())
+        if (len(coeff)!=14 or not (79<=n<=80 and 11<=m<32 and 0<=t<=a//2
+                                   and 1<=a<7 and 0<=charge<=100*SCALE)):
             raise ValueError('field parameters')
-        weights=[Q(i,100000) for i in coeff]
-        yield (n,m,a,t),tuple(dict(zip(indices,weights[start:]))
-                             for indices,start in ((DEG,0),((2,4),6),(DEG,8),((2,4),14)))
+        weights=[Q(i,SCALE) for i in coeff]
+        K=kernels(Q(z1,SCALE),Q(z2,SCALE))
+        fields=tuple(dict(zip(indices,weights[start:]))
+                     for indices,start in ((DEG,0),((2,4),5),(DEG,7),((2,4),12)))
+        yield (n,m,a,t),(K,charge,*fields)
 
 
 def evalpoly(p,z):
@@ -142,12 +167,13 @@ def threshold(case,F):
     n,m,a,t=case
     r,u=64-m,n-78+m+a
     b,k=7-a+t,a-2*t
-    S,B,C,D=F
+    K,charge,S,B,C,D=F
     # Deleting m signs leaves exactly (64-2m)*d_i + c_i ordered
     # pairs of type i, where c_i counts that type within the m deletions.
     ss=[sum(S[j]**2*evalpoly(K[j],z) for j in DEG) for z in (7,3,-1,-5)]
     SS=r*ss[0]+(64-2*m)*sum(x*d for x,d in zip(ss[1:],(21,35,7)))
-    SS+=m*(m-1)*max(ss[1:])
+    count=four_pairs(m)
+    SS+=count*ss[2]+(m*(m-1)-count)*max(ss[1:])
     AA=even=odd=0
     for j,p in K.items():
         v=sum(x*7**(i//2) for i,x in enumerate(p))
@@ -161,17 +187,18 @@ def threshold(case,F):
             AA+=(d-p[0])*J+p[0]*L**2
             even+=S[j]*L*v
     q=Q(isqrt(7*10**30)+1,10**15)
-    SA=2*r*even+2*m*k*abs(odd)*q
-    return (-u*g(7)-u*u+SS+AA+SA)/(2*u)-r
+    SA=2*r*even+2*imbalance(m,k)*abs(odd)*q
+    f1=1+sum(evalpoly(p,7) for p in K.values())
+    return (u*f1-u*u+SS+AA+SA)/(2*u)-r+Q(a*charge,u*SCALE)
 
 
 def polynomials(F):
     # The full sign sum has only one surviving nonconstant degree (four).
     # Distribute it over all seven coordinates, even the empty positions.
-    S,B,C,D=F
+    K,charge,S,B,C,D=F
     def combine(weights,shift=0):
         return [sum(weights[j]*K[j][i] for j in weights) + Q(shift)*K[4][i]
-                for i in range(10)]
+                for i in range(6)]
     def neg(weights,scale=1):
         return combine({j:-scale*w for j,w in weights.items()},Q(128,49)*(S[4]-1))
     keep=combine({j:Q(-1) for j in DEG})
@@ -187,7 +214,7 @@ def arrays(F,h):
 def export(cases,h,stream):
     print(len(cases),h,file=stream)
     for case,F in cases:
-        print(*case,(SCALE*threshold(case,F))//1,file=stream)
+        print(*case,(SCALE*threshold(case,F))//1,F[1],file=stream)
         for p in arrays(F,h):
             print(' '.join(map(str,p.table[0])),file=stream)
 
@@ -223,7 +250,8 @@ def verify(case,F,h=GRID):
             d=new
         if (t,k) not in d:
             return True
-        total=d[t,k]
+        # At most a additions can have a scaled coordinate above sqrt(5).
+        total=d[t,k]+(F[1] if lo[0]**2>5*h*h else 0)
         lower,upper=[0],[0]
         for l,r in zip(lo,hi):
             lower=[x+l for x in lower]+[x-r for x in lower]

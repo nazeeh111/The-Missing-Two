@@ -153,10 +153,10 @@ class Frames(unittest.TestCase):
             with patch.object(Path,'read_text',return_value=text),patch('builtins.open',mock_open(read_data=text)):
                 if name=='base7':
                     self.assertIsNone(frames.find(old[2:]))
-                    stop=Search('file.csv',80,11,1)
+                    stop=Search('file.csv',80,16,1)
                     self.assertEqual(stop.solve(),('excluded',None))
-                    self.assertIn('16 losses',stop.certificate)
-                    go=Search('file.csv',80,16,1)
+                    self.assertIn('17 losses',stop.certificate)
+                    go=Search('file.csv',80,17,1)
                     self.assertEqual(go.solve(),('undecided',None))
                     tight=Search('file.csv',79,20,1,pinned=range(15,70))
                     self.assertEqual(tight.solve(),('excluded',None))

@@ -10,9 +10,12 @@ Each row has seven comma-separated decimal coordinates encoded as UTF-8.
 | 7-80.txt | [orbit7-80.csv](../data/orbit7-80.csv) | **0.452543809122** |
 | 7-81.txt | [cells7-81.csv](../data/cells7-81.csv) | **0.452920537141** |
 
-Both beat the [dated coordinate comparisons](../docs/comparison.md).
+Both improve the [December 11–12 comparison files](../docs/comparison.md).
+On December 14 the [table](https://spherical-codes.org/) already listed both
+constructions and linked this repository. The ZIP preserves the 32-place
+coordinates. There is no need to resubmit these entries.
 The 80-point URL returned three versions across December 11 and 12.
-Check the [current table](https://spherical-codes.org/) before sending.
+Check the current table before proposing any further update.
 
 Use the ZIP with the [upload form](https://spherical-codes.org/upload-code).
 [reference.txt](reference.txt) is proposed credit text, supplied separately.
@@ -37,7 +40,7 @@ details or distribution license were inferred. A submitting researcher
 must approve the byline, select a license and inspect the submission
 service's compiled version. For a named edition insert the author lines
 after the title in paper/main.tex and regenerate with the package script.
-Nothing has been sent to the table or to arXiv.
+The arXiv package is prepared for submission.
 
 ## Integrity
 

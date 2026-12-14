@@ -75,10 +75,25 @@ def match_witness(name,raw):
             raise ValueError('witness mismatch in '+field)
 
 
+def table_copy(n,raw):
+    """Identify a binary64 rendering of this release, in the published order."""
+    def rows(data):
+        return [tuple(map(float,line.split(b','))) for line in data.splitlines()]
+    original=ROOT/'data'/(CANDIDATES[n]+'.csv')
+    try:
+        return rows(raw)==rows(original.read_bytes())
+    except ValueError:
+        return False
+
+
 def local_files(folder,d,n):
     f=folder/f'live-{d}-{n}.csv'
-    if (d,n)==(7,80):
-        paths=[path for path in (f,folder/'late-7-80.csv',folder/'dec12-7-80.csv') if path.is_file()]
+    if d==7 and n in CANDIDATES:
+        copies=[f]
+        if n==80:
+            copies.extend((folder/'late-7-80.csv',folder/'dec12-7-80.csv'))
+        copies.append(folder/f'table-7-{n}.csv')
+        paths=[path for path in copies if path.is_file()]
         if paths:
             return paths
     return [f]
@@ -95,10 +110,16 @@ def verify(folder,fetch=False,only80=False):
         if (d,n)==(7,80):
             names[LATER]='late-7-80'
             names[THIRD]='dec12-7-80'
+        def identify(raw):
+            name=names.get(sha256(raw).hexdigest())
+            if not name and d==7 and n in CANDIDATES and table_copy(n,raw):
+                return f'table-7-{n}'
+            return name
+
         if fetch:
             with urlopen(url,timeout=90) as stream:
                 raw=normalize(stream.read(2000000))
-            name=names.get(sha256(raw).hexdigest())
+            name=identify(raw)
             if not name:
                 raise SystemExit(f'{url} changed or unavailable. No new file accepted.')
             folder.mkdir(exist_ok=True,parents=True)
@@ -110,7 +131,7 @@ def verify(folder,fetch=False,only80=False):
         for f in local_files(folder,d,n):
             raw=normalize(f.read_bytes())
             digest=sha256(raw).hexdigest()
-            name=names.get(digest)
+            name=identify(raw)
             if not name:
                 raise SystemExit(f'{f} is not one of the pinned downloads for {url}')
             exact={(7,78):'base7',(16,1024):'core16'}.get((d,n))
@@ -120,6 +141,13 @@ def verify(folder,fetch=False,only80=False):
                 if sorted(raw.splitlines())!=sorted(generated.read_bytes().splitlines()) or key!=Fraction(9,49):
                     raise ArithmeticError('formula and public file differ')
             print(name,*(decimal(q) for q in enclosure(key)),hits,pair,flush=True)
+            if name==f'table-7-{n}':
+                # The table rounds the coordinates. Check the resulting rational
+                # rows separately and never count them as a competing input.
+                upper={80:452543809122,81:452920537141}[n]
+                if not key<Fraction(upper,10**12)**2:
+                    raise ArithmeticError('table rendering exceeds stated bound')
+                print('binary64 match to release',digest,flush=True)
             if name in keys:
                 match_witness(name,raw)
                 if key!=keys[name] or pair!=WITNESSES[name][2]:

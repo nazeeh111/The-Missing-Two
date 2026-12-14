@@ -10,8 +10,8 @@ The first three commands let any original directions move within the
 stated count. The last keeps all 62 input directions.
 
 ~~~sh
-python3 edits.py data/base7.csv 80 --moves 15
-python3 edits.py data/base7.csv 80 --moves 16 --budget 50
+python3 edits.py data/base7.csv 80 --moves 16
+python3 edits.py data/base7.csv 80 --moves 17 --budget 50
 python3 edits.py data/base7.csv 79 --moves 13
 python3 edits.py data/near7-62.csv 80
 ~~~
@@ -33,19 +33,23 @@ degree.
 | Absent signed axes | Minimum signs absent for 79 | Total at least | Minimum signs absent for 80 | Total at least |
 | ---: | ---: | ---: | ---: | ---: |
 | 0 | Impossible | — | Impossible | — |
-| 1 | 14 | 15 | 17 | 18 |
-| 2 | 12 | 14 | 15 | 17 |
-| 3 | 11 | 14 | 13 | 16 |
-| 4 | 11 | 15 | 12 | 16 |
-| 5 or more | 11 | 16 | 11 | 16 |
+| 1 | 16 | 17 | 21 | 22 |
+| 2 | 13 | 15 | 18 | 20 |
+| 3 | 11 | 14 | 15 | 18 |
+| 4 | 11 | 15 | 13 | 17 |
+| 5 | 11 | 16 | 12 | 17 |
+| 6 or more | 11 | 17 | 11 | 17 |
 
 The [checker](../src/retained.py) covers the ordered chamber by closed
 boxes, tries both parities and allows every choice of the surviving
-directions of the specified kinds. All bounds use integers or fractions.
-For 80 points, exactly 16 losses could only be three axes and thirteen
-signs, four and twelve, or five and eleven. At size 79 the combinations
-for 14 losses are two and twelve or three and eleven. None has a known
-witness here.
+directions of the specified kinds. Each missing signed axis can account
+for at most one new point whose projection onto it exceeds √(5/7).
+The calculation also counts pairs of omitted signs at Hamming distance
+four and bounds their total imbalance along the unpaired axes.
+
+For 80 points, exactly 17 losses could only be four axes and thirteen
+signs, five and twelve, or six and eleven. At size 79, 14 losses require
+three axes and eleven signs. None has a known witness here.
 
 ### Allowing small movements
 
@@ -61,8 +65,8 @@ gives the following requirements for growth beyond 78.
 | 1/2500 | 8 |
 
 At radius 1/14336 the stronger sign counts in the first two rows with
-missing axes for 79 and the first four for 80 still hold. Use eight as
-the default in the other rows. This gives at least **11** and **13**
+missing axes for 79 and the first five for 80 still hold. Use eight as
+the default in the other rows. This gives at least **11** and **14**
 unrepresented directions in total for the two sizes. Representing
 all 48 signs outside a two-coordinate face at radius 1/2500 already
 precludes growth past 78.
@@ -73,7 +77,7 @@ The [generator](../src/near_example.py) uses a rational rotation so that
 each rotated sign is within 1/14336 of its old position. The twelve
 axes stay fixed. The maximum product is exactly 3/7 with 405 contacts.
 An 80-point extension would have representatives for at least 50 signs
-and 12 axes, violating the second weighted test for 80.
+and 12 axes, exceeding the exclusion threshold of 47 signs with 12 axes.
 
 ### Recognizing the frame
 
@@ -87,7 +91,7 @@ in a single connected component.
 
 The [frame test](../src/frames.py) identifies seven orthogonal antipodal
 pairs even after a rational change of orientation, row permutation and
-positive rescaling. With 48 or more sign words it can also recover a
+positive rescaling. With 44 or more sign words it can also recover a
 frame from six visible axis lines or from differences occurring at
 least four times among the contact pairs. The last line is the orthogonal
 complement. Every proposed frame is checked by exact inner products.

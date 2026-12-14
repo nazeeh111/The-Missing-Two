@@ -32,8 +32,60 @@ the $u$ points give at most $u f(1)-u^2$ by the sign of $f$.
 This also works if some reference directions are among the points.
 \end{proof}
 
+\begin{lemma}\label{lem:fourpairs}
+Any eleven signs of one parity in dimension seven have at least
+fifteen unordered pairs at Hamming distance four. For $m\ge11$ there are
+at least $\lceil 3m(m-1)/22\rceil$ such pairs.
+\end{lemma}
+\begin{proof}
+The second assertion follows by averaging over eleven-subsets.
+Append a parity bit, constant on the given words, and identify
+each even word of length eight with its complement. This map is
+injective on the original words since the last bit is fixed.
+Join two of the resulting classes if
+their difference has a representative of weight two. The missing
+edges are the pairs in question. Let $d$ be the largest degree
+among the eleven vertices. When $d\le7$ there are at most
+$\lfloor11\cdot7/2\rfloor=38$ edges. Otherwise translate a
+vertex of degree $d$ to zero.
+
+Its neighbours are $d$ edges of a graph on eight positions.
+Disjoint edge pairs are nonadjacent classes. If the maximum
+degree of this graph is $l$, the number $D$ of disjoint pairs
+satisfies
+\[
+ D\ge\max\{(l-2)(d-l),\tbinom d2-d(l-1)\}.
+\]
+Indeed an edge outside a largest star misses at least $l-2$
+star edges. Alternatively at most $d(l-1)$ pairs meet, by
+summing the binomial coefficients of the degrees. When $d=9$
+and $l=4$, improve this last estimate to $D\ge11$. Indeed,
+at sum 18 the sum of the binomial coefficients is at most
+$4\binom42+\binom22=25$ by convexity. For $d=10$
+the bound is at least fifteen for all $1\le l\le7$.
+
+It remains to consider $d=8,9$. Each of the $10-d$ remaining classes partitions the eight
+positions into two parts of size four. It misses the zero class
+and all edges across the partition. Let $z$ be the smallest
+number of such edges. Then $z\ge l-3$, and the number of missing
+pairs is at least
+\[
+ D+(10-d)(1+z).
+\]
+For $z\ge3$ use $z\ge\max\{3,l-3\}$ in this expression.
+Substitution of $1\le l\le7$ gives at least fifteen. For $z\le2$ take a
+partition attaining $z$ and let $p,q\le6$ be the numbers of
+edges in its two parts. Then $p+q=d-z$ and
+\[
+ D\ge pq+(1+z)\big((p-3)_++(q-3)_+\big).
+\]
+Indeed the six edges in a part form three opposite pairs.
+A crossing edge meets at most three edges inside either part.
+Substituting $0\le p,q\le6$ gives the claim.
+\end{proof}
+
 \begin{theorem}\label{thm:weighted}
-Suppose $\mu(Y)\le3/7$. Put $\epsilon=1/14336$ and fix any
+Suppose $Y\subset S^6$ and $\mu(Y)\le3/7$. Put $\epsilon=1/14336$ and fix any
 orthonormal frame. Each row gives a combination of directions of
 $C_7$ that cannot be represented at radius $\epsilon$ in $Y$.
 \begin{center}
@@ -41,18 +93,19 @@ $C_7$ that cannot be represented at radius $\epsilon$ in $Y$.
 \toprule
 $|Y|$ at least & Signs represented & Signed axes represented\\
 \midrule
-79&51&13\\
-79&53&12\\
-80&48&13\\
-80&50&12\\
-80&52&11\\
-80&53&10\\
+79&49&13\\
+79&52&12\\
+80&44&13\\
+80&47&12\\
+80&50&11\\
+80&52&10\\
+80&53&9\\
 \bottomrule
 \end{tabular}
 \end{center}
 Consequently reaching 79 from $C_7$ costs at least fourteen
-changes and reaching 80 costs at least sixteen. At least eleven
-and thirteen original directions, respectively, have no
+changes and reaching 80 costs at least seventeen. At least eleven
+and fourteen original directions, respectively, have no
 representative even at radius $\epsilon$.
 \end{theorem}
 \begin{proof}
@@ -65,16 +118,33 @@ against every prescribed direction $p$ they satisfy
 \begin{equation}\label{eq:near}
  7p\cdot x\le3+7\epsilon=3+1/2048.
 \end{equation}
-This follows from Cauchy--Schwarz. We will show that $V$ exceeds
-the bound in Proposition~\ref{prop:costkernel} everywhere on the
-region defined by \eqref{eq:near}.
+This follows from Cauchy--Schwarz.
+
+\smallskip
+\noindent\emph{A bound on the number of points in caps.}
+Write $I(x)=1$ if $\max_i\sqrt7\,|x_i|>\sqrt5$ and zero otherwise.
+A point with $I=1$ determines a unique signed axis. That axis
+cannot be prescribed, since $\sqrt{35}>3+1/2048$.
+Two points determining the same signed axis have
+$7x\cdot x'>5-2=3$ by Cauchy--Schwarz on the remaining coordinates.
+The inequality defining the cap is strict because the boundary
+allows equality. Thus $\sum_x I(x)\le a$. For any $\lambda\ge0$
+we can add $\lambda I(x)$ to $V(x)$ at a cost of at most
+$a\lambda/u$ in its mean bound.
 
 \smallskip
 \noindent\emph{Choice of weights.}
-Use the degree-nine polynomial at the beginning of this section
-divided by $16739727$. Put $g(z)=-f(z/7)$ and
-$K_j(z)=f_j P_j^{(7)}(z/7)$ for $j\in J=\{1,2,3,4,5,9\}$.
-Thus $g=-1-\sum_j K_j$.
+For each case use the polynomial
+\[
+ f(z/7)=\frac{(z-3)(z-\alpha)^2(z-\beta)^2}{c},
+\]
+where $c$ is the constant harmonic coefficient of the numerator
+as a function of $z/7$. Expand in the normalized Gegenbauer basis
+by subtracting the leading term in each degree from five down to
+zero. The checker verifies that all six coefficients are positive,
+so $f$ satisfies Proposition~\ref{prop:costkernel}. Write
+$g(z)=-f(z/7)$, $J=\{1,2,3,4,5\}$ and
+$K_j(z)=f_j P_j^{(7)}(z/7)$. Thus $g=-1-\sum_j K_j$.
 If $t$ positions have neither axis prescribed,
 $k=a-2t$ have one prescribed and $b=7-a+t$ have both.
 Call the respective positions empty, single or paired.
@@ -91,22 +161,26 @@ The last directions are auxiliary. They enter the weighted sum,
 with no constraint \eqref{eq:near}. Opposite axes with equal
 weights cancel in odd degrees. In particular we can use $B_j=D_j=0$
 for odd $j$. The file \texttt{weights7.txt} has one row per
-$(n,m,a,t)$, in that order followed by $10^5$ times the weights
+$(n,m,a,t)$, followed by $\alpha,\beta,\lambda$ and then
 $S,B,C,D$ in increasing degree order, using $J$ for $S,C$ and
-$2,4$ for $B,D$. The eleven cases below exhaust all possible $t$.
+$2,4$ for $B,D$. All entries after $t$ are multiplied by $10^6$.
+The fourteen cases below exhaust all possible $t$.
 
 \smallskip
 \noindent\emph{The reference sum.}
-For $H(z)=\sum_j S_j^2 K_j(z)$ the sign--sign contribution is
-bounded above by
+Set $H(z)=\sum_j S_j^2 K_j(z)$,
+$M_H=\max\{H(3),H(-1),H(-5)\}$ and
+$h_m=2\lceil 3m(m-1)/22\rceil$.
+The sign--sign contribution is at most
 \begin{align*}
  E_{SS}={}&rH(7)+(64-2m)\big(21H(3)+35H(-1)+7H(-5)\big)\\
-          &+m(m-1)\max\{H(3),H(-1),H(-5)\}.
+          &+h_m H(-1)+\big(m(m-1)-h_m\big)M_H .
 \end{align*}
 Indeed the valencies at the three scaled products are 21, 35
-and 7. Subtracting the pairs with either endpoint omitted counts
-the pairs internal to the omitted set twice. Add back their
-contribution, bounded using their number $m(m-1)$.
+and 7. Subtracting the ordered pairs with each endpoint omitted
+counts the pairs internal to the omitted set twice. Add back
+their contribution. At least $h_m$ of these pairs have product
+$-1$ in the scaled coordinates by Lemma~\ref{lem:fourpairs}.
 
 For the even degrees define
 \[
@@ -121,20 +195,24 @@ therefore
  E_{AA}=\sum_{j\text{ even}}\big[(f_j-K_j(0))J_j+K_j(0)L_j^2\big]
        + k\sum_{j\text{ odd}} f_j C_j^2 .
 \]
-For a single axis the positive and negative products with all
-64 signs balance. Hence the difference of their counts among
-the prescribed signs is at most $m$ in absolute value. The two
-cross terms together are bounded above by
+For each sign word sum its $k$ entries at the singleton
+positions, multiplied by the orientations of the prescribed axes.
+Since $k<7$, the value $k-2i$ occurs $2^{6-k}\binom{k}{i}$
+times over all 64 words. Let $L(m,k)$ be the sum of the $m$
+largest values with multiplicities. The multiset is symmetric
+and sums to zero. Thus the absolute sum over prescribed words
+equals that over omitted words and is at most $L(m,k)$.
+The two cross terms together are bounded above by
 \[
  E_{SA}=2r\sum_{j\text{ even}} S_j L_j K_j(\sqrt7)
-        +2mk\left|\sum_{j\text{ odd}} S_j C_j K_j(\sqrt7)\right|.
+        +2L(m,k)\left|\sum_{j\text{ odd}} S_j C_j K_j(\sqrt7)\right|.
 \]
 Even terms are rational. In the absolute value factor out
 $\sqrt7$ and bound it above by the next multiple of $10^{-15}$.
 Denote the resulting upper bound by $E_{SA}^+$. The mean of
-$V(x)-r$ is at most
+$V(x)-r+\lambda I(x)$ is at most
 \begin{equation}\label{eq:weightedgoal}
- T=\frac{-ug(7)-u^2+E_{SS}+E_{AA}+E_{SA}^+}{2u}-r .
+ T=\frac{-ug(7)-u^2+E_{SS}+E_{AA}+E_{SA}^+}{2u}-r+\frac{a\lambda}{u}.
 \end{equation}
 
 \smallskip
@@ -148,13 +226,8 @@ $Q(z)=\frac{128}{49}(S_4-1)K_4(z)$. Then
 The identity also holds with odd signs. To see it, average over
 either parity. The second moment of $p\cdot x$ is $1/7$ and its
 fourth moment is $(3-2\sum_i x_i^4)/49$. Use
-$P_4^{(7)}(v)=(33v^4-18v^2+1)/16$. In odd moments the only
-surviving monomials are those with every exponent odd. Thus the
-moments of orders one, three and five vanish and the ninth is
-$12/7$ times the seventh, by multinomial expansion and
-$\sum_i x_i^2=1$. The ratio of the seventh to the ninth power
-coefficient of $P_9^{(7)}$ is $-12/7$ by the recurrence. This
-proves \eqref{eq:moment}.
+$P_4^{(7)}(v)=(33v^4-18v^2+1)/16$. All moments of odd order below seven vanish, since each
+surviving monomial would have all seven exponents odd.
 
 By this identity, $V(x)-r$ is a sum of the five types below.
 For each sign take $z=7p\cdot x$ and use
@@ -218,7 +291,9 @@ are both axes, either singleton or neither. Minimize their total
 with precisely $t$ empty positions and $k$ singletons, keeping
 the least cost for each count after each coordinate. These
 separate minima give a valid lower bound without knowing which
-points were prescribed. Accept when the box admits no choices or
+points were prescribed. Add $10^6\lambda$ to the lower bound
+only if the lower endpoint for $y_1$ is strictly greater than
+$\sqrt5$. Accept when the box admits no choices or
 the combined lower bound exceeds $\lfloor10^6 T\rfloor$. Otherwise
 bisect a longest interval at the lower mesh midpoint, breaking ties
 at the first index, and repeat on both closed children.
@@ -228,42 +303,46 @@ at the first index, and repeat on both closed children.
 \toprule
 $n$&$m$&$a$&$t$&$\lfloor10^6 T\rfloor$&Empty&Accepted\\
 \midrule
-79&13&1&0&20418661&1189&30532\\
-79&11&2&0&20944755&4909&244816\\
-79&11&2&1&21203725&9232&430794\\
-80&16&1&0&18856224&617&9506\\
-80&14&2&0&17741587&419&25382\\
-80&14&2&1&18114177&190&2801\\
-80&12&3&0&19782814&3024&145806\\
-80&12&3&1&19793480&2682&122710\\
-80&11&4&0&18486751&4020&216859\\
-80&11&4&1&18056428&5977&417277\\
-80&11&4&2&18493919&3354&115912\\
+79&15&1&0&25628879&7230&141342\\
+79&12&2&0&25491841&6855&441034\\
+79&12&2&1&24948116&6122&183020\\
+80&20&1&0&24715249&5716&120439\\
+80&17&2&0&24987437&12535&474907\\
+80&17&2&1&24279489&2081&52161\\
+80&14&3&0&25446496&14188&574590\\
+80&14&3&1&26489674&4503&206676\\
+80&12&4&0&21409464&5138&234427\\
+80&12&4&1&23126178&5121&203963\\
+80&12&4&2&22093163&2700&139511\\
+80&11&5&0&22648807&23244&886964\\
+80&11&5&1&23696375&13973&760416\\
+80&11&5&2&20982650&9745&633961\\
 \bottomrule
 \end{tabular}
 \end{center}
 The empty count includes
-only boxes discarded during tightening. All 1798008 terminal
+only boxes discarded during tightening. All 5172562 terminal
 boxes pass. The optional implementation \texttt{boxes.cpp}
 takes the same integer grids as input and reproduces the trees.
 This proves that every admissible addition has
-$V(x)-r>T$, contradicting \eqref{eq:weightedgoal}.
+$V(x)-r+\lambda I(x)>T$, contradicting \eqref{eq:weightedgoal}.
 
 \smallskip
 \noindent\emph{Counting changes.}
 At least eleven signs and one axis must be absent by
-Corollary~\ref{cor:movement}. For size 79, losing one or two
-axes requires losing at least 14 or 12 signs, respectively.
-Losing three or more costs at least $3+11$. For size 80,
-losing one, two, three or four axes requires losing at least
-17, 15, 13 or 12 signs respectively. From five axes onward
-the cost is at least $5+11$.
+Corollary~\ref{cor:movement}. For size 79, losing one or two axes
+requires losing at least 16 or 13 signs respectively. Losing
+three or more costs at least $3+11=14$. For size 80 the minimum
+numbers of missing signs for one through five missing axes are
+bounded below by $21,18,15,13,12$, respectively. From six axes
+onward the cost is at least $6+11=17$.
 
 At radius $\epsilon$, Theorem~\ref{thm:movefar} gives at least
-eight unrepresented signs. By the table of exclusions, either
-at least three axes are unrepresented for size 79, or at least
-twelve signs are unrepresented. Likewise for size 80 either at
-least five axes are unrepresented or at least twelve signs are.
-In the latter case at least one axis is unrepresented by
-Theorem~\ref{thm:axesfixed}. This proves both quantitative bounds.
+eight unrepresented signs. At size 79 either at least three axes
+are unrepresented or at least thirteen signs are, by the second
+row. This gives at least eleven unrepresented directions.
+At size 80 six or more unrepresented axes give at least fourteen
+in total. One through five give at least seventeen by the same
+table. If all axes are represented, the first row for size 80
+already requires at least 21 unrepresented signs.
 \end{proof}
