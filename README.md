@@ -99,6 +99,22 @@ visits 5,172,562 terminal boxes and can be slow in Python. The
 [reproduction guide](docs/reproduce.md) explains how to accelerate this
 step with C++17, check the external files and rebuild the paper.
 
+## Which submitted rows can stay at 3/7?
+
+The exact decimal directions give a second way to measure the gap.
+At most **27 of 80** and **30 of 81** can stay together at the public
+78-point angle. Both counts are attainable by deletion alone. As the
+angle relaxes, the first maximum jumps straight from 27 to 29.
+
+```sh
+python3 subcode.py data/orbit7-80.csv --bound 3/7
+python3 subcode.py data/cells7-81.csv --bound 3/7 --verify docs/subcodes/cells7-81.json
+```
+
+The [short proofs](docs/subcodes/README.md) give exact threshold pairs,
+witnesses and bounds for nearby directions. This follow-up concerns
+fixed input rows. Extending the witnesses back to full size remains open.
+
 ## Try a repair
 
 The [repair guide](docs/repairs.md) covers a minimum-cost rule for
