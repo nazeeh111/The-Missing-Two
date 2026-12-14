@@ -47,7 +47,7 @@ smaller cosine, while the table page retrieved at the time still displayed
 unknown. No credit or publication order is inferred for the second file.
 On another check on December 12, the table credited Borisov for
 0.452588875453. The third download agrees with that upper rounding.
-The 79- and 81-point files remained unchanged. The table credits
+On December 12 the 79- and 81-point files remained unchanged. The table credited
 Antoine Jay for 81 points. Its value of
 0.452937495307 is rounded up to twelve places. Values labelled approximate
 below use nearest rounding.

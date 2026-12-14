@@ -60,6 +60,26 @@ class Retained(unittest.TestCase):
                             pairs=p*q+(1+z)*(max(0,p-3)+max(0,q-3))
                             self.assertGreaterEqual(pairs+(10-d)*(1+z),15)
 
+    def test_printed_certificates(self):
+        from printed import manuscript
+        text=manuscript('retained.tex')
+        rows=[]
+        for line in text.splitlines():
+            if line.startswith(('79&','80&')):
+                rows.append(tuple(map(int,line.rstrip('\\').split('&'))))
+        exclusions=[row for row in rows if len(row)==3]
+        checks=[row for row in rows if len(row)==7]
+        self.assertEqual(len(exclusions)+len(checks),len(rows))
+        self.assertEqual(checks,[case+result for case,result in r.EXPECTED.items()])
+        layouts=[(n,64-signs,14-axes,t) for n,signs,axes in exclusions
+                 for t in range((14-axes)//2+1)]
+        self.assertEqual(layouts,list(r.EXPECTED))
+        for n in (79,80):
+            costs=[64-signs+1 for target,signs,axes in exclusions if target==n]
+            self.assertEqual(costs,[frames.sign_floor(i,n) for i in range(1,len(costs)+1)])
+            self.assertIn(' or '.join(map(str,costs)) if n==79 else ','.join(map(str,costs)),
+                          manuscript('repairs.tex'))
+
     def test_case_coverage(self):
         cases=[case for case,F in r.cases()]
         expected=[]

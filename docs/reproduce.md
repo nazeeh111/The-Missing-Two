@@ -8,6 +8,7 @@ by its own positive length. No tolerance enters the angular comparisons.
 
 ```sh
 python3 -B check.py data/base7.csv 7 78 --equal 3/7
+python3 -B exact80.py --size 78
 python3 -B exact80.py
 python3 -B exact80.py --size 81
 python3 -B check.py data/cells7-81.csv 7 81 --bound 0.452920537141 --unit-tolerance 1e-28
@@ -27,7 +28,10 @@ python3 -B package.py --check
   count as distinct. The optional tolerance checks raw squared lengths
   before normalization.
 * `exact80.py` uses its own decimal parser, integer scaling and squared
-  distances. It imports no project code. Its first argument may also be a
+  distances. It imports no project code. With `--size 78` it accepts the
+  public integer sign and axis format in any order and requires 672 contacts
+  at cosine 3/7. For sizes 80 and 81 it checks the strict twelve-place upper
+  bounds and the raw squared norms to within 1e-14. Its input may also be a
   text file extracted from the table ZIP. Supply `--size 81` for the second file.
 * `quadratic.py` uses pairs of integers for a real quadratic field.
   Its `CASES` dictionary specifies file, size, dimension, radicand and
@@ -99,7 +103,7 @@ For a mirror of the raw inputs, use names of the form `live-7-80.csv`
 and set `--references` to its path. Canonical hashing trims outer whitespace
 per nonblank line, preserves all coordinate tokens and writes one LF per
 row. The table's 2024 archive identifies the dataset. The live files may
-differ from that snapshot. The downloader recognizes three 80-point hashes
+differ from that snapshot. The downloader recognizes three historical 80-point hashes
 and stores them as `live-7-80.csv` (initial), `late-7-80.csv` (second)
 and `dec12-7-80.csv` (third). Each file suffices for its own comparison.
 Place all three in the same directory to verify every comparison. The December 14 downloads match the release after conversion to double precision.

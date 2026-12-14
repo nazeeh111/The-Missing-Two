@@ -25,6 +25,15 @@ def read(s,d=2,n=2,tol=None):
 
 
 class Check(unittest.TestCase):
+    def test_standalone_rejects_malformed_public_code(self):
+        from exact80 import check
+        rows=(ROOT/'data/base7.csv').read_text().splitlines()
+        for bad in (rows[1],'-1,1,1,1,1,1,1','0,0,0,0,0,0,0','NaN,1,1,1,1,1,1'):
+            with self.subTest(bad=bad), patch.object(Path,'read_text',
+                    return_value='\n'.join([bad]+rows[1:])):
+                with self.assertRaises(ValueError):
+                    check('input.csv',78)
+
     def test_table_rendering(self):
         from references import CANDIDATES,table_copy
         for n,name in CANDIDATES.items():

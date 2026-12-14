@@ -75,11 +75,12 @@ the disputed 80-point entry in Ericson and Zinoviev’s 2001 book.
 
 ## Check the files
 
-Python 3.10 or later with the standard library suffices. The first two
-commands independently use integer polarization to verify all 3,160
-and 3,240 pairs respectively.
+Python 3.10 or later with the standard library suffices. The first three
+commands use integer polarization to check 3,003, 3,160 and 3,240 pairs.
+The first also verifies the two orbits and the exact cosine $3/7$.
 
 ```sh
+python3 exact80.py --size 78
 python3 exact80.py
 python3 exact80.py --size 81
 python3 check.py data/base7.csv 7 78 --equal 3/7
@@ -108,7 +109,7 @@ A cost counts old directions displaced. The general search reports a
 witness, a proved exclusion or an inconclusive result.
 
 ```sh
-# This request is excluded even when all directions are free to move.
+# Any 16 original directions may change. The bound rules out every choice.
 python3 edits.py data/base7.csv 80 --moves 16
 
 # A small relative rotation of 50 signs also leaves too little room.

@@ -3,6 +3,7 @@ Verification files for Completion thresholds and repairs of spherical codes
 Use Python 3.10 or later in the directory containing this file. Keep the
 TeX files in the parent directory for checking the printed tables.
 
+    python3 exact80.py --size 78
     python3 exact80.py
     python3 exact80.py --size 81
     python3 check.py data/base7.csv 7 78 --equal 3/7

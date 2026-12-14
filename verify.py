@@ -81,6 +81,7 @@ def verify_coordinates():
         print(name,n,'distinct, maximum in',*(decimal(t) for t in enclosure(q)))
     require({f.stem for f in data.glob('*.csv')}==
             set(fixed)|set(decimals)|set(quadratic.CASES),'unchecked coordinate list')
+    exact80.check(data/'base7.csv',78)
     exact80.check(data/'orbit7-80.csv')
     exact80.check(data/'cells7-81.csv',81)
 
