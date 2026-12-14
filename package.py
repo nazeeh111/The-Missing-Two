@@ -11,6 +11,7 @@ import subprocess
 import tarfile
 import tempfile
 import zipfile
+import zlib
 
 from exact80 import check as verify_table
 
@@ -112,13 +113,25 @@ def coordinates():
 
 
 def unpack(files, directory):
-    # Copy only matched regular files. Ignore no entries or undeclared names.
-    with tarfile.open(ARCHIVE,mode='r:gz') as tar:
+    # Iterating tar members can stop before the gzip trailer is read.
+    # The release format is one gzip member containing one complete tar.
+    member = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    try:
+        content = member.decompress(ARCHIVE.read_bytes())
+    except zlib.error as e:
+        raise ValueError('invalid gzip stream') from e
+    if not member.eof or member.unused_data:
+        raise ValueError('incomplete or extended gzip stream')
+    with tarfile.open(fileobj=BytesIO(content),mode='r:') as tar:
         if tar.getnames()!=list(files):
             raise ValueError('source inventory')
         for entry in tar.getmembers():
             if not entry.isfile() or tar.extractfile(entry).read()!=files[entry.name]:
                 raise ValueError(entry.name)
+        trailer = content[tar.offset:]
+        if len(content) % tarfile.BLOCKSIZE or len(trailer) < 2*tarfile.BLOCKSIZE or any(trailer):
+            raise ValueError('incomplete or extended tar stream')
+        for entry in tar.getmembers():
             path = directory/entry.name
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(tar.extractfile(entry).read())

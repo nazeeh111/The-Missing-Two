@@ -4,6 +4,10 @@ A repair of cost $k$ retains all but $k$ of the old **directions**. A different
 row order or a positive change of scale has zero cost. In every example
 below the target bound is the maximum inner product of the starting code.
 
+To tighten the angle and discard rows, use the
+[fixed-row checker](subcodes/README.md). It gives certified counts for both
+submitted files and reports a gap when the bounds disagree.
+
 ## What reaching 79 or 80 must change
 
 The first three commands let any original directions move within the

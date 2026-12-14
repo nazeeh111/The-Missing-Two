@@ -47,9 +47,13 @@ python3 -B package.py --check
   starts have hashes and scores only. The complete run performs
   millions of exact integer comparisons. Use `python3 -Bu verify.py` to
   follow progress. A successful run ends with `PASS`.
-* `package.py --check` compares the contents of the release archives with
-  the allowed inputs, audits both table files inside the ZIP and verifies
-  the release digests. It creates an isolated extraction under `work/`.
+* `package.py --check` checks the complete gzip member and tar end markers,
+  compares the archived sources with the allowed inputs, audits both
+  table files inside the ZIP and verifies the release digests. It creates
+  an isolated extraction under `work/`.
+* The [fixed-row proofs](subcodes/README.md) are a separate follow-up in
+  the repository. To check both jumps, the movement margins and small
+  exhaustive examples, run `python3 -B -m unittest discover -s tests -p test_subcode.py`.
 
 ## Checking the movement bounds
 
