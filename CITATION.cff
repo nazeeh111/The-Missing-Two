@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "The-Missing-Two"
+type: software
+authors:
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
+repository-code: "https://github.com/nazeeh111/The-Missing-Two"
+version: "1.0.0"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25341137"
+    description: "Zenodo version DOI: Completion thresholds and repairs of spherical codes"
+  - type: doi
+    value: "10.5281/zenodo.25341136"
+    description: "Zenodo concept DOI: Completion thresholds and repairs of spherical codes"
